@@ -7,8 +7,8 @@
 <meta name="description" content="How I'd run a 12-week Data &amp; AI engagement at a bank: discovery, assessment, incremental delivery, sign-off and handover.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <style>
   .timeline { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 8px 0 4px; }
   .wk { border: 0; border-radius: 8px; padding: 10px 0; font: 600 13px Inter, sans-serif; cursor: pointer; color: #fff; opacity: .4; transition: opacity .2s, transform .2s; }
@@ -42,7 +42,7 @@
   <div class="shell">
     <p class="kicker">The engagement · 12 weeks at Northgate Bank (fictional)</p>
     <h1 style="font-size:clamp(32px,6vw,52px)">Monday to <span style="color:var(--mint)">handover.</span></h1>
-    <p class="lede">How I'd run a Data &amp; AI placement at a bank, based on how my Deloitte engagements and the Lifepal rebuild actually went. Pick a week to see what I do, who I talk to, and what the client has at the end of it. Something usable ships early. Nothing is a big-bang reveal.</p>
+    <p class="lede">The consulting lifecycle from my FDM CV (Discover, Shape &amp; scope, Mobilise, Deliver &amp; assure, Build capability), played out week by week. How I'd run a Data &amp; AI placement at a bank, based on how my Deloitte engagements and the Lifepal rebuild actually went. Pick a week to see what I do, who I talk to, and what the client has at the end of it. Something usable ships early. Nothing is a big-bang reveal.</p>
   </div>
 </section>
 
@@ -50,8 +50,8 @@
   <div class="shell">
     <div class="index"><span>The plan</span><span>pick a week</span></div>
     <div class="ph-row" aria-hidden="true">
-      <span style="grid-column:span 2;border-color:#3aa7ff">Discover</span><span style="grid-column:span 2;border-color:#8b5cf6">Assess</span>
-      <span style="grid-column:span 5;border-color:var(--accent2)">Build, incrementally</span><span style="grid-column:span 2;border-color:#e0901a">Prove &amp; explain</span><span style="border-color:#ff5c8a">Hand over</span>
+      <span style="grid-column:span 2;border-color:#3aa7ff">Discover</span><span style="grid-column:span 2;border-color:#8b5cf6">Shape &amp; scope</span>
+      <span style="border-color:#e0901a">Mobilise</span><span style="grid-column:span 6;border-color:#7fb800">Deliver &amp; assure</span><span style="border-color:#ff5c8a">Build capability</span>
     </div>
     <div class="timeline" id="weeks" role="group" aria-label="Weeks"></div>
     <div id="week-head" style="margin-top:18px"></div>
@@ -93,7 +93,7 @@
 
 <script src="assets/common.js?v=1"></script>
 <script>
-const C = { d: '#3aa7ff', a: '#8b5cf6', b: '#12a072', p: '#e0901a', h: '#ff5c8a' };
+const C = { d: '#3aa7ff', a: '#8b5cf6', m: '#e0901a', b: '#5f9400', p: '#5f9400', h: '#ff5c8a' };
 const W = [
   { ph: 'd', t: 'Access, people, inventory', rag: 'g',
     do: ['Get access sorted on day one: accounts, VPN, read-only data access', 'Interview the six stakeholders: which decisions, which numbers, which pain', 'Inventory sources: core banking, CRM, transaction files, existing reports'],
@@ -111,7 +111,7 @@ const W = [
     do: ['Present findings: what\'s wrong, what it costs, what I\'d fix first', 'Agree a target design (bronze → silver → gold, dbt on the client\'s platform)', 'Get a decision on PII handling from the DPO'],
     who: 'Sponsor steer, all stakeholders',
     get: ['Assessment pack and target architecture', 'A prioritised backlog, signed off'] },
-  { ph: 'b', t: 'Land: keyed, ordered, idempotent', rag: 'g',
+  { ph: 'm', t: 'Mobilise: team, standards, first pipeline', rag: 'g',
     do: ['Bronze tables keyed on source ids; files loaded by arrival', 'CI on every pull request from the first commit', 'Pair with a platform engineer from today'],
     who: 'Platform team',
     get: ['Re-sent files are harmless', 'CI pipeline running'] },
@@ -145,7 +145,7 @@ const W = [
     get: ['A team that runs it', 'A roadmap for the next phase'] },
 ];
 const RAG = { g: ['#12a072', 'On track'], a: ['#e0901a', 'Watch: needs a decision or other people\'s time'] };
-const PH = { d: 'Discover', a: 'Assess', b: 'Build', p: 'Prove & explain', h: 'Hand over' };
+const PH = { d: 'Discover', a: 'Shape & scope', m: 'Mobilise', b: 'Deliver & assure', p: 'Deliver & assure', h: 'Build capability' };
 const wrap = document.getElementById('weeks');
 wrap.innerHTML = W.map((w, i) => `<button class="wk" style="background:${C[w.ph]}" aria-pressed="false" data-i="${i}">W${i + 1}</button>`).join('');
 function pick(i) {

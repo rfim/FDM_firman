@@ -4,148 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R. Firman Insan Muhammad · Senior Consultant, Data &amp; AI</title>
-<meta name="description" content="Senior Data &amp; AI consultant, London. 10+ years delivering governed data platforms and production AI for financial services and insurance clients.">
+<meta name="description" content="Data and AI consultant, London. 10+ years delivering data platforms, analytics and governed AI for financial services, and building the people who run them.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f6f2;
-    --surface: #ffffff;
-    --ink: #17202a;
-    --muted: #5b6672;
-    --line: #e3e1da;
-    --accent: #0b6e4f;
-    --accent-soft: #e3f1ea;
-    --navy: #0f2338;
-    --navy-ink: #eef3f8;
-    --navy-muted: #a9bdd1;
+    --bg: #f5f5f2; --surface: #fff; --ink: #1e1e1e; --muted: #5d6058; --line: #dfe0d8;
+    --accent: #4b7a00; --accent-soft: #eef8d2; --lime: #c5ff00; --dark: #141414; --dark-ink: #f4f4f0; --dark-muted: #b3b6ad;
+    --display: "Barlow Condensed", "Arial Narrow", Inter, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f1418;
-      --surface: #161d23;
-      --ink: #e7ecef;
-      --muted: #9aa7b2;
-      --line: #26313a;
-      --accent: #4cc79a;
-      --accent-soft: #15302a;
-      --navy: #0a1826;
-      --navy-ink: #eef3f8;
-      --navy-muted: #9db3c9;
-    }
+    :root:not([data-theme="light"]) { --bg: #101010; --surface: #1a1a1a; --ink: #ececea; --muted: #a2a59c; --line: #2c2c2c; --accent: #c5ff00; --accent-soft: #26300b; --dark: #0b0b0b; }
   }
+  :root[data-theme="dark"] { --bg: #101010; --surface: #1a1a1a; --ink: #ececea; --muted: #a2a59c; --line: #2c2c2c; --accent: #c5ff00; --accent-soft: #26300b; --dark: #0b0b0b; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif;
-  }
-  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); text-underline-offset: 3px; }
   .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
-
-  /* Header */
-  header.hero { background: var(--navy); color: var(--navy-ink); padding: 56px 0 44px; }
-  .hero h1 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 0 0 6px; }
-  .hero .role { font-size: clamp(17px, 2.4vw, 20px); font-weight: 600; color: #7fe0b8; margin: 0 0 14px; }
-  .hero .pitch { max-width: 680px; color: var(--navy-muted); margin: 0 0 22px; }
+  .topnav { background: #0b0b0b; padding: 10px 0; font-size: 14px; }
+  .topnav .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .topnav a { color: var(--dark-ink); text-decoration: none; margin-left: 14px; }
+  .topnav a.home { color: var(--lime); font-weight: 600; margin-left: 0; }
+  header.hero { background: repeating-radial-gradient(circle at 92% 20%, transparent 0 20px, rgba(197,255,0,.09) 20px 21.5px), var(--dark); color: var(--dark-ink); padding: 48px 0 40px; }
+  .hero h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(36px, 6.5vw, 60px); line-height: .95; margin: 0 0 8px; }
+  .hero .role { font-size: clamp(17px, 2.4vw, 20px); font-weight: 700; color: var(--lime); margin: 0 0 4px; }
+  .hero .focus { color: var(--dark-muted); font-size: 14px; margin: 0 0 14px; }
+  .hero .pitch { max-width: 700px; color: var(--dark-muted); margin: 0 0 20px; }
+  .hero .pitch b { color: var(--dark-ink); }
   .contact { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-  .contact a, .contact span {
-    display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 14px;
-    border: 1px solid rgba(255,255,255,.22); color: var(--navy-ink); text-decoration: none;
-  }
+  .contact a, .contact span { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(255,255,255,.22); color: var(--dark-ink); text-decoration: none; }
   .contact a:hover { background: rgba(255,255,255,.08); }
-  .contact .pill-accent { background: #7fe0b8; color: #0f2338; border-color: transparent; font-weight: 600; }
-
-  main { padding: 36px 0 56px; }
-  section { margin: 0 0 40px; }
-  h2 {
-    font-family: "Source Serif 4", Georgia, serif; font-size: 24px; margin: 0 0 16px;
-    padding-bottom: 8px; border-bottom: 2px solid var(--line);
-  }
+  .contact .pill-accent { background: var(--lime); color: #141414; border-color: transparent; font-weight: 700; }
+  main { padding: 32px 0 56px; }
+  section { margin: 0 0 36px; }
+  h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 30px; line-height: 1; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 3px solid var(--accent); }
   h3 { font-size: 17px; margin: 0; }
   p { margin: 0 0 12px; }
-
-  /* Impact tiles */
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-  .stat b { display: block; font-size: 28px; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat b { display: block; font-family: var(--display); font-size: 36px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
   .stat span { font-size: 14px; color: var(--muted); }
-
-  /* Fit cards */
-  .fit { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-  .card h3 { margin-bottom: 6px; }
-  .card p { color: var(--muted); font-size: 15px; margin: 0; }
-
-  /* Experience */
+  .life { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .life div { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 12px; padding: 12px; font-size: 14px; }
+  .life b { display: block; font-family: var(--display); text-transform: uppercase; font-size: 18px; line-height: 1.1; margin-bottom: 4px; }
+  .life span { color: var(--muted); }
   .job { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 12px; }
   .job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
   .job .org { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
-  .job .when { font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .job ul { margin: 0; padding-left: 20px; }
-  .job li { margin-bottom: 6px; }
-  .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .02em; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: middle; }
-
-  /* Delivery approach */
-  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; counter-reset: step; }
-  .flow div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 14px; }
-  .flow div::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--surface); font-size: 12px; font-weight: 700; margin-bottom: 6px; }
-  .flow b { display: block; }
-  .flow span { color: var(--muted); }
-
-  /* Skills */
+  .job .when { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .job ul { margin: 0; padding-left: 20px; } .job li { margin-bottom: 6px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: middle; }
   .skills { display: grid; grid-template-columns: 180px 1fr; gap: 8px 16px; }
-  .skills dt { font-weight: 600; }
-  .skills dd { margin: 0; color: var(--muted); }
-
-  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .edu p { margin-bottom: 6px; }
-  .edu .when { color: var(--muted); font-size: 14px; }
-
+  .skills dt { font-weight: 700; } .skills dd { margin: 0; color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .card p { color: var(--muted); font-size: 15px; margin: 6px 0 0; }
+  .edu p { margin-bottom: 6px; } .edu .when { color: var(--muted); font-size: 14px; }
   footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: 14px; }
   .print-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
-
   @media (max-width: 720px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .fit, .projects { grid-template-columns: 1fr; }
-    .flow { grid-template-columns: 1fr; }
-    .skills { grid-template-columns: 1fr; }
-    .skills dd { margin-bottom: 8px; }
+    .life { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; } .skills dd { margin-bottom: 8px; }
   }
-
   @media print {
-    :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #ddd; --accent: #0b6e4f; --accent-soft: #e3f1ea; }
-    body { font-size: 11pt; }
-    header.hero { background: #fff; color: #111; padding: 0 0 12px; border-bottom: 2px solid #0b6e4f; }
-    .hero .role { color: #0b6e4f; }
-    .hero .pitch { color: #333; }
+    :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #ddd; --accent: #4b7a00; --accent-soft: #eef8d2; }
+    body { font-size: 10.5pt; }
+    .topnav, .print-btn { display: none; }
+    header.hero { background: #fff; color: #111; padding: 0 0 10px; border-bottom: 3px solid #4b7a00; }
+    .hero .role { color: #4b7a00; } .hero .pitch, .hero .focus { color: #333; } .hero .pitch b { color: #111; }
     .contact a, .contact span { border: none; padding: 0 10px 0 0; color: #111; }
-    .contact .pill-accent { background: none; color: #0b6e4f; }
-    main { padding-top: 16px; }
-    section { margin-bottom: 18px; }
-    .stat, .card, .job, .flow div { break-inside: avoid; }
-    .print-btn, .no-print { display: none; }
+    .contact .pill-accent { background: none; color: #4b7a00; }
+    main { padding-top: 14px; } section { margin-bottom: 16px; }
+    .stat, .job, .life div, .card { break-inside: avoid; }
     a { color: inherit; text-decoration: none; }
   }
 </style>
 </head>
 <body>
-<nav class="no-print" style="background:#0a1a2b;padding:10px 0;font-size:14px"><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-  <a href="index.html" style="color:#7fe0b8;text-decoration:none;font-weight:600">&larr; NEXUS for FDM</a>
-  <span><a href="engagement.html" style="color:#eef3f8;text-decoration:none;margin-left:14px">The engagement</a><a href="pipeline.html" style="color:#eef3f8;text-decoration:none;margin-left:14px">The run</a><a href="ai.html" style="color:#eef3f8;text-decoration:none;margin-left:14px">Governed AI</a></span>
+<nav class="topnav"><div class="wrap">
+  <a class="home" href="index.html">← NEXUS for FDM</a>
+  <span><a href="engagement.html">The engagement</a><a href="pipeline.html">The run</a><a href="ai.html">Governed AI</a></span>
 </div></nav>
 
 <header class="hero">
   <div class="wrap">
     <h1>R. Firman Insan Muhammad</h1>
     <p class="role">Senior Consultant · Data &amp; AI</p>
+    <p class="focus">Data Platforms · Generative AI &amp; Governance · Solution Design · Delivery Assurance · Consultant Development</p>
     <p class="pitch">
-      10+ years delivering data platforms and production AI, including two years client-side at
-      Deloitte Consulting and four years leading the data platform of a regulated insurance marketplace.
-      I join a client team, learn its domain fast, and leave behind something that is tested, documented
-      and owned. Equally at home in a requirements workshop or deep in SQL, Spark and Python.
+      Data and AI consultant with 10+ years delivering data platforms, analytics and AI solutions, including two years at
+      <b>Deloitte Consulting</b> serving financial services clients and four years leading the data function of a regulated
+      insurance marketplace. I turn loosely defined problems into scoped, measurable delivery, then stay accountable until the
+      outcome lands. I also build people: I hire and mentor engineers, and I've taught data engineering to 100+ learners since 2019.
     </p>
     <ul class="contact">
       <li><span>London, UK</span></li>
@@ -162,151 +114,109 @@
   <section aria-labelledby="impact">
     <h2 id="impact">Impact in numbers</h2>
     <div class="stats">
+      <div class="stat"><b>42%</b><span>under budget: a Databricks lakehouse at ~$11K/month vs a $19K projection</span></div>
       <div class="stat"><b>99.7%</b><span>faster reporting: 24 hours down to under 5 minutes</span></div>
-      <div class="stat"><b>60%</b><span>fewer ad-hoc data requests through trusted self-serve</span></div>
-      <div class="stat"><b>75%</b><span>shorter nightly batch: 6 hours to 90 minutes</span></div>
-      <div class="stat"><b>42%</b><span>under cloud budget: ~$11K/month vs $19K forecast</span></div>
-      <div class="stat"><b>1,000+</b><span>qualified outcomes a day from a production RAG copilot</span></div>
-      <div class="stat"><b>50%</b><span>less manual processing for Deloitte banking &amp; insurance clients</span></div>
+      <div class="stat"><b>1,000+</b><span>qualified outcomes a day from a governed generative AI copilot</span></div>
+      <div class="stat"><b>60%</b><span>fewer ad-hoc requests, and 60% fewer data-trust escalations</span></div>
+      <div class="stat"><b>75%</b><span>shorter batch window: 6 hours to 90 minutes</span></div>
+      <div class="stat"><b>100+</b><span>learners trained, assessed and mentored into data roles</span></div>
     </div>
   </section>
 
-  <section aria-labelledby="fit">
-    <h2 id="fit">What I bring to FDM's clients</h2>
-    <div class="fit">
-      <div class="card">
-        <h3>Client-ready from day one</h3>
-        <p>Two years at Deloitte Consulting running requirements workshops, shaping solution designs with engagement leads and presenting to senior client stakeholders.</p>
-      </div>
-      <div class="card">
-        <h3>Financial services domain</h3>
-        <p>Banking and insurance clients at Deloitte, then four years in regulated insurance: policies, quotes, commissions, PII and audit-traceable lineage.</p>
-      </div>
-      <div class="card">
-        <h3>Data foundations that make AI work</h3>
-        <p>Governed lakehouse, semantic layer and data quality first, then the AI on top: a RAG copilot and an MCP server that lets agents query certified data safely.</p>
-      </div>
-      <div class="card">
-        <h3>I train and mentor</h3>
-        <p>Data Engineering Instructor at HACKTIV8 since 2019 (100+ learners in Databricks, Spark and dbt). Mentored 3–5 engineers, two promoted to Senior; halved onboarding time.</p>
-      </div>
+  <section aria-labelledby="lifecycle">
+    <h2 id="lifecycle">Consulting lifecycle, evidenced</h2>
+    <div class="life">
+      <div><b>Discover</b><span>Requirements workshops with Finance, Marketing, Product and client teams</span></div>
+      <div><b>Shape &amp; scope</b><span>Options, phasing and cost model: $11K/month against a $19K projection</span></div>
+      <div><b>Mobilise</b><span>Team shape, standards, data contracts; onboarding cut from 4 to 2 weeks</span></div>
+      <div><b>Deliver &amp; assure</b><span>500+ quality gates, SLAs, risk and governance; outcomes measured</span></div>
+      <div><b>Build capability</b><span>Hiring, mentoring, 2 promotions, 100+ learners taught</span></div>
     </div>
-  </section>
-
-  <section aria-labelledby="approach">
-    <h2 id="approach">How I deliver</h2>
-    <div class="flow">
-      <div><b>Capture</b><span>sources, CDC, snapshots</span></div>
-      <div><b>Standardise</b><span>typed, tested staging</span></div>
-      <div><b>Model</b><span>3NF or Kimball, grain protected</span></div>
-      <div><b>Explain</b><span>one agreed metric, named owner</span></div>
-      <div><b>Release</b><span>CI tests before trust</span></div>
-    </div>
-    <p style="margin-top:12px;color:var(--muted)">Incremental, not big-bang: ship trusted marts early, agree definitions with the people who make the decisions, and gate every release on tests.</p>
   </section>
 
   <section aria-labelledby="experience">
     <h2 id="experience">Experience</h2>
 
     <article class="job">
-      <div class="job-head">
-        <h3>Lead Data Engineer <span class="tag">Platform owner · team of 3–5</span></h3>
-        <span class="when">May 2022 – 2026</span>
-      </div>
-      <p class="org">Lifepal Technologies · insurance marketplace (regulated financial services) · London, UK (remote)</p>
+      <div class="job-head"><h3>Lead Data Engineer <span class="tag">Regulated financial services</span></h3><span class="when">May 2022 – Present</span></div>
+      <p class="org">Lifepal Technologies · insurance marketplace · London, UK (remote)</p>
       <ul>
-        <li><strong>Greenfield analytics platform, owned end to end:</strong> Snowflake and Databricks/Delta Lake with dbt as the transformation layer, Kafka + Debezium CDC, delivered incrementally. Reporting delay cut from 24 hours to under 5 minutes.</li>
-        <li><strong>Partnering with the business:</strong> started from the decisions Finance, Marketing and Product had to make, agreed canonical metrics with named owners, and served them through a dbt semantic layer into Power BI and Tableau. Ad-hoc requests down 60%.</li>
-        <li><strong>Data modelling:</strong> business concepts (policies, quotes, partners, commissions) taken from conceptual to physical: 3NF where integrity mattered, Kimball star schemas with conformed dimensions for analysts; SCD Type 2 history for as-of reporting.</li>
-        <li><strong>Quality and governance:</strong> 500+ Great Expectations checks plus dbt tests in CI, freshness and volume anomaly holds, PII masking and role-based access. Data-trust escalations down 60%, duplicates down 40%.</li>
-        <li><strong>AI on governed data:</strong> led a production RAG copilot over curated Gold data and documents (1,000+ qualified outcomes a day), with evaluation, PII guardrails and freshness gates; built an MCP server so AI agents query certified dbt models and lineage, not raw tables.</li>
-        <li><strong>Engineering &amp; cost:</strong> CI/CD on GitHub Actions, Terraform, Airflow. Spark and SQL tuning took the nightly batch from 6 hours to 90 minutes; spend held at ~$11K/month against a $19K forecast.</li>
+        <li><strong>Shaped a platform programme from business outcomes:</strong> ran discovery with Finance, Marketing and Product leads to agree the outcomes that mattered (trusted KPIs, faster reporting, lower cost), then turned them into a phased Databricks and Delta Lake roadmap with clear scope, dependencies and success measures. Presented options and trade-offs to senior leadership and secured sign-off. Delivered at about $11K/month against a $19K projection.</li>
+        <li><strong>Delivery with measurable outcomes:</strong> batch window cut from 6 hours to 90 minutes; Kafka and Debezium CDC brought reporting latency from 24 hours to under 5 minutes (99.7%). Governed, certified self-serve datasets cut ad-hoc requests by 60%, freeing analysts for higher-value work.</li>
+        <li><strong>Generative AI adoption, governed:</strong> led a production RAG copilot grounded on curated Gold-layer data, serving 1,000+ qualified outcomes a day. Defined the guardrails that made it safe to adopt in a regulated business: PII masking, data contracts, freshness thresholds and evaluation before release. Built an internal MCP server so AI agents use governed tools rather than raw access.</li>
+        <li><strong>Delivery assurance and governance:</strong> 500+ Great Expectations checks enforced in CI, role-based access, audit-traceable lineage, SLA monitoring and blameless post-mortems; data-trust escalations fell by 60%. ML pipelines for risk and fraud models with drift monitoring and retraining.</li>
+        <li><strong>Talent leadership:</strong> led 3–5 engineers with full people responsibility: hiring (CV screening, interviewing, assessment design), performance reviews, budget and capacity planning. Two engineers promoted to Senior; onboarding halved from 4 weeks to 2 through playbooks and pairing.</li>
       </ul>
     </article>
 
     <article class="job">
-      <div class="job-head">
-        <h3>Data Consultant <span class="tag">Consulting</span></h3>
-        <span class="when">May 2020 – May 2022</span>
-      </div>
-      <p class="org">Deloitte Consulting · Indonesia</p>
+      <div class="job-head"><h3>Data Consultant <span class="tag">Consulting</span></h3><span class="when">May 2020 – May 2022</span></div>
+      <p class="org">Deloitte Consulting (Big Four advisory) · Indonesia</p>
       <ul>
-        <li>Designed and delivered Snowflake and dbt data warehouses on Azure and AWS for enterprise banking and insurance clients, from source ingestion to dimensional models and BI.</li>
-        <li>Ran requirements workshops, shaped solution designs with engagement leads and presented to senior client stakeholders. Reduced manual processing by 50% across three business units.</li>
+        <li>Delivered client-facing data engagements for enterprise financial services clients: facilitated requirements workshops, shaped solution designs and delivery plans with engagement leads, and presented progress and recommendations to client stakeholders.</li>
+        <li>Built Azure and AWS data platforms with dbt and Snowflake alongside client analysts and IT teams; reduced manual processing by 50% across three business units. Contributed reusable patterns (dimensional modelling, ELT templates) back to the team.</li>
       </ul>
     </article>
 
     <article class="job">
-      <div class="job-head">
-        <h3>Data Consultant <span class="tag">Consulting</span></h3>
-        <span class="when">Dec 2019 – May 2020</span>
-      </div>
+      <div class="job-head"><h3>Data Consultant <span class="tag">Consulting</span></h3><span class="when">Dec 2019 – May 2020</span></div>
       <p class="org">ATI Business Group · Jakarta, Indonesia</p>
-      <ul>
-        <li>Advised on and delivered a client's legacy ETL migration to cloud-native ELT: 20% lower cost, 30% faster queries.</li>
-      </ul>
+      <ul><li>Advised on and delivered a legacy ETL migration to cloud-native ELT: 20% cost reduction, 30% faster queries.</li></ul>
     </article>
 
     <article class="job">
-      <div class="job-head">
-        <h3>Software Engineer</h3>
-        <span class="when">Jan 2016 – Feb 2019</span>
-      </div>
+      <div class="job-head"><h3>Software Engineer</h3><span class="when">Jan 2016 – Feb 2019</span></div>
       <p class="org">PT Astra International Tbk &amp; early career · Indonesia</p>
-      <ul>
-        <li>Built Python data pipelines and SQL reporting for large-scale operational systems.</li>
-      </ul>
+      <ul><li>Built Python data pipelines and SQL analytics models for large-scale operational workloads.</li></ul>
+    </article>
+  </section>
+
+  <section aria-labelledby="teaching">
+    <h2 id="teaching">Capability building &amp; teaching</h2>
+    <article class="job">
+      <div class="job-head"><h3>Data Engineering Instructor, HACKTIV8 <span class="tag">Train and deploy</span></h3><span class="when">2019 – Present</span></div>
+      <p class="org">Remote</p>
+      <ul><li>Design and teach the curriculum for Databricks, Spark, dbt and dimensional modelling; 100+ career-switchers and engineers trained, assessed and mentored into data roles. Direct experience of the train-and-deploy model: skills matrices, assessments and progression.</li></ul>
+    </article>
+    <article class="job">
+      <div class="job-head"><h3>Maintainer, Kelas Semanggi</h3><span class="when"><a href="https://github.com/rfim">github.com/rfim</a></span></div>
+      <p class="org">Open-source teaching initiative</p>
     </article>
   </section>
 
   <section aria-labelledby="skills">
     <h2 id="skills">Skills</h2>
     <dl class="skills">
-      <dt>Consulting</dt><dd>Requirements workshops, solution design, stakeholder management, presenting to senior audiences, mentoring and training</dd>
-      <dt>Data engineering</dt><dd>SQL (advanced), Python, PySpark, dbt (expert), Airflow, Kafka + Debezium CDC</dd>
-      <dt>Platforms</dt><dd>Snowflake, Databricks &amp; Delta Lake, BigQuery; Azure, AWS, Google Cloud</dd>
-      <dt>Modelling</dt><dd>Conceptual → logical → physical; 3NF; Kimball facts and conformed dimensions; SCD Type 2; semantic layers</dd>
-      <dt>Generative AI</dt><dd>RAG, embeddings and vector search, AI agents and MCP servers, evaluation and guardrails</dd>
-      <dt>Quality &amp; governance</dt><dd>Great Expectations, data contracts, observability, PII masking, RBAC, lineage</dd>
-      <dt>BI</dt><dd>Power BI, Tableau, Apache Superset</dd>
-      <dt>Delivery</dt><dd>GitHub Actions CI/CD, Terraform, Docker</dd>
+      <dt>Consulting</dt><dd>Discovery and requirements workshops, solution shaping, scoping and estimation, stakeholder management, presenting to senior audiences, delivery assurance, risk and governance</dd>
+      <dt>Data &amp; platforms</dt><dd>Databricks, Delta Lake, Spark, dbt, Airflow, Kafka + Debezium CDC, Snowflake, data modelling, migration</dd>
+      <dt>AI &amp; ML</dt><dd>Generative AI and RAG, AI governance and guardrails, MCP, ML pipelines (LightGBM, XGBoost, scikit-learn), drift monitoring</dd>
+      <dt>Governance &amp; BI</dt><dd>Data contracts, Great Expectations, lineage, RBAC, PII masking, KPI and semantic layers, self-serve analytics</dd>
+      <dt>Cloud</dt><dd>Azure (Databricks, ADLS Gen2, Data Factory), AWS, Google Cloud (certified)</dd>
+      <dt>People</dt><dd>Hiring and assessment, mentoring, performance reviews, curriculum and skills-path design</dd>
     </dl>
   </section>
 
   <section aria-labelledby="work">
     <h2 id="work">Selected work</h2>
-    <div class="projects">
-      <div class="card" style="grid-column:1/-1">
-        <h3><a href="index.html">NEXUS for FDM</a></h3>
-        <p>One Data &amp; AI engagement at a fictional UK bank, end to end on synthetic data: six planted problems (re-sent and late files, CRM matching, overwritten history, PII, conflicting metrics) caught by a tested Python and SQL pipeline, a 12-week engagement plan, and a governed retrieval demo.</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://rfim.github.io/nexus-playstation-partners/">NEXUS case study</a></h3>
-        <p>End-to-end analytics case study on synthetic data, runnable with dbt Core and DuckDB: snapshots, lifecycle modelling, a versioned metric contract and CI. Ends with the questions I'd settle with stakeholders first.</p>
-      </div>
-      <div class="card">
-        <h3><a href="https://rfim.github.io/DE_leet_code/">DE Interview Lab</a></h3>
-        <p>Data engineering problems worked through as interview dialogue, with code evolution, traces and animated walkthroughs: Python models, Flink jobs, SQL and CQL.</p>
-      </div>
+    <div class="card">
+      <h3><a href="index.html">NEXUS for FDM</a></h3>
+      <p>One Data &amp; AI engagement at a fictional UK bank, end to end on synthetic data: six planted problems (re-sent and late files, CRM matching, overwritten history, PII, conflicting metrics) caught by a tested Python and SQL pipeline, a 12-week engagement plan, and a governed AI demo. Also: <a href="https://rfim.github.io/nexus-playstation-partners/">NEXUS case study</a> (dbt + DuckDB) and <a href="https://rfim.github.io/DE_leet_code/">DE Interview Lab</a>.</p>
     </div>
   </section>
 
   <section aria-labelledby="education" class="edu">
-    <h2 id="education">Education &amp; certification</h2>
-    <p><strong>MSc Computer Science</strong>, Université de Versailles Saint-Quentin-en-Yvelines (UVSQ), France <span class="when">· 2014–2015</span></p>
-    <p><strong>BEng Computer Software Engineering</strong>, Institut Teknologi Sepuluh Nopember (ITS), Indonesia <span class="when">· 2010–2014</span></p>
-    <p><strong>Google Cloud Professional Data Engineer</strong> (previously certified)</p>
-    <p><strong>Data Engineering Instructor</strong>, HACKTIV8 <span class="when">· 2019–present</span></p>
+    <h2 id="education">Education &amp; certifications</h2>
+    <p><strong>Master's Degree, Computer Science</strong>, Université de Versailles Saint-Quentin-en-Yvelines (UVSQ), France <span class="when">· 2014–2015</span></p>
+    <p><strong>Bachelor's Degree, Computer Software Engineering</strong>, Institut Teknologi Sepuluh Nopember (ITS), Surabaya, Indonesia <span class="when">· 2010–2014</span></p>
+    <p><strong>Google Cloud Certified: Professional Data Engineer</strong></p>
   </section>
-
 </main>
 
 <footer>
   <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-    <span>Prepared for FDM Group · Senior Consultant, Data &amp; AI Consulting</span>
+    <span>Prepared for FDM Group · Senior Consultant, Data &amp; AI Consulting · independent application, not affiliated with FDM</span>
     <button class="print-btn" onclick="window.print()">Save as PDF</button>
   </div>
 </footer>
-
 </body>
 </html>
