@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS for FDM · Vim</title>
+<meta name="description" content="An independent Data &amp; AI consulting portfolio by R. Firman Insan Muhammad (Vim) for FDM Group: one client engagement at a fictional UK bank, from day one to handover, on synthetic data with code that runs.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>NEXUS <small>for FDM</small></a>
+  <nav aria-label="Primary">
+    <a href="engagement.html">The engagement</a>
+    <a href="pipeline.html">The run, step by step</a>
+    <a href="ai.html">Governed AI</a>
+    <a href="https://github.com/rfim/FDM_firman">GitHub ↗</a>
+    <a href="cv.html" class="cv">CV</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero">
+  <div class="shell">
+    <div class="built" aria-label="Built at Lifepal and Deloitte, presented to FDM">
+      <div><small>Built at</small><span class="logo-tile"><img src="assets/lifepal.png" alt="Lifepal" width="70" height="25"><span class="dl">Deloitte<b>.</b></span></span></div>
+      <i aria-hidden="true">→</i>
+      <div><small>Presented to</small><span class="to">FDM Group</span></div>
+    </div>
+    <p class="kicker">Senior Consultant · Data &amp; AI Consulting</p>
+    <h1>NEXUS</h1>
+    <p class="sub">A consultant joins a bank's data team on Monday. By handover, every number is counted once, explained once, and safe to put AI on.</p>
+    <p class="lede">I'm <b>Vim</b>, R. Firman Insan Muhammad, a data and AI consultant in London. I spent two years at <b>Deloitte Consulting</b> delivering data warehouses for banking and insurance clients, then four years leading the data platform at <b>Lifepal</b>, a regulated insurance marketplace. This site is one client engagement, played out end to end on a fictional UK bank with synthetic data. The code runs, and every number here comes from its last run.</p>
+    <p class="mono" style="font-size:.86rem;color:#9cc0b7;margin:.2rem 0 1rem">Discover → Assess → <b>Land · Standardise · Model · Prove · Explain</b> → Hand over · <span data-k="meta.total_ms">–</span> ms, <span data-k="quality_passed">–</span>/8 quality rules, 11 tests</p>
+    <div class="cta">
+      <a class="button b-mint" href="pipeline.html"><span class="live" aria-hidden="true"></span>Watch the run, step by step →</a>
+      <a class="button b-primary" href="engagement.html">The 12-week engagement →</a>
+      <a class="button b-primary" href="ai.html"><span class="live" aria-hidden="true"></span>Try governed AI in your browser →</a>
+      <a class="button b-ghost" href="#problems">Six problems, found and fixed</a>
+      <a class="button b-ghost" href="cv.html">CV (print to PDF)</a>
+    </div>
+    <div class="proof"><b>PROVEN AT LIFEPAL &amp; DELOITTE</b>
+      <span class="chip dark">24h → &lt;5m reporting</span><span class="chip dark">6h → 90m nightly batch</span>
+      <span class="chip dark">$11K vs $19K forecast</span><span class="chip dark">−60% ad-hoc requests</span>
+      <span class="chip dark">500+ quality checks in CI</span><span class="chip dark">−50% manual processing (Deloitte)</span></div>
+  </div>
+</section>
+
+<section class="section" id="path">
+  <div class="shell">
+    <div class="index"><span>01 · The path</span><span>what runs in this repo</span></div>
+    <div class="head"><h2>From a messy estate to trusted numbers. <em>Proven, not assumed.</em></h2>
+      <p>The client is <b>Northgate Bank</b>, a fictional UK retail bank. On day one they hand over what most banks hand over: a core banking table that gets overwritten in place, a CRM keyed differently, daily transaction files from an upstream batch, and a customer report that everyone uses and nobody trusts.</p></div>
+    <div class="path">
+      <div class="step"><div class="n">01 · LAND</div><div class="bigw">Keyed</div><p>Files load in the order they arrive, keyed on the transaction id, so a re-sent file inserts nothing.</p></div>
+      <div class="step"><div class="n">02 · STANDARDISE</div><div class="bigw">Matched</div><p><b data-k="matching.matched">–</b> CRM records linked to core banking. A naive join finds <b data-k="matching.naive_exact_join">–</b>.</p></div>
+      <div class="step"><div class="n">03 · MODEL</div><div class="bigw">SCD2</div><p>Address history rebuilt from month-end snapshots: <b data-k="history.versions">–</b> versions, so "as of a date" has a correct answer.</p></div>
+      <div class="step"><div class="n">04 · PROVE</div><div class="bigw"><span data-k="close.reconciled_after">–</span>/12</div><p>Months reconcile to the ledger. An incomplete month is held, never published wrong.</p></div>
+      <div class="step"><div class="n">05 · EXPLAIN</div><div class="bigw">Contracts</div><p>"Active customer" meant <b data-k="metrics.finance_active">–</b> to Finance and <b data-k="metrics.marketing_active">–</b> to Marketing. Now it's two named metrics, each with an owner.</p></div>
+    </div>
+    <div class="callout" style="margin-top:1.2rem"><b>The engine doesn't matter, the rules do.</b> This repo uses Python and SQL on SQLite, so it runs anywhere with nothing to install. On a client the same rules would be dbt models and tests on Snowflake or Databricks, which is what I built at Lifepal and Deloitte.</div>
+  </div>
+</section>
+
+<section class="section dark" id="problems">
+  <div class="shell">
+    <div class="index"><span>02 · Six problems</span><span>planted in the data, caught in the run</span></div>
+    <div class="head"><h2>What a bank's data really looks like. <em>And what it takes.</em></h2>
+      <p>The generator plants six problems I've met on real client estates. Each one has a test in <code>tests/test_pipeline.py</code>. The "before" column is the estate as found. The "after" column is the pipeline.</p></div>
+    <div class="grid g3" id="problem-cards"></div>
+    <div class="cta"><a class="button b-mint" href="pipeline.html"><span class="live" aria-hidden="true"></span>Watch all six, step by step →</a></div>
+  </div>
+</section>
+
+<section class="section alt" id="built">
+  <div class="shell">
+    <div class="index"><span>03 · Built at Lifepal &amp; Deloitte</span><span>regulated financial services</span></div>
+    <div class="head"><h2>Different client. <em>Same playbook.</em></h2>
+      <p>FDM places consultants with banks, insurers and other organisations where data has to be right and auditable. That's the only kind of data work I've done for six years.</p></div>
+    <div class="grid g2">
+      <div class="card top-a"><div class="kicker">Deloitte Consulting · 2020–2022</div>
+        <h3 style="margin:.4rem 0">Client-side, banking and insurance</h3>
+        <ul><li>Ran requirements workshops and shaped solution designs with engagement leads</li><li>Delivered Snowflake and dbt warehouses on Azure and AWS, from source ingestion to BI</li><li>Presented to senior client stakeholders</li><li>Cut manual processing by 50% across three business units</li></ul></div>
+      <div class="card top-w"><div class="kicker" style="color:var(--warn)">Lifepal · 2022–2026</div>
+        <h3 style="margin:.4rem 0">Owned a regulated platform, end to end</h3>
+        <ul><li>Greenfield analytics on Snowflake and Databricks with dbt; CDC with Kafka and Debezium</li><li>Canonical metrics agreed with Finance, Marketing and Product, with named owners</li><li>PII masking, role-based access and lineage that hold up to an audit</li><li>A production RAG copilot and an MCP server on certified data</li></ul></div>
+    </div>
+    <div class="grid g5 keep2" style="margin-top:1.2rem">
+      <div class="card"><div class="big">99.7%</div><p>Reporting latency cut from 24 hours to under 5 minutes.</p></div>
+      <div class="card"><div class="big">75%</div><p>Nightly batch cut from 6 hours to 90 minutes.</p></div>
+      <div class="card"><div class="big">$11K</div><p>Monthly platform cost, against a $19K forecast.</p></div>
+      <div class="card"><div class="big">−60%</div><p>Ad-hoc requests and data-trust escalations.</p></div>
+      <div class="card"><div class="big">1,000+</div><p>Qualified outcomes a day from a governed RAG copilot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="run">
+  <div class="shell">
+    <div class="index"><span>04 · The last run</span><span>python3 run.py</span></div>
+    <div class="head"><h2>What the run <em>actually did.</em></h2>
+      <p>One year of a small bank: <span data-k="meta.customers">–</span> customers, <span data-k="meta.accounts">–</span> accounts, <span data-k="meta.transactions">–</span> transactions in <span data-k="meta.files">–</span> daily files, and <span data-k="meta.crm_records">–</span> CRM records. The figures are read from <code>assets/data/site.json</code>, which the run writes, and a test fails if they drift from the code.</p></div>
+    <div class="tablewrap"><table id="scorecard"><thead><tr><th>Check</th><th>Estate as found</th><th>After the pipeline</th><th>Test</th></tr></thead><tbody></tbody></table></div>
+    <div class="grid g2" style="margin-top:1rem">
+      <div class="card"><h3>Step timings</h3><div id="steps"></div></div>
+      <div class="card"><h3>Quality rules on silver and gold</h3><div id="quality"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="ai">
+  <div class="shell">
+    <div class="index"><span>05 · Data &amp; AI</span><span>the foundations come first</span></div>
+    <div class="head"><h2>AI on data you can defend. <em>Not on raw tables.</em></h2>
+      <p>Most "AI projects" at a bank fail on the data underneath them. At Lifepal the copilot only read curated, certified data, behind access rules and guardrails. The demo page runs the same pattern in your browser: retrieval with an access filter, PII redaction, citations, and a refusal when the evidence is weak.</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="kicker" style="color:var(--mint)">1 · Govern</div><h3>Certified sources only</h3><p>The assistant reads gold tables and approved documents, never raw extracts.</p></div>
+      <div class="card"><div class="kicker" style="color:var(--mint)">2 · Filter</div><h3>Access before retrieval</h3><p>A contact-centre agent and a risk analyst see different documents for the same question.</p></div>
+      <div class="card"><div class="kicker" style="color:var(--mint)">3 · Guard</div><h3>Redact and cite</h3><p>PII is masked in the question and the answer. Every answer names its source.</p></div>
+      <div class="card"><div class="kicker" style="color:var(--mint)">4 · Refuse</div><h3>Weak evidence → no answer</h3><p>Below a similarity threshold it says "I don't know" and routes to a person.</p></div>
+    </div>
+    <div class="cta"><a class="button b-mint" href="ai.html"><span class="live" aria-hidden="true"></span>Try it in your browser →</a></div>
+  </div>
+</section>
+
+<section class="section alt" id="role">
+  <div class="shell">
+    <div class="index"><span>06 · The role, line by line</span><span>where I've done it before</span></div>
+    <div class="head"><h2>Consultant first. <em>Engineer underneath.</em></h2><p>What a Senior Consultant in Data &amp; AI is asked to do at a client, and where I've done it.</p></div>
+    <div class="tablewrap"><table>
+      <tr><th>The client needs</th><th>What I've done</th><th>Here</th></tr>
+      <tr><td class="k">Settle in fast and earn trust</td><td>Joined Deloitte banking and insurance engagements mid-flight; ran discovery workshops in week one.</td><td><a href="engagement.html">The engagement</a></td></tr>
+      <tr><td class="k">Assess an existing estate honestly</td><td>Audited Lifepal's fragile batch setup before redesigning it, then shipped trusted marts incrementally instead of a big-bang rewrite.</td><td><a href="#problems">Six problems</a></td></tr>
+      <tr><td class="k">Modern data platforms</td><td>Snowflake, Databricks and Delta Lake, dbt, Airflow, Kafka + Debezium CDC, on Azure and AWS.</td><td><a href="https://github.com/rfim/FDM_firman/tree/main/nexus"><code>nexus/</code></a></td></tr>
+      <tr><td class="k">Numbers the business agrees on</td><td>Canonical metrics with named owners in a dbt semantic layer; ad-hoc requests down 60%.</td><td><a href="pipeline.html#explain">Metric contracts</a></td></tr>
+      <tr><td class="k">Regulated data handled properly</td><td>PII masking, role-based access, SCD2 history and lineage on insurance and banking data.</td><td><a href="pipeline.html#pii">PII</a> · <a href="pipeline.html#history">History</a></td></tr>
+      <tr><td class="k">AI that's safe to deploy</td><td>Production RAG copilot with evaluation, PII guardrails and freshness gates; MCP server over certified models.</td><td><a href="ai.html">Governed AI</a></td></tr>
+      <tr><td class="k">Leave the client stronger</td><td>Mentored 3–5 engineers (two promoted to Senior), halved onboarding; taught 100+ learners at HACKTIV8 since 2019.</td><td><a href="engagement.html#handover">Handover</a></td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="section" id="me">
+  <div class="shell">
+    <div class="index"><span>07 · About me</span><span>London · UK right to work · no sponsorship</span></div>
+    <div class="grid g2">
+      <div><h3 style="font-size:24px">R. Firman Insan Muhammad <span class="muted" style="font-weight:500">(Vim)</span></h3>
+        <p class="muted">10+ years in data: software engineer at Astra International, data consultant at ATI Business Group and Deloitte Consulting, then Lead Data Engineer at Lifepal. MSc Computer Science (UVSQ, France). Data Engineering Instructor at HACKTIV8 since 2019. Equally at home in a requirements workshop or deep in SQL, Spark and Python.</p>
+        <div class="cta"><a class="button b-accent" href="cv.html">Read the CV →</a><a class="button b-light" href="mailto:firman.insan.m@gmail.com">Email</a><a class="button b-light" href="https://linkedin.com/in/firmaninsan">LinkedIn</a></div></div>
+      <div class="card"><h3>What's real here</h3><ul>
+        <li><b>Real:</b> my Lifepal and Deloitte outcomes, and all the code in this repo, which runs end to end.</li>
+        <li><b>Synthetic:</b> Northgate Bank and every customer, account and transaction in it.</li>
+        <li><b>Not affiliated:</b> this is an independent application. FDM Group did not make or endorse it.</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="shell"><span>NEXUS for FDM · R. Firman Insan Muhammad (Vim) · synthetic data</span><span>Run: <span data-k="meta.generated_at">–</span></span></div></footer>
+
+<script src="assets/common.js?v=1"></script>
+<script>
+(async () => {
+  const d = await NX.load();
+  NX.fill();
+  const icons = ['⧉', '⏱', '⇄', '⟲', '⚿', '≡'];
+  const why = [
+    'An upstream restart re-sent one day\'s file. Loaded as delivered, August is overstated.',
+    'Three month-end files arrived after the close. Published at close, those months are wrong.',
+    'CRM writes "SMITH, John", "john  smith" and "J. Smith". A plain join misses most of them.',
+    'Core banking overwrites addresses in place. "Where did they live in June?" has no answer.',
+    'The report everyone uses carries email, phone and full postcode to every reader.',
+    'Finance and Marketing both report "active customers" and get different numbers.',
+  ];
+  document.getElementById('problem-cards').innerHTML = d.scorecard.map((s, i) => `
+    <div class="card"><div class="kicker" style="color:var(--mint)">${icons[i]} Problem ${i + 1}</div>
+      <h3>${NX.esc(s.check)}</h3><p>${why[i]}</p>
+      <p><span class="chip bad">${NX.esc(s.before)}</span> → <span class="chip dark">${NX.esc(s.after)}</span></p></div>`).join('');
+  document.querySelector('#scorecard tbody').innerHTML = d.scorecard.map(s => `
+    <tr><td class="k">${NX.esc(s.check)}</td><td><span class="fail">✗</span> ${NX.esc(s.before)}</td><td>${NX.esc(s.after)}</td><td class="${s.pass ? 'pass' : 'fail'}">${s.pass ? 'PASS' : 'FAIL'}</td></tr>`).join('');
+  const max = Math.max(...d.steps.map(s => s.ms));
+  document.getElementById('steps').innerHTML = d.steps.map(s => `
+    <div style="display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;font-size:14px;margin:6px 0">
+      <div><div>${NX.esc(s.step)}</div><div style="height:6px;border-radius:3px;background:var(--accent);width:${Math.max(2, s.ms / max * 100)}%"></div></div>
+      <div class="mono" style="text-align:right">${s.ms} ms</div></div>`).join('');
+  document.getElementById('quality').innerHTML = d.quality.map(q => `
+    <div style="display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)">
+      <span>${NX.esc(q.rule)}</span><span class="${q.failures ? 'fail' : 'pass'}">${q.failures ? q.failures + ' fail' : '✓ 0'}</span></div>`).join('');
+})();
+</script>
+</body>
+</html>

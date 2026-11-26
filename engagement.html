@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The engagement · NEXUS for FDM</title>
+<meta name="description" content="How I'd run a 12-week Data &amp; AI engagement at a bank: discovery, assessment, incremental delivery, sign-off and handover.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<style>
+  .timeline { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 8px 0 4px; }
+  .wk { border: 0; border-radius: 8px; padding: 10px 0; font: 600 13px Inter, sans-serif; cursor: pointer; color: #fff; opacity: .4; transition: opacity .2s, transform .2s; }
+  .wk[aria-pressed="true"] { opacity: 1; transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.15); }
+  .wk:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .ph-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .ph-row span { border-top: 3px solid; padding-top: 4px; }
+  .detail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .detail .card h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .detail .card ul { margin: 0; }
+  .rag { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
+  .stake { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 800px) { .detail { grid-template-columns: 1fr; } .stake { grid-template-columns: 1fr; } .wk { font-size: 11px; padding: 8px 0; } .ph-row { font-size: 9px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>NEXUS <small>for FDM</small></a>
+  <nav aria-label="Primary">
+    <a href="engagement.html">The engagement</a>
+    <a href="pipeline.html">The run, step by step</a>
+    <a href="ai.html">Governed AI</a>
+    <a href="https://github.com/rfim/FDM_firman">GitHub ↗</a>
+    <a href="cv.html" class="cv">CV</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero" style="padding:40px 0 32px">
+  <div class="shell">
+    <p class="kicker">The engagement · 12 weeks at Northgate Bank (fictional)</p>
+    <h1 style="font-size:clamp(32px,6vw,52px)">Monday to <span style="color:var(--mint)">handover.</span></h1>
+    <p class="lede">How I'd run a Data &amp; AI placement at a bank, based on how my Deloitte engagements and the Lifepal rebuild actually went. Pick a week to see what I do, who I talk to, and what the client has at the end of it. Something usable ships early. Nothing is a big-bang reveal.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="index"><span>The plan</span><span>pick a week</span></div>
+    <div class="ph-row" aria-hidden="true">
+      <span style="grid-column:span 2;border-color:#3aa7ff">Discover</span><span style="grid-column:span 2;border-color:#8b5cf6">Assess</span>
+      <span style="grid-column:span 5;border-color:var(--accent2)">Build, incrementally</span><span style="grid-column:span 2;border-color:#e0901a">Prove &amp; explain</span><span style="border-color:#ff5c8a">Hand over</span>
+    </div>
+    <div class="timeline" id="weeks" role="group" aria-label="Weeks"></div>
+    <div id="week-head" style="margin-top:18px"></div>
+    <div class="detail" id="week-detail"></div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="shell">
+    <div class="index"><span>Who I work with</span><span>the stakeholder map, week one</span></div>
+    <div class="head"><h2>Data work is <em>people work.</em></h2><p>At Deloitte the projects that went well started by finding out what each person needed to decide, not what tables they wanted. I map this in the first week and revisit it every fortnight.</p></div>
+    <div class="stake">
+      <div class="card top-a"><div class="kicker">Sponsor · Head of Data</div><h3>Wants: a platform the board can trust</h3><p>Fortnightly 30-minute steer. I bring a one-page status: progress, the numbers that changed, risks and decisions needed.</p></div>
+      <div class="card top-a"><div class="kicker">Finance · Financial Controller</div><h3>Wants: a month-end close that reconciles</h3><p>Owns <code>active_customer</code>. Signs off the reconciliation in week 10.</p></div>
+      <div class="card top-w"><div class="kicker" style="color:var(--warn)">Marketing · CRM lead</div><h3>Wants: one view of the customer</h3><p>Owns <code>engaged_customer</code>. Reviews the ambiguous matches.</p></div>
+      <div class="card top-w"><div class="kicker" style="color:var(--warn)">Risk &amp; DPO</div><h3>Wants: no PII where it shouldn't be</h3><p>Approves the gold schema and the access model before anything goes live.</p></div>
+      <div class="card"><div class="kicker" style="color:var(--muted)">Platform team</div><h3>Wants: nothing they can't run at 2am</h3><p>Pairs with me from week 5, owns the runbook at handover.</p></div>
+      <div class="card"><div class="kicker" style="color:var(--muted)">Upstream · core banking</div><h3>Wants: fewer "is the file late?" calls</h3><p>The completeness check alerts them automatically.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="handover">
+  <div class="shell">
+    <div class="index"><span>Handover</span><span>what stays when I leave</span></div>
+    <div class="head"><h2>The test of a consultant: <em>does it still work in six months?</em></h2>
+      <p>At Lifepal I mentored 3–5 engineers (two were promoted to Senior) and halved onboarding from four weeks to two with documentation and review standards. I've taught Databricks, Spark and dbt to 100+ learners at HACKTIV8 since 2019. Handover is something I'm good at, not an afterthought.</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="big">Code</div><p>In the client's repo, with CI, tests on every pull request, and a README a new joiner can follow.</p></div>
+      <div class="card"><div class="big">Runbook</div><p>What each alert means, who to call, and how to reload a month. Rehearsed once with the platform team.</p></div>
+      <div class="card"><div class="big">Contracts</div><p>Every metric has an owner, a version and a definition in the catalogue. Changes go through the owner.</p></div>
+      <div class="card"><div class="big">People</div><p>Two pairing weeks and a recorded walkthrough. The team has shipped a change on their own before I leave.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="shell"><span>NEXUS for FDM · how I'd run it, based on Deloitte and Lifepal · <a href="index.html">back to the overview</a></span><span>Northgate Bank is fictional</span></div></footer>
+
+<script src="assets/common.js?v=1"></script>
+<script>
+const C = { d: '#3aa7ff', a: '#8b5cf6', b: '#12a072', p: '#e0901a', h: '#ff5c8a' };
+const W = [
+  { ph: 'd', t: 'Access, people, inventory', rag: 'g',
+    do: ['Get access sorted on day one: accounts, VPN, read-only data access', 'Interview the six stakeholders: which decisions, which numbers, which pain', 'Inventory sources: core banking, CRM, transaction files, existing reports'],
+    who: 'Head of Data, Financial Controller, CRM lead, platform team',
+    get: ['Stakeholder map and a ways-of-working note', 'Source inventory with owners'] },
+  { ph: 'd', t: 'Follow the numbers', rag: 'g',
+    do: ['Trace one month-end number from source file to report, by hand', 'Sit with the analysts who build the customer report', 'Agree what "done" means for the engagement, in writing'],
+    who: 'Analysts, Finance, upstream core banking team',
+    get: ['A lineage sketch of the month-end close', 'Agreed success measures'] },
+  { ph: 'a', t: 'Profile the estate', rag: 'a',
+    do: ['Profile every source: keys, nulls, duplicates, arrival times', 'Find the six problems: re-sent files, late files, CRM spellings, overwritten history, PII, two "active" metrics', 'Size each one in money or hours'],
+    who: 'Platform team, Risk & DPO (on PII)',
+    get: ['Profiling results the team can rerun', 'Problem list with evidence'] },
+  { ph: 'a', t: 'Recommend and agree scope', rag: 'g',
+    do: ['Present findings: what\'s wrong, what it costs, what I\'d fix first', 'Agree a target design (bronze → silver → gold, dbt on the client\'s platform)', 'Get a decision on PII handling from the DPO'],
+    who: 'Sponsor steer, all stakeholders',
+    get: ['Assessment pack and target architecture', 'A prioritised backlog, signed off'] },
+  { ph: 'b', t: 'Land: keyed, ordered, idempotent', rag: 'g',
+    do: ['Bronze tables keyed on source ids; files loaded by arrival', 'CI on every pull request from the first commit', 'Pair with a platform engineer from today'],
+    who: 'Platform team',
+    get: ['Re-sent files are harmless', 'CI pipeline running'] },
+  { ph: 'b', t: 'First trusted mart ships', rag: 'g',
+    do: ['Completeness check and month-end reconciliation to the ledger', 'Ship the first gold table Finance can use, even if it\'s small', 'Demo it in the sponsor steer'],
+    who: 'Financial Controller, sponsor',
+    get: ['A reconciled monthly balance mart', 'An alert when a file is late'] },
+  { ph: 'b', t: 'One customer, not two', rag: 'a',
+    do: ['Normalise names and postcodes; exact rule, then a unique-only fallback', 'Build a review queue for ambiguous matches', 'Measure precision against a hand-checked sample'],
+    who: 'CRM lead, analysts',
+    get: ['Customer match table with match rule per link', 'Review queue the CRM team owns'] },
+  { ph: 'b', t: 'History you can query', rag: 'g',
+    do: ['Rebuild SCD Type 2 from snapshots; switch to dbt snapshots going forward', 'Tests: one current row per customer, no gaps or overlaps', 'Backfill and reconcile'],
+    who: 'Platform team, Risk',
+    get: ['Customer dimension with full history', 'As-of queries for regulatory asks'] },
+  { ph: 'b', t: 'Gold without raw PII', rag: 'g',
+    do: ['Customer 360 with district, hashed keys and counts', 'Masking policies and role-based access on silver', 'PII scan as a CI test'],
+    who: 'Risk & DPO, analysts',
+    get: ['Customer 360 the whole bank can read', 'DPO sign-off'] },
+  { ph: 'p', t: 'Reconciliation sign-off', rag: 'g',
+    do: ['Run three month-end closes in parallel with the old process', 'Explain every difference, in writing', 'Financial Controller signs off'],
+    who: 'Finance',
+    get: ['Signed reconciliation', 'Old process can be retired'] },
+  { ph: 'p', t: 'One meaning per metric', rag: 'a',
+    do: ['Workshop: Finance and Marketing in one room, one hour', 'Agree two named metrics, owners and versions', 'Build them once in the semantic layer; retire the copies'],
+    who: 'Finance, Marketing, analysts',
+    get: ['Metric contracts in the catalogue', 'Dashboards on the agreed metrics'] },
+  { ph: 'h', t: 'Hand over and step back', rag: 'g',
+    do: ['Runbook rehearsal: the team reloads a late month without me', 'Recorded walkthrough and README', 'Close-out: what changed, what\'s next (governed AI on gold is ready to start)'],
+    who: 'Everyone; sponsor close-out',
+    get: ['A team that runs it', 'A roadmap for the next phase'] },
+];
+const RAG = { g: ['#12a072', 'On track'], a: ['#e0901a', 'Watch: needs a decision or other people\'s time'] };
+const PH = { d: 'Discover', a: 'Assess', b: 'Build', p: 'Prove & explain', h: 'Hand over' };
+const wrap = document.getElementById('weeks');
+wrap.innerHTML = W.map((w, i) => `<button class="wk" style="background:${C[w.ph]}" aria-pressed="false" data-i="${i}">W${i + 1}</button>`).join('');
+function pick(i) {
+  const w = W[i];
+  wrap.querySelectorAll('.wk').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
+  document.getElementById('week-head').innerHTML = `<div class="kicker" style="color:${C[w.ph]}">Week ${i + 1} · ${PH[w.ph]}</div>
+    <h2 style="margin:.2rem 0 .3rem;font-size:clamp(24px,3.6vw,32px)">${w.t}</h2>
+    <p class="muted" style="margin:0"><span class="rag" style="background:${RAG[w.rag][0]}"></span>${RAG[w.rag][1]}</p>`;
+  document.getElementById('week-detail').innerHTML = `
+    <div class="card"><h4>What I do</h4><ul>${w.do.map(x => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="card"><h4>Who I work with</h4><p style="color:var(--ink)">${w.who}</p></div>
+    <div class="card" style="border-top:4px solid ${C[w.ph]}"><h4>What the client has by Friday</h4><ul>${w.get.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+}
+wrap.addEventListener('click', e => { const b = e.target.closest('.wk'); if (b) pick(+b.dataset.i); });
+wrap.addEventListener('keydown', e => {
+  const cur = [...wrap.children].findIndex(b => b.getAttribute('aria-pressed') === 'true');
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (cur + (e.key === 'ArrowRight' ? 1 : 11)) % 12; pick(n); wrap.children[n].focus(); }
+});
+pick(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+{
+ "landing": {
+  "files": 366,
+  "rows_delivered": 14614,
+  "rows_kept": 14580,
+  "duplicates_ignored": 34,
+  "resend": {
+   "file_id": "txn_20250812_resend.csv",
+   "rows": 34,
+   "inserted": 0
+  }
+ },
+ "close": {
+  "months": [
+   {
+    "month": "2025-01",
+    "ledger": 26205864,
+    "at_close": 26205864,
+    "final": 26205864,
+    "files_at_close": 31,
+    "days": 31,
+    "naive_published_wrong": false,
+    "held": false,
+    "published_on": "2025-02-02",
+    "reconciles": true
+   },
+   {
+    "month": "2025-02",
+    "ledger": 23163349,
+    "at_close": 23163349,
+    "final": 23163349,
+    "files_at_close": 28,
+    "days": 28,
+    "naive_published_wrong": false,
+    "held": false,
+    "published_on": "2025-03-02",
+    "reconciles": true
+   },
+   {
+    "month": "2025-03",
+    "ledger": 21621636,
+    "at_close": 21507836,
+    "final": 21621636,
+    "files_at_close": 30,
+    "days": 31,
+    "naive_published_wrong": true,
+    "held": true,
+    "published_on": "2025-04-09",
+    "reconciles": true
+   },
+   {
+    "month": "2025-04",
+    "ledger": 25150224,
+    "at_close": 25150224,
+    "final": 25150224,
+    "files_at_close": 30,
+    "days": 30,
+    "naive_published_wrong": false,
+    "held": false,
+    "published_on": "2025-05-02",
+    "reconciles": true
+   },
+   {
+    "month": "2025-05",
+    "ledger": 24797051,
+    "at_close": 24797051,
+    "final": 24797051,
+    "files_at_close": 31,
+    "days": 31,
+    "naive_published_wrong": false,
+    "held": false,
+    "published_on": "2025-06-02",
+    "reconciles": true
+   },
+   {
+    "month": "2025-06",
+    "ledger": 27069210,
+    "at_close": 26657135,
+    "final": 27069210,
+    "files_at_close": 29,
+    "days": 30,
+    "naive_published_wrong": true,
+    "held": true,
+    "published_on": "2025-07-04",
+    "reconciles": true
+   },
+   {
+    "month": "2025-07",
+    "ledger": 23909448,
+    "at_close": 23909448,
+    "final": 23909448,
+    "files_at_close": 31,
+    "days": 31,
+    "naive_published_wrong": false,
+    "held": false,
+    "published_on": "2025-08-02",
+    "reconciles": true
+   },
+   {
+    "month": "2025-08",
+    "ledger": 23323306,
+    "at_close": 23323306,
+    "final": 23323306,
+    "files_at_close": 31,
+    "days": 31,
+    "naive_published_wrong": false,
+    "held": false,
+    "published_on": "2025-09-02",
+    "reconciles": true
+   },
+   {
+    "month": "2025-09",
+    "ledger": 19587194,
+    "at_close": 19587194,
+    "final": 19587194,
+    "files_at_close": 30,
+    "days": 30,
+    "naive_published_wrong": false,
+    "held": false,
+    "published_on": "2025-10-02",
+    "reconciles": true
+   },
+   {
+    "month": "2025-10",
+    "ledger": 17821649,
+    "at_close": 16597387,
+    "final": 17821649,
+    "files_at_close": 30,
+    "days": 31,
+    "naive_published_wrong": true,
+    "held": true,
+    "published_on": "2025-11-15",
+    "reconciles": true
+   },
+   {
+    "month": "2025-11",
+    "ledger": 18235995,
+    "at_close": 18235995,
+    "final": 18235995,
+    "files_at_close": 30,
+    "days": 30,
+    "naive_published_wrong": false,
+    "held": false,
+    "published_on": "2025-12-02",
+    "reconciles": true
+   },
+   {
+    "month": "2025-12",
+    "ledger": 17819594,
+    "at_close": 17819594,
+    "final": 17819594,
+    "files_at_close": 31,
+    "days": 31,
+    "naive_published_wrong": false,
+    "held": false,
+    "published_on": "2026-01-02",
+    "reconciles": true
+   }
+  ],
+  "wrong_if_published_at_close": 3,
+  "held_by_completeness": 3,
+  "reconciled_after": 12,
+  "double_counted_pence_without_keys": 438205,
+  "resend_business_date": "2025-08-12"
+ },
+ "matching": {
+  "crm_records": 510,
+  "should_match": 480,
+  "prospects": 30,
+  "naive_exact_join": 79,
+  "matched_exact": 440,
+  "matched_fallback": 40,
+  "ambiguous_to_review": 0,
+  "matched": 480,
+  "correct": 480,
+  "precision": 1.0,
+  "recall": 1.0,
+  "examples": [
+   {
+    "raw_name": "LEWIS, Freya",
+    "raw_postcode": "L1 2HB",
+    "normalised": "freya lewis \u00b7 L12HB",
+    "rule": "exact",
+    "cust_id": "C00237"
+   },
+   {
+    "raw_name": "Aisha Wood",
+    "raw_postcode": "bs82wr",
+    "normalised": "aisha wood \u00b7 BS82WR",
+    "rule": "exact",
+    "cust_id": "C00571"
+   },
+   {
+    "raw_name": "A. Cooper",
+    "raw_postcode": "G2 1WX",
+    "normalised": "a cooper \u00b7 G21WX",
+    "rule": "initial + surname + dob + postcode",
+    "cust_id": "C00236"
+   }
+  ]
+ },
+ "history": {
+  "customers": 600,
+  "versions": 660,
+  "movers_detected": 60,
+  "movers_true": 60,
+  "asof": "2025-06-30",
+  "wrong_if_overwritten": 30,
+  "example": [
+   {
+    "cust_id": "C00002",
+    "postcode": "BS8 7DJ",
+    "valid_from": "0001-01-01",
+    "valid_to": "2025-07-31",
+    "is_current": 0
+   },
+   {
+    "cust_id": "C00002",
+    "postcode": "B2 7SG",
+    "valid_from": "2025-07-31",
+    "valid_to": "9999-12-31",
+    "is_current": 1
+   }
+  ]
+ },
+ "pii": {
+  "legacy_report_rows": 600,
+  "legacy_pii_cells": 1800,
+  "gold_rows": 600,
+  "gold_pii_cells": 0,
+  "gold_columns": [
+   "customer_key",
+   "district",
+   "accounts",
+   "txns_90d",
+   "last_login",
+   "email_hash"
+  ],
+  "legacy_columns": [
+   "cust_id",
+   "name",
+   "email",
+   "phone",
+   "postcode",
+   "accounts"
+  ]
+ },
+ "metrics": {
+  "as_at": "2025-12-31",
+  "customers": 600,
+  "finance_active": 506,
+  "marketing_active": 240,
+  "both": 200,
+  "contracts": [
+   {
+    "name": "active_customer",
+    "owner": "Finance",
+    "version": "1.0",
+    "definition": "a customer with at least one booked transaction in the last 90 days",
+    "value": 506
+   },
+   {
+    "name": "engaged_customer",
+    "owner": "Marketing",
+    "version": "1.0",
+    "definition": "a customer who logged in to the app in the last 30 days",
+    "value": 240
+   }
+  ]
+ },
+ "quality": [
+  {
+   "rule": "txn_id unique",
+   "failures": 0
+  },
+  {
+   "rule": "amount is not zero",
+   "failures": 0
+  },
+  {
+   "rule": "every transaction has an account",
+   "failures": 0
+  },
+  {
+   "rule": "every account has a customer",
+   "failures": 0
+  },
+  {
+   "rule": "booked within the year",
+   "failures": 0
+  },
+  {
+   "rule": "arrival on or after booking",
+   "failures": 0
+  },
+  {
+   "rule": "one current version per customer",
+   "failures": 0
+  },
+  {
+   "rule": "gold grain: one row per customer",
+   "failures": 0
+  }
+ ],
+ "scorecard": [
+  {
+   "check": "Each transaction counted once",
+   "before": "34 rows double-counted",
+   "after": "0",
+   "pass": true
+  },
+  {
+   "check": "No month-end number published incomplete",
+   "before": "3 months wrong at close",
+   "after": "3 held, 0 wrong",
+   "pass": true
+  },
+  {
+   "check": "CRM records linked to a customer",
+   "before": "79 of 480",
+   "after": "480 of 480",
+   "pass": true
+  },
+  {
+   "check": "Address answerable as of a date",
+   "before": "30 wrong as of 2025-06-30",
+   "after": "660 versions kept",
+   "pass": true
+  },
+  {
+   "check": "No raw PII in reporting tables",
+   "before": "1800 PII cells",
+   "after": "0",
+   "pass": true
+  },
+  {
+   "check": "One meaning per metric",
+   "before": "'active' = 506 or 240",
+   "after": "2 contracts, named owners",
+   "pass": true
+  }
+ ],
+ "steps": [
+  {
+   "step": "land: transaction files by arrival",
+   "ms": 10.0
+  },
+  {
+   "step": "close: completeness + reconciliation per month",
+   "ms": 12.6
+  },
+  {
+   "step": "standardise: match CRM to core banking",
+   "ms": 1.7
+  },
+  {
+   "step": "model: customer history (SCD2)",
+   "ms": 1.4
+  },
+  {
+   "step": "serve: gold customer 360 (no raw PII)",
+   "ms": 505.4
+  },
+  {
+   "step": "explain: metric contracts",
+   "ms": 0.1
+  },
+  {
+   "step": "prove: quality rules",
+   "ms": 4.4
+  }
+ ],
+ "quality_passed": 8,
+ "meta": {
+  "generated_at": "2026-11-26 18:30 UTC",
+  "seed": 7,
+  "customers": 600,
+  "accounts": 962,
+  "transactions": 14580,
+  "crm_records": 510,
+  "files": 366,
+  "total_ms": 565
+ }
+}

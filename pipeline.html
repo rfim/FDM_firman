@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The run, step by step · NEXUS for FDM</title>
+<meta name="description" content="Six problems in a fictional bank's data estate, each caught by the pipeline, replayed from the last run.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<style>
+  .stepper { position: sticky; top: 56px; z-index: 4; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .stepper .shell { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+  .stepper a { white-space: nowrap; text-decoration: none; color: var(--ink); font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+  .stepper a b { color: var(--accent); margin-right: 4px; }
+  .stepper a.on { background: var(--accent); color: #fff; border-color: var(--accent); } .stepper a.on b { color: #fff; }
+  .split { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 16px; align-items: start; }
+  .split > * { min-width: 0; }
+  .bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end; height: 190px; padding: 8px 0; }
+  .bar { position: relative; background: var(--surface2); border-radius: 6px 6px 0 0; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+  .bar .fill { background: var(--accent); border-radius: 6px 6px 0 0; transition: height .5s, background .3s; }
+  .bar.held .fill { background: var(--warn); }
+  .bar.pending .fill { background: var(--line); }
+  .bar .lab { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--muted); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 26px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .log { font-family: var(--mono); font-size: 12.5px; background: #0b1622; color: #cfe0ee; border-radius: 12px; padding: 12px; height: 230px; overflow-y: auto; }
+  .log .ok { color: #7fe0b8; } .log .hold { color: #ffc27a; } .log .bad { color: #ff9b91; }
+  .cols { display: flex; flex-wrap: wrap; gap: 6px; }
+  .col { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--line); }
+  .col.pii { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+  .col.safe { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .venn { display: flex; align-items: center; justify-content: center; height: 200px; position: relative; }
+  .venn div { position: absolute; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 13px; font-weight: 600; }
+  .venn .f { background: color-mix(in srgb, var(--accent) 22%, transparent); border: 2px solid var(--accent); }
+  .venn .m { background: color-mix(in srgb, var(--warn) 22%, transparent); border: 2px solid var(--warn); }
+  @media (max-width: 800px) { .split { grid-template-columns: minmax(0,1fr); } .bars { gap: 3px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>NEXUS <small>for FDM</small></a>
+  <nav aria-label="Primary">
+    <a href="engagement.html">The engagement</a>
+    <a href="pipeline.html">The run, step by step</a>
+    <a href="ai.html">Governed AI</a>
+    <a href="https://github.com/rfim/FDM_firman">GitHub ↗</a>
+    <a href="cv.html" class="cv">CV</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero" style="padding:40px 0 32px">
+  <div class="shell">
+    <p class="kicker">The run, step by step · Northgate Bank (synthetic)</p>
+    <h1 style="font-size:clamp(32px,6vw,52px)">Six problems. <span style="color:var(--mint)">Six fixes.</span></h1>
+    <p class="lede">Each step below is one stage of <code>nexus/pipeline.py</code>, shown with the numbers from its last run (<span data-k="meta.generated_at">–</span>, <span data-k="meta.total_ms">–</span> ms). The SQL is the rule that does the work. On a client it would be a dbt model and test.</p>
+  </div>
+</section>
+
+<nav class="stepper" aria-label="Steps"><div class="shell">
+  <a href="#land"><b>1</b>Re-sent file</a><a href="#close"><b>2</b>Late files &amp; the close</a><a href="#matching"><b>3</b>Matching</a>
+  <a href="#history"><b>4</b>History</a><a href="#pii"><b>5</b>PII</a><a href="#explain"><b>6</b>Metrics</a>
+</div></nav>
+
+<section class="section" id="land">
+  <div class="shell">
+    <div class="index"><span>1 · Land</span><span>problem: a file delivered twice</span></div>
+    <div class="head"><h2>A re-sent file <em>inserts nothing.</em></h2>
+      <p>On 12 August an upstream job restarted and delivered the day's file again two days later. Appended as delivered, <b data-k="landing.duplicates_ignored">–</b> transactions are counted twice and August is overstated by <b id="dup-gbp">–</b>.</p></div>
+    <div class="split">
+      <pre><span class="c">-- bronze is keyed on the source's own id</span>
+<span class="k">CREATE TABLE</span> bronze_txn (
+  txn_id <span class="k">TEXT PRIMARY KEY</span>, acct_id, booked_date,
+  amount_pence, file_id, arrival_date);
+
+<span class="c">-- files load in arrival order; a re-send is a no-op</span>
+<span class="k">INSERT OR IGNORE INTO</span> bronze_txn <span class="k">VALUES</span> (?,?,?,?,?,?);
+<span class="c">-- Snowflake/Databricks: MERGE ... WHEN NOT MATCHED THEN INSERT</span></pre>
+      <div class="grid g2">
+        <div class="card"><div class="big" data-k="landing.rows_delivered">–</div><p>rows delivered in <span data-k="landing.files">–</span> files</p></div>
+        <div class="card"><div class="big" data-k="landing.rows_kept">–</div><p>rows kept, exactly the number the source created</p></div>
+        <div class="card" style="grid-column:1/-1"><p class="mono" style="margin:0"><span data-k="landing.resend.file_id">–</span>: <b data-k="landing.resend.rows">–</b> rows delivered, <b data-k="landing.resend.inserted">–</b> inserted.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="close">
+  <div class="shell">
+    <div class="index"><span>2 · Prove</span><span>problem: files that arrive after month-end</span></div>
+    <div class="head"><h2>Hold the close. <em>Never publish a wrong month.</em></h2>
+      <p>Finance closes each month two days after month-end. Three month-end files arrived late (by 9, 4 and 15 days). Published at close, <b data-k="close.wrong_if_published_at_close">–</b> months would have gone out short. The fix is a completeness check: one file per business day, or the month is held and someone is told. Press replay to run the year's twelve closes.</p></div>
+    <div class="split">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Month-end net movement, as published</h3><button class="button b-accent" id="replay" style="padding:6px 14px;font-size:14px">▶ Replay the closes</button></div>
+        <div class="bars" id="bars"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>published at close, reconciles</span><span><i style="background:var(--warn)"></i>held: files missing, published once complete</span></div>
+      </div>
+      <div><div class="log" id="log" aria-live="polite"></div>
+        <pre style="margin-top:10px"><span class="c">-- completeness before publishing</span>
+<span class="k">SELECT COUNT</span>(<span class="k">DISTINCT</span> business_date) <span class="k">FROM</span> file_log
+<span class="k">WHERE</span> month = :m <span class="k">AND</span> arrival_date &lt;= :close;
+<span class="c">-- &lt; days in month  →  hold, alert, publish later</span></pre></div>
+    </div>
+    <div class="tablewrap" style="margin-top:14px"><table id="months"><thead><tr><th>Month</th><th class="num">Ledger</th><th class="num">At close</th><th class="num">Files at close</th><th>Status</th><th>Published</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="section" id="matching">
+  <div class="shell">
+    <div class="index"><span>3 · Standardise</span><span>problem: one customer, two systems, many spellings</span></div>
+    <div class="head"><h2>Same person. <em>Different shape.</em></h2>
+      <p>The CRM was keyed by a different team. A plain join on name and postcode links <b data-k="matching.naive_exact_join">–</b> of <b data-k="matching.should_match">–</b> customers. Normalising names and postcodes links <b data-k="matching.matched_exact">–</b>. A stricter fallback rule (initial + surname + date of birth + postcode, unique only) links the last <b data-k="matching.matched_fallback">–</b>. Ambiguous matches go to a person, never to a guess. The <b data-k="matching.prospects">–</b> prospects with no account stay unlinked, as they should.</p></div>
+    <div class="grid g4 keep2" style="margin-bottom:14px">
+      <div class="card"><div class="big" data-k="matching.naive_exact_join">–</div><p>naive join</p></div>
+      <div class="card"><div class="big" data-k="matching.matched">–</div><p>linked after normalising</p></div>
+      <div class="card"><div class="big" id="prec">–</div><p>precision (checked against the generator's truth)</p></div>
+      <div class="card"><div class="big" data-k="matching.ambiguous_to_review">–</div><p>sent to review</p></div>
+    </div>
+    <div class="tablewrap"><table id="examples"><thead><tr><th>CRM name</th><th>CRM postcode</th><th>Normalised key</th><th>Rule</th><th>Core customer</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="section alt" id="history">
+  <div class="shell">
+    <div class="index"><span>4 · Model</span><span>problem: history overwritten in place</span></div>
+    <div class="head"><h2>"Where did they live in June?" <em>Now has an answer.</em></h2>
+      <p>Core banking updates addresses in place. Only the month-end snapshots remember. <b data-k="history.movers_true">–</b> customers moved during the year; asked "as of <span data-k="history.asof">–</span>", the overwritten table gives the wrong postcode for <b data-k="history.wrong_if_overwritten">–</b> of them. Rebuilding SCD Type 2 from the snapshots keeps <b data-k="history.versions">–</b> versions and detects every move.</p></div>
+    <div class="split">
+      <div class="tablewrap"><table id="scd"><thead><tr><th>cust_id</th><th>postcode</th><th>valid_from</th><th>valid_to</th><th>current</th></tr></thead><tbody></tbody></table></div>
+      <pre><span class="c">-- as of any date: one row, by construction</span>
+<span class="k">SELECT</span> postcode <span class="k">FROM</span> dim_customer
+<span class="k">WHERE</span> cust_id = :id
+  <span class="k">AND</span> valid_from &lt;= :t <span class="k">AND</span> :t &lt; valid_to;
+<span class="c">-- dbt: a snapshot with strategy='check'</span>
+<span class="c">-- test: one is_current row per customer</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pii">
+  <div class="shell">
+    <div class="index"><span>5 · Serve</span><span>problem: PII in the report everyone uses</span></div>
+    <div class="head"><h2>Useful to everyone. <em>Personal to no one.</em></h2>
+      <p>The existing customer report had <b data-k="pii.legacy_pii_cells">–</b> cells of email, phone and full postcode, sent to every reader. The gold customer 360 keeps what analysts need: the postcode district, a salted email hash to join on, and counts. A scan of every gold cell for email, phone and postcode patterns finds <b data-k="pii.gold_pii_cells">–</b>.</p></div>
+    <div class="grid g2">
+      <div class="card"><div class="kicker" style="color:var(--bad)">Before · legacy customer report</div><h3 style="margin:.4rem 0 .6rem">Columns</h3><div class="cols" id="legacy-cols"></div></div>
+      <div class="card"><div class="kicker">After · gold_customer_360</div><h3 style="margin:.4rem 0 .6rem">Columns</h3><div class="cols" id="gold-cols"></div></div>
+    </div>
+    <div class="callout" style="margin-top:14px"><b>On a client:</b> raw PII stays in a restricted silver schema. Masking policies and role-based access sit on top (Snowflake masking policies or Unity Catalog column masks), and the scan runs as a test in CI so a new column can't leak quietly.</div>
+  </div>
+</section>
+
+<section class="section alt" id="explain">
+  <div class="shell">
+    <div class="index"><span>6 · Explain</span><span>problem: one word, two numbers</span></div>
+    <div class="head"><h2>"Active customer" <em>meant two things.</em></h2>
+      <p>Finance counted <b data-k="metrics.finance_active">–</b> active customers. Marketing counted <b data-k="metrics.marketing_active">–</b>. Neither was wrong, they were answering different questions. The fix isn't a better query. It's a conversation, then a contract: two named metrics, each with an owner, a version and a definition, built once in gold.</p></div>
+    <div class="split">
+      <div class="grid" id="contracts"></div>
+      <div class="card"><h3>As at <span data-k="metrics.as_at">–</span> · <span data-k="metrics.customers">–</span> customers</h3><div class="venn" id="venn"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="index"><span>Run it yourself</span><span>Python 3.10+, nothing to install</span></div>
+    <pre>git clone https://github.com/rfim/FDM_firman.git && cd FDM_firman
+python3 run.py                                   <span class="c"># the whole engagement; rewrites assets/data/site.json</span>
+python3 -m unittest discover -s tests -t . -v    <span class="c"># 11 tests: one per planted problem, plus rules</span>
+python3 -m http.server 8000                      <span class="c"># then open http://localhost:8000/</span></pre>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="shell"><span>NEXUS for FDM · synthetic data · <a href="index.html">back to the overview</a></span><span>Run: <span data-k="meta.generated_at">–</span></span></div></footer>
+
+<script src="assets/common.js?v=1"></script>
+<script>
+(async () => {
+  const d = await NX.load();
+  NX.fill();
+  document.getElementById('dup-gbp').textContent = NX.gbp(d.close.double_counted_pence_without_keys);
+  document.getElementById('prec').textContent = (d.matching.precision * 100).toFixed(0) + '%';
+
+  // closes
+  const months = d.close.months;
+  const max = Math.max(...months.map(m => Math.abs(m.ledger)));
+  const mname = ym => new Date(ym + '-01').toLocaleString('en-GB', { month: 'short' });
+  const bars = document.getElementById('bars');
+  bars.innerHTML = months.map((m, i) => `<div class="bar pending" id="b${i}" title="${m.month}"><div class="fill" style="height:0%"></div><span class="lab">${mname(m.month)}</span></div>`).join('');
+  document.querySelector('#months tbody').innerHTML = months.map(m => `<tr>
+    <td>${mname(m.month)} 2025</td><td class="num">${NX.gbp(m.ledger)}</td>
+    <td class="num ${m.at_close !== m.ledger ? 'fail' : ''}">${NX.gbp(m.at_close)}</td>
+    <td class="num">${m.files_at_close}/${m.days}</td>
+    <td>${m.held ? '<span class="hold">held</span>' : '<span class="pass">published</span>'}${m.reconciles ? ' · <span class="pass">reconciles</span>' : ''}</td>
+    <td class="mono">${m.published_on}</td></tr>`).join('');
+  const log = document.getElementById('log');
+  const show = (i, final) => {
+    const m = months[i], b = document.getElementById('b' + i);
+    b.classList.remove('pending'); b.classList.toggle('held', m.held);
+    b.querySelector('.fill').style.height = (Math.abs(final ? m.final : (m.held ? m.at_close : m.final)) / max * 100) + '%';
+  };
+  const line = (cls, txt) => { log.insertAdjacentHTML('beforeend', `<div class="${cls}">${txt}</div>`); log.scrollTop = log.scrollHeight; };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let running = false;
+  async function replay() {
+    if (running) return; running = true; log.innerHTML = '';
+    months.forEach((_, i) => { const b = document.getElementById('b' + i); b.className = 'bar pending'; b.querySelector('.fill').style.height = '0%'; });
+    const fast = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420;
+    for (let i = 0; i < months.length; i++) {
+      const m = months[i];
+      if (m.held) {
+        show(i, false);
+        line('hold', `${mname(m.month)} close: ${m.files_at_close}/${m.days} files → HOLD. Short by ${NX.gbp(m.ledger - m.at_close)} if published. Alert sent.`);
+      } else {
+        show(i, true);
+        line('ok', `${mname(m.month)} close: ${m.days}/${m.days} files → published ${NX.gbp(m.final)} · reconciles to ledger ✓`);
+      }
+      await sleep(fast);
+    }
+    for (let i = 0; i < months.length; i++) if (months[i].held) {
+      show(i, true);
+      line('ok', `${months[i].published_on}: last ${mname(months[i].month)} file arrived → published ${NX.gbp(months[i].final)} · reconciles ✓`);
+      await sleep(fast);
+    }
+    line('ok', `Year: ${d.close.reconciled_after}/12 months reconcile. 0 wrong numbers published.`);
+    running = false;
+  }
+  document.getElementById('replay').onclick = replay;
+  months.forEach((_, i) => show(i, true));
+  line('', 'Press "Replay the closes" to run the year.');
+
+  // matching examples
+  document.querySelector('#examples tbody').innerHTML = d.matching.examples.map(e => `<tr>
+    <td class="mono">"${NX.esc(e.raw_name)}"</td><td class="mono">${NX.esc(e.raw_postcode)}</td><td class="mono">${NX.esc(e.normalised)}</td>
+    <td>${NX.esc(e.rule)}</td><td class="mono pass">${NX.esc(e.cust_id || '–')}</td></tr>`).join('');
+
+  // scd
+  document.querySelector('#scd tbody').innerHTML = d.history.example.map(r => `<tr>
+    <td class="mono">${r.cust_id}</td><td class="mono">${r.postcode}</td><td class="mono">${r.valid_from}</td><td class="mono">${r.valid_to}</td><td>${r.is_current ? '<span class="pass">yes</span>' : 'no'}</td></tr>`).join('');
+
+  // pii
+  const piiCols = ['name', 'email', 'phone', 'postcode'];
+  document.getElementById('legacy-cols').innerHTML = d.pii.legacy_columns.map(c => `<span class="col ${piiCols.includes(c) ? 'pii' : ''}">${c}</span>`).join('');
+  document.getElementById('gold-cols').innerHTML = d.pii.gold_columns.map(c => `<span class="col safe">${c}</span>`).join('');
+
+  // contracts
+  document.getElementById('contracts').innerHTML = d.metrics.contracts.map((c, i) => `
+    <div class="card ${i ? 'top-w' : 'top-a'}"><div class="kicker" style="${i ? 'color:var(--warn)' : ''}">Owner: ${c.owner} · v${c.version}</div>
+      <h3 class="mono" style="margin:.4rem 0">${c.name}</h3><p>${NX.esc(c.definition)}.</p><div class="big" style="${i ? 'color:var(--warn)' : ''}">${NX.n(c.value)}</div></div>`).join('');
+  const X = d.metrics, s = v => 60 + Math.sqrt(v / X.customers) * 110;
+  document.getElementById('venn').innerHTML = `
+    <div class="f" style="width:${s(X.finance_active)}px;height:${s(X.finance_active)}px;left:calc(50% - ${s(X.finance_active) * .78}px)">Finance<br>${NX.n(X.finance_active)}</div>
+    <div class="m" style="width:${s(X.marketing_active)}px;height:${s(X.marketing_active)}px;left:calc(50% + ${s(X.finance_active) * .02}px)">Marketing<br>${NX.n(X.marketing_active)}</div>
+    <span style="position:absolute;bottom:0;font-size:13px;color:var(--muted)">${NX.n(X.both)} customers are both</span>`;
+
+  // stepper highlight
+  const links = [...document.querySelectorAll('.stepper a')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  ['land', 'close', 'matching', 'history', 'pii', 'explain'].forEach(id => io.observe(document.getElementById(id)));
+})();
+</script>
+</body>
+</html>
