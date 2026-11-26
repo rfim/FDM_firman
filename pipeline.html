@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <style>
   .stepper { position: sticky; top: 56px; z-index: 4; background: var(--bg); border-bottom: 1px solid var(--line); }
   .stepper .shell { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
@@ -46,6 +46,7 @@
     <a href="engagement.html">The engagement</a>
     <a href="pipeline.html">The run, step by step</a>
     <a href="ai.html">Governed AI</a>
+    <a href="paper.html">The paper</a>
     <a href="https://github.com/rfim/FDM_firman">GitHub ↗</a>
     <a href="cv.html" class="cv">CV</a>
   </nav>
@@ -60,14 +61,13 @@
   </div>
 </section>
 
-<nav class="stepper" aria-label="Steps"><div class="shell">
-  <a href="#land"><b>1</b>Re-sent file</a><a href="#close"><b>2</b>Late files &amp; the close</a><a href="#matching"><b>3</b>Matching</a>
-  <a href="#history"><b>4</b>History</a><a href="#pii"><b>5</b>PII</a><a href="#explain"><b>6</b>Metrics</a>
-</div></nav>
+<div class="strip-nav" id="strip-nav"><div class="shell" role="tablist" aria-label="Steps"></div></div>
+<div class="hstrip" id="strip">
 
-<section class="section" id="land">
+<section class="section" id="land" data-title="Re-sent file">
   <div class="shell">
     <div class="index"><span>1 · Land</span><span>problem: a file delivered twice</span></div>
+    <div class="anim" data-anim="land"></div>
     <div class="head"><h2>A re-sent file <em>inserts nothing.</em></h2>
       <p>On 12 August an upstream job restarted and delivered the day's file again two days later. Appended as delivered, <b data-k="landing.duplicates_ignored">–</b> transactions are counted twice and August is overstated by <b id="dup-gbp">–</b>.</p></div>
     <div class="split">
@@ -88,14 +88,13 @@
   </div>
 </section>
 
-<section class="section alt" id="close">
+<section class="section alt" id="close" data-title="Late files &amp; the close">
   <div class="shell">
     <div class="index"><span>2 · Prove</span><span>problem: files that arrive after month-end</span></div>
-    <div class="head"><h2>Hold the close. <em>Never publish a wrong month.</em></h2>
-      <p>Finance closes each month two days after month-end. Three month-end files arrived late (by 9, 4 and 15 days). Published at close, <b data-k="close.wrong_if_published_at_close">–</b> months would have gone out short. The fix is a completeness check: one file per business day, or the month is held and someone is told. Press replay to run the year's twelve closes.</p></div>
+    <div data-anim="close" hidden></div>
     <div class="split">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Month-end net movement, as published</h3><button class="button b-accent" id="replay" style="padding:6px 14px;font-size:14px">▶ Replay the closes</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Month-end net movement, as published</h3><button class="button b-accent" id="replay" style="padding:6px 14px;font-size:14px">↻ Replay the closes</button></div>
         <div class="bars" id="bars"></div>
         <div class="legend"><span><i style="background:var(--accent)"></i>published at close, reconciles</span><span><i style="background:var(--warn)"></i>held: files missing, published once complete</span></div>
       </div>
@@ -105,13 +104,16 @@
 <span class="k">WHERE</span> month = :m <span class="k">AND</span> arrival_date &lt;= :close;
 <span class="c">-- &lt; days in month  →  hold, alert, publish later</span></pre></div>
     </div>
+    <div class="head" style="margin-top:22px"><h2>Hold the close. <em>Never publish a wrong month.</em></h2>
+      <p>Finance closes each month two days after month-end. Three month-end files arrived late (by 9, 4 and 15 days). Published at close, <b data-k="close.wrong_if_published_at_close">–</b> months would have gone out short. The fix is a completeness check: one file per business day, or the month is held and someone is told. The replay runs the year's twelve closes.</p></div>
     <div class="tablewrap" style="margin-top:14px"><table id="months"><thead><tr><th>Month</th><th class="num">Ledger</th><th class="num">At close</th><th class="num">Files at close</th><th>Status</th><th>Published</th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
 
-<section class="section" id="matching">
+<section class="section" id="matching" data-title="Matching">
   <div class="shell">
     <div class="index"><span>3 · Standardise</span><span>problem: one customer, two systems, many spellings</span></div>
+    <div class="anim" data-anim="match"></div>
     <div class="head"><h2>Same person. <em>Different shape.</em></h2>
       <p>The CRM was keyed by a different team. A plain join on name and postcode links <b data-k="matching.naive_exact_join">–</b> of <b data-k="matching.should_match">–</b> customers. Normalising names and postcodes links <b data-k="matching.matched_exact">–</b>. A stricter fallback rule (initial + surname + date of birth + postcode, unique only) links the last <b data-k="matching.matched_fallback">–</b>. Ambiguous matches go to a person, never to a guess. The <b data-k="matching.prospects">–</b> prospects with no account stay unlinked, as they should.</p></div>
     <div class="grid g4 keep2" style="margin-bottom:14px">
@@ -124,9 +126,10 @@
   </div>
 </section>
 
-<section class="section alt" id="history">
+<section class="section alt" id="history" data-title="History">
   <div class="shell">
     <div class="index"><span>4 · Model</span><span>problem: history overwritten in place</span></div>
+    <div class="anim" data-anim="scd"></div>
     <div class="head"><h2>"Where did they live in June?" <em>Now has an answer.</em></h2>
       <p>Core banking updates addresses in place. Only the month-end snapshots remember. <b data-k="history.movers_true">–</b> customers moved during the year; asked "as of <span data-k="history.asof">–</span>", the overwritten table gives the wrong postcode for <b data-k="history.wrong_if_overwritten">–</b> of them. Rebuilding SCD Type 2 from the snapshots keeps <b data-k="history.versions">–</b> versions and detects every move.</p></div>
     <div class="split">
@@ -141,9 +144,10 @@
   </div>
 </section>
 
-<section class="section" id="pii">
+<section class="section" id="pii" data-title="PII">
   <div class="shell">
     <div class="index"><span>5 · Serve</span><span>problem: PII in the report everyone uses</span></div>
+    <div class="anim" data-anim="pii"></div>
     <div class="head"><h2>Useful to everyone. <em>Personal to no one.</em></h2>
       <p>The existing customer report had <b data-k="pii.legacy_pii_cells">–</b> cells of email, phone and full postcode, sent to every reader. The gold customer 360 keeps what analysts need: the postcode district, a salted email hash to join on, and counts. A scan of every gold cell for email, phone and postcode patterns finds <b data-k="pii.gold_pii_cells">–</b>.</p></div>
     <div class="grid g2">
@@ -154,9 +158,10 @@
   </div>
 </section>
 
-<section class="section alt" id="explain">
+<section class="section alt" id="explain" data-title="Metrics">
   <div class="shell">
     <div class="index"><span>6 · Explain</span><span>problem: one word, two numbers</span></div>
+    <div class="anim" data-anim="metric"></div>
     <div class="head"><h2>"Active customer" <em>meant two things.</em></h2>
       <p>Finance counted <b data-k="metrics.finance_active">–</b> active customers. Marketing counted <b data-k="metrics.marketing_active">–</b>. Neither was wrong, they were answering different questions. The fix isn't a better query. It's a conversation, then a contract: two named metrics, each with an owner, a version and a definition, built once in gold.</p></div>
     <div class="split">
@@ -165,6 +170,8 @@
     </div>
   </div>
 </section>
+
+</div>
 
 <section class="section">
   <div class="shell">
@@ -179,7 +186,9 @@ python3 -m http.server 8000                      <span class="c"># then open htt
 
 <footer class="site"><div class="shell"><span>NEXUS for FDM · synthetic data · <a href="index.html">back to the overview</a></span><span>Run: <span data-k="meta.generated_at">–</span></span></div></footer>
 
-<script src="assets/common.js?v=1"></script>
+<script src="assets/common.js?v=2"></script>
+<script src="assets/anim.js?v=6"></script>
+<script src="assets/strip.js?v=9"></script>
 <script>
 (async () => {
   const d = await NX.load();
@@ -207,9 +216,9 @@ python3 -m http.server 8000                      <span class="c"># then open htt
   };
   const line = (cls, txt) => { log.insertAdjacentHTML('beforeend', `<div class="${cls}">${txt}</div>`); log.scrollTop = log.scrollHeight; };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  let running = false;
-  async function replay() {
-    if (running) return; running = true; log.innerHTML = '';
+  let running = null;
+  async function replay(tok) {
+    tok = tok || { alive: true }; if (running) running.alive = false; running = tok; log.innerHTML = '';
     months.forEach((_, i) => { const b = document.getElementById('b' + i); b.className = 'bar pending'; b.querySelector('.fill').style.height = '0%'; });
     const fast = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420;
     for (let i = 0; i < months.length; i++) {
@@ -221,17 +230,17 @@ python3 -m http.server 8000                      <span class="c"># then open htt
         show(i, true);
         line('ok', `${mname(m.month)} close: ${m.days}/${m.days} files → published ${NX.gbp(m.final)} · reconciles to ledger ✓`);
       }
-      await sleep(fast);
+      await sleep(fast); if (!tok.alive) return;
     }
     for (let i = 0; i < months.length; i++) if (months[i].held) {
       show(i, true);
       line('ok', `${months[i].published_on}: last ${mname(months[i].month)} file arrived → published ${NX.gbp(months[i].final)} · reconciles ✓`);
-      await sleep(fast);
+      await sleep(fast); if (!tok.alive) return;
     }
     line('ok', `Year: ${d.close.reconciled_after}/12 months reconcile. 0 wrong numbers published.`);
-    running = false;
   }
-  document.getElementById('replay').onclick = replay;
+  window.replayCloses = replay;
+  document.getElementById('replay').onclick = () => replay();
   months.forEach((_, i) => show(i, true));
   line('', 'Press "Replay the closes" to run the year.');
 
@@ -259,10 +268,7 @@ python3 -m http.server 8000                      <span class="c"># then open htt
     <div class="m" style="width:${s(X.marketing_active)}px;height:${s(X.marketing_active)}px;left:calc(50% + ${s(X.finance_active) * .02}px)">Marketing<br>${NX.n(X.marketing_active)}</div>
     <span style="position:absolute;bottom:0;font-size:13px;color:var(--muted)">${NX.n(X.both)} customers are both</span>`;
 
-  // stepper highlight
-  const links = [...document.querySelectorAll('.stepper a')];
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-  ['land', 'close', 'matching', 'history', 'pii', 'explain'].forEach(id => io.observe(document.getElementById(id)));
+  STRIP.start();
 })();
 </script>
 </body>

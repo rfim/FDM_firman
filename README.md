@@ -2,9 +2,13 @@
 
 An independent Data & AI consulting portfolio by R. Firman Insan Muhammad (Vim), for the **Senior Consultant, Data & AI Consulting** role at FDM Group.
 
-**Live site:** https://rfim.github.io/FDM_firman/ · **The engagement:** [engagement.html](https://rfim.github.io/FDM_firman/engagement.html) · **The run, step by step:** [pipeline.html](https://rfim.github.io/FDM_firman/pipeline.html) · **Governed AI:** [ai.html](https://rfim.github.io/FDM_firman/ai.html) · **CV:** [cv.html](https://rfim.github.io/FDM_firman/cv.html)
+**Live site:** https://rfim.github.io/FDM_firman/ · **The engagement:** [engagement.html](https://rfim.github.io/FDM_firman/engagement.html) · **The run, step by step:** [pipeline.html](https://rfim.github.io/FDM_firman/pipeline.html) · **Governed AI:** [ai.html](https://rfim.github.io/FDM_firman/ai.html) · **The paper:** [paper.html](https://rfim.github.io/FDM_firman/paper.html) · **CV:** [cv.html](https://rfim.github.io/FDM_firman/cv.html)
 
 A consultant joins a bank's data team on Monday. This repo plays out one engagement at **Northgate Bank**, a fictional UK retail bank, on synthetic data: what the client hands over, the six problems hiding in it, the pipeline that fixes them, and the 12 weeks around it. Every number on the site comes from the last run of the code here.
+
+## How the site works
+
+The home page and the run page are horizontal slides (← → keys, the pill bar, or swipe). Every slide opens with an animation driven by the run's own numbers (`assets/anim.js`, `assets/strip.js`), then the explanation in short bullets. `paper.html` tells the same story as an academic paper, with equations, tables and references.
 
 ## The path
 

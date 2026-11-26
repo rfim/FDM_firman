@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The paper · NEXUS for FDM</title>
+<meta name="description" content="Counted once, explained once: a reproducible case study of six data-quality faults in a synthetic retail bank and the pipeline that resolves them.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=7">
+<style>
+  .paper { max-width: 780px; margin: 0 auto; padding: 32px 16px 64px; font-family: "Source Serif 4", Georgia, serif; font-size: 18px; line-height: 1.65; }
+  .paper h1 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(28px, 4.4vw, 38px); line-height: 1.2; text-align: center; margin: 28px 0 10px; text-transform: none; }
+  .paper .authors { text-align: center; font-size: 16px; margin: 0; }
+  .paper .affil { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 24px; font-style: italic; }
+  .paper .abstract { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; font-size: 16.5px; }
+  .paper .abstract h2, .paper .kw b { font-family: Inter, sans-serif; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border: 0; margin: 0 0 6px; padding: 0; }
+  .paper .kw { font-size: 15px; color: var(--muted); margin: 10px 0 0; }
+  .paper h2 { font-family: "Source Serif 4", Georgia, serif; font-size: 23px; font-weight: 700; margin: 38px 0 10px; text-transform: none; }
+  .paper h3 { font-family: "Source Serif 4", Georgia, serif; font-size: 19px; font-weight: 600; font-style: italic; margin: 22px 0 6px; }
+  .paper p { margin: 0 0 14px; text-align: justify; hyphens: auto; }
+  .paper .eq { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 14px 0 18px; font-style: italic; font-size: 18px; flex-wrap: wrap; }
+  .paper .eq span.no { font-style: normal; color: var(--muted); font-size: 15px; margin-left: auto; }
+  .paper .eq .m { flex: 1; text-align: center; }
+  .paper figure { margin: 22px 0; }
+  .paper figcaption { font-size: 14.5px; color: var(--muted); margin-top: 8px; font-family: Inter, sans-serif; line-height: 1.5; }
+  .paper figcaption b { color: var(--ink); }
+  .paper table { font-family: Inter, sans-serif; font-size: 13.5px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: transparent; }
+  .paper th { background: transparent; border-bottom: 1px solid var(--ink); color: var(--ink); }
+  .paper td, .paper th { padding: 7px 10px; }
+  .paper .tablewrap { border: 0; border-radius: 0; background: transparent; }
+  .paper ol.refs { font-size: 15px; padding-left: 22px; } .paper ol.refs li { margin-bottom: 8px; }
+  .paper sup a { text-decoration: none; }
+  .paper .note { font-family: Inter, sans-serif; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 36px; }
+  .paper code { font-size: .8em; }
+  .paper ul { margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>NEXUS <small>for FDM</small></a>
+  <nav aria-label="Primary">
+    <a href="engagement.html">The engagement</a>
+    <a href="pipeline.html">The run, step by step</a>
+    <a href="ai.html">Governed AI</a>
+    <a href="paper.html">The paper</a>
+    <a href="https://github.com/rfim/FDM_firman">GitHub ↗</a>
+    <a href="cv.html" class="cv">CV</a>
+  </nav>
+</div></header>
+
+<main id="main" class="paper">
+
+  <figure>
+    <div class="anim" data-anim="path"></div>
+    <figcaption><b>Figure 1 (graphical abstract).</b> Rows flow through the five stages of the pipeline. Red rows carry a planted fault and are rejected (a re-sent file) or repaired on the way (amber: unmatched names, late files, raw PII). Only reconciled, governed rows reach the metric layer.</figcaption>
+  </figure>
+
+  <h1>Counted Once, Explained Once: A Reproducible Case Study of Six Data-Quality Faults in a Retail Bank</h1>
+  <p class="authors">R. Firman Insan Muhammad (Vim)</p>
+  <p class="affil">Independent · London, United Kingdom · prepared for FDM Group, Data &amp; AI Consulting · <span data-k="meta.generated_at">–</span></p>
+
+  <section class="abstract" aria-labelledby="abs">
+    <h2 id="abs">Abstract</h2>
+    <p style="margin:0">Consultants placed with financial-services clients rarely start from a clean slate. They inherit an estate in which numbers are double-counted, published before their inputs are complete, keyed inconsistently across systems, stripped of history, over-exposed to personal data, and defined differently by different teams. We construct a synthetic retail bank (<span data-k="meta.customers">–</span> customers, <span data-k="meta.accounts">–</span> accounts, <span data-k="meta.transactions">–</span> transactions in <span data-k="meta.files">–</span> daily files, <span data-k="meta.crm_records">–</span> CRM records) with six such faults planted at known locations, and a deterministic pipeline of five stages (land, standardise, model, prove, explain) that resolves them. On the generated estate the pipeline removes all <span data-k="landing.duplicates_ignored">–</span> duplicate transactions, withholds the <span data-k="close.wrong_if_published_at_close">–</span> month-end closes that would have been published short, links <span data-k="matching.matched">–</span> of <span data-k="matching.should_match">–</span> CRM records (up from <span data-k="matching.naive_exact_join">–</span> under a naive join) with precision <span id="p-prec">–</span>, recovers every one of <span data-k="history.movers_true">–</span> address changes, reduces raw personal-data cells in the reporting layer from <span data-k="pii.legacy_pii_cells">–</span> to <span data-k="pii.gold_pii_cells">–</span>, and replaces one ambiguous metric with two owned contracts. The run completes in <span data-k="meta.total_ms">–</span> ms using only the Python standard library, and every figure in this paper is read from its output.</p>
+    <p class="kw"><b>Keywords</b> data quality · idempotent ingestion · record linkage · slowly changing dimensions · data minimisation · metric governance · BCBS 239</p>
+  </section>
+
+  <h2>1&nbsp;&nbsp;Introduction</h2>
+  <p>Regulators expect banks' risk data to be accurate, complete, timely and adaptable, and to reconcile with the books.<sup><a href="#r1">[1]</a></sup> In practice the gap between that expectation and an inherited estate is closed by people: engineers and consultants who join a client team, diagnose what is wrong, and leave behind something the team can run. This paper is a worked example of that diagnosis and repair, written so that every claim can be re-checked by running the code.</p>
+  <p>We make three contributions. First, a <i>fault taxonomy</i> of six problems that recur in financial-services estates, each planted in synthetic data at a known location (§3). Second, a <i>five-stage pipeline</i> whose rules are simple enough to read in an interview and general enough to port to dbt on Snowflake or Databricks (§4). Third, a <i>reproducible evaluation</i> in which the published numbers are written by the run and guarded by a test that fails if they drift (§5).</p>
+
+  <h2>2&nbsp;&nbsp;Background</h2>
+  <p>Dimensional modelling separates facts from the descriptive context that changes slowly around them, and prescribes Type 2 history when that context must be queried as it was.<sup><a href="#r2">[2]</a></sup> Record linkage, the task of deciding when two records refer to the same entity, was formalised probabilistically by Fellegi and Sunter;<sup><a href="#r3">[3]</a></sup> deterministic, rule-based matching remains common where rules can be audited.<sup><a href="#r4">[4]</a></sup> Idempotent processing, in which replaying an input produces no further change, is a standard defence against at-least-once delivery.<sup><a href="#r5">[5]</a></sup> Data protection law requires that personal data be limited to what is necessary for the purpose.<sup><a href="#r6">[6]</a></sup> Finally, retrieval-augmented generation grounds a language model's answer in retrieved documents,<sup><a href="#r7">[7]</a></sup> which makes the governance of those documents a precondition for safe AI.</p>
+
+  <h2>3&nbsp;&nbsp;Synthetic estate and planted faults</h2>
+  <p>A seeded generator (<code>nexus/generate.py</code>, seed 7) simulates one year of a fictional bank, <i>Northgate Bank</i>. The core-banking customer table is updated in place, so only month-end snapshots preserve history. A CRM export is keyed independently. Transactions arrive as one file per business day, ordered by arrival rather than by business date. Table 1 lists the six planted faults.</p>
+  <div class="tablewrap"><table>
+    <caption style="caption-side:top;text-align:left;font-size:14.5px;color:var(--muted);padding-bottom:6px"><b style="color:var(--ink)">Table 1.</b> Planted faults and their ground truth.</caption>
+    <tr><th>#</th><th>Fault</th><th>Planted as</th></tr>
+    <tr><td>F1</td><td>Re-delivered file</td><td>12 Aug file re-sent two days later (<span data-k="landing.resend.rows">–</span> rows)</td></tr>
+    <tr><td>F2</td><td>Late arrival</td><td>Month-end files for Mar, Jun, Oct arrive 9, 4 and 15 days late</td></tr>
+    <tr><td>F3</td><td>Inconsistent identity</td><td>CRM names as "SURNAME, First", irregular spacing, initials; postcodes with and without spaces</td></tr>
+    <tr><td>F4</td><td>Overwritten history</td><td><span data-k="history.movers_true">–</span> customers change postcode mid-year; source keeps only current</td></tr>
+    <tr><td>F5</td><td>Personal data over-exposed</td><td>Legacy report carries name, email, phone and full postcode</td></tr>
+    <tr><td>F6</td><td>Ambiguous metric</td><td>"Active customer" computed from transactions (Finance) and from app logins (Marketing)</td></tr>
+  </table></div>
+
+  <h2>4&nbsp;&nbsp;Method</h2>
+  <h3>4.1&nbsp;&nbsp;Land: idempotent ingestion (F1)</h3>
+  <p>Files are applied in arrival order to a bronze table whose primary key is the source transaction identifier. Writing <i>B</i>(<i>S</i>) for the bronze state after applying a sequence of files <i>S</i>, the requirement is</p>
+  <div class="eq"><span class="m"><i>B</i>(<i>S</i> ∘ <i>f</i> ∘ <i>f</i>) = <i>B</i>(<i>S</i> ∘ <i>f</i>)</span><span class="no">(1)</span></div>
+  <p>which <code>INSERT OR IGNORE</code> (in a warehouse, <code>MERGE … WHEN NOT MATCHED THEN INSERT</code>) satisfies by construction.</p>
+
+  <h3>4.2&nbsp;&nbsp;Prove: completeness-gated close (F2)</h3>
+  <p>For month <i>m</i> with close date <i>c<sub>m</sub></i> (two days after month-end), let <i>A<sub>m</sub></i> be the set of business dates in <i>m</i> whose file has arrived by <i>c<sub>m</sub></i>. The month is published only if</p>
+  <div class="eq"><span class="m">publish(<i>m</i>) ⇔ |<i>A<sub>m</sub></i>| = days(<i>m</i>) &nbsp;∧&nbsp; Σ<sub><i>t</i> ∈ <i>m</i></sub> amount(<i>t</i>) = ledger(<i>m</i>)</span><span class="no">(2)</span></div>
+  <p>otherwise it is held and the upstream team alerted. Publication follows when the last file arrives.</p>
+
+  <h3>4.3&nbsp;&nbsp;Standardise: deterministic record linkage (F3)</h3>
+  <p>Names are case-folded, whitespace-collapsed and reordered when written "surname, forename"; postcodes are upper-cased with spaces removed. Two rules are applied in order:</p>
+  <div class="eq"><span class="m">R1: (<i>first</i>, <i>last</i>, <i>dob</i>, <i>postcode</i>) &nbsp;&nbsp; R2: (<i>first</i><sub>[0]</sub>, <i>last</i>, <i>dob</i>, <i>postcode</i>) if |<i>C</i>(<i>k</i>)| = 1</span><span class="no">(3)</span></div>
+  <p>R2 links only when the fallback key identifies a unique core customer <i>C</i>(<i>k</i>); otherwise the record is routed to clerical review. We report precision = <i>TP</i>/(<i>TP</i>+<i>FP</i>) and recall = <i>TP</i>/(<i>TP</i>+<i>FN</i>) against the generator's ground truth.</p>
+
+  <h3>4.4&nbsp;&nbsp;Model: Type 2 history from snapshots (F4)</h3>
+  <p>Consecutive month-end snapshots are compared per customer; a change opens a new version and closes the previous one. An as-of query returns exactly one row:</p>
+  <div class="eq"><span class="m">asof(<i>k</i>, <i>t</i>) = { <i>r</i> : key(<i>r</i>) = <i>k</i>, &nbsp;valid_from(<i>r</i>) ≤ <i>t</i> &lt; valid_to(<i>r</i>) }</span><span class="no">(4)</span></div>
+
+  <h3>4.5&nbsp;&nbsp;Serve: data minimisation (F5)</h3>
+  <p>The gold customer view keeps the postcode district, a salted SHA-256 hash of the email address for joins, and counts. A pattern scan for email addresses, UK mobile numbers and full postcodes runs over every gold cell as a test.</p>
+
+  <h3>4.6&nbsp;&nbsp;Explain: metric contracts (F6)</h3>
+  <p>An ambiguous term is resolved organisationally, not computationally: each definition becomes a named metric with an owner, a version and a definition, built once in the gold layer.</p>
+
+  <h2>5&nbsp;&nbsp;Results</h2>
+  <figure>
+    <div class="anim" data-anim="run"></div>
+    <figcaption><b>Figure 2.</b> Wall-clock time of each pipeline stage in the last run, followed by the eight quality rules, all passing.</figcaption>
+  </figure>
+  <p>Table 2 compares the estate as found with the pipeline's output. All six checks pass, as do all <span data-k="quality_passed">–</span> quality rules and the 11 unit tests.</p>
+  <div class="tablewrap"><table id="t2">
+    <caption style="caption-side:top;text-align:left;font-size:14.5px;color:var(--muted);padding-bottom:6px"><b style="color:var(--ink)">Table 2.</b> Each fault, before and after the pipeline.</caption>
+    <thead><tr><th>Check</th><th>As found</th><th>After</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+  <p style="margin-top:14px"><b>Linkage.</b> R1 linked <span data-k="matching.matched_exact">–</span> records and R2 a further <span data-k="matching.matched_fallback">–</span>, with <span data-k="matching.ambiguous_to_review">–</span> sent to review, giving precision <span id="p-prec2">–</span> and recall <span id="p-rec">–</span>. The <span data-k="matching.prospects">–</span> CRM-only prospects were correctly left unlinked.</p>
+  <p><b>Close.</b> Table 3 shows that the three late months would each have been published short at close; the gate held them, and all twelve months reconcile to the ledger.</p>
+  <div class="tablewrap"><table id="t3">
+    <caption style="caption-side:top;text-align:left;font-size:14.5px;color:var(--muted);padding-bottom:6px"><b style="color:var(--ink)">Table 3.</b> Month-end close under the completeness gate (net movement, £).</caption>
+    <thead><tr><th>Month</th><th class="num">Ledger</th><th class="num">At close</th><th class="num">Files</th><th>Decision</th><th>Published</th></tr></thead><tbody></tbody></table></div>
+  <p style="margin-top:14px"><b>Metrics.</b> As at <span data-k="metrics.as_at">–</span>, <span data-k="metrics.finance_active">–</span> customers were active by transactions and <span data-k="metrics.marketing_active">–</span> by app logins; only <span data-k="metrics.both">–</span> were both. Neither figure is wrong; they answer different questions.</p>
+
+  <h2>6&nbsp;&nbsp;Discussion</h2>
+  <p><b>Threats to validity.</b> The perfect linkage result is partly circular: the generator's name variants are the ones the rules were written for. Real estates contain typographical errors, transliterations and shared addresses that call for probabilistic linkage<sup><a href="#r3">[3]</a></sup> with a calibrated review threshold. The completeness gate assumes exactly one file per business day; real feeds need a calendar and an expected-file manifest. SQLite stands in for a warehouse, so the timings show relative cost, not production throughput.</p>
+  <p><b>Transfer to practice.</b> Each rule maps to a standard construct: (1) to a keyed <code>MERGE</code>, (2) to a dbt source-freshness and reconciliation test that blocks downstream models, (3) to a matching model with a review queue, (4) to a dbt snapshot, (5) to masking policies plus a CI scan, and (6) to a semantic layer with named owners. These are patterns I used at Lifepal (dbt tests and snapshots, masking and role-based access, a semantic layer with named owners), where data-trust escalations fell by 60% and ad-hoc requests by 60%.</p>
+  <p><b>Implications for AI.</b> A retrieval-augmented assistant inherits every fault in the data it retrieves. The governed demo accompanying this paper therefore applies redaction, access filtering, citation and refusal before any answer is produced (<a href="ai.html">ai.html</a>).</p>
+
+  <h2>7&nbsp;&nbsp;Conclusion</h2>
+  <p>Six common faults, six small rules, one run. The rules are deliberately unremarkable: their value lies in being applied consistently, tested continuously and handed over to a team that can run them. That is the work of a data and AI consultant at a client, and it is reproducible here with <code>python3 run.py</code>.</p>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="r1">Basel Committee on Banking Supervision (2013). <i>Principles for effective risk data aggregation and risk reporting</i> (BCBS 239). Bank for International Settlements.</li>
+    <li id="r2">Kimball, R. and Ross, M. (2013). <i>The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling</i>, 3rd ed. Wiley.</li>
+    <li id="r3">Fellegi, I. P. and Sunter, A. B. (1969). A theory for record linkage. <i>Journal of the American Statistical Association</i>, 64(328), 1183–1210.</li>
+    <li id="r4">Christen, P. (2012). <i>Data Matching: Concepts and Techniques for Record Linkage, Entity Resolution, and Duplicate Detection</i>. Springer.</li>
+    <li id="r5">Kleppmann, M. (2017). <i>Designing Data-Intensive Applications</i>. O'Reilly.</li>
+    <li id="r6">Information Commissioner's Office. <i>UK GDPR guidance: the data minimisation principle</i>. ico.org.uk.</li>
+    <li id="r7">Lewis, P. et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. <i>Advances in Neural Information Processing Systems</i>, 33.</li>
+    <li id="r8">Salton, G. and Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. <i>Information Processing &amp; Management</i>, 24(5), 513–523.</li>
+  </ol>
+
+  <p class="note"><b>Reproducibility.</b> Code, data generator and tests: <a href="https://github.com/rfim/FDM_firman">github.com/rfim/FDM_firman</a>. Run <code>python3 run.py</code> then <code>python3 -m unittest discover -s tests -t .</code>. All bank data is synthetic; Lifepal and Deloitte outcomes are the author's own. Independent work, not affiliated with or endorsed by FDM Group.</p>
+</main>
+
+<footer class="site"><div class="shell"><span>NEXUS for FDM · the paper · <a href="index.html">back to the slides</a></span><span>Run: <span data-k="meta.generated_at">–</span></span></div></footer>
+
+<script src="assets/common.js?v=2"></script>
+<script src="assets/anim.js?v=6"></script>
+<script>
+(async () => {
+  const d = await NX.load();
+  NX.fill();
+  const pct = x => (x * 100).toFixed(1) + '%';
+  ['p-prec', 'p-prec2'].forEach(id => document.getElementById(id).textContent = pct(d.matching.precision));
+  document.getElementById('p-rec').textContent = pct(d.matching.recall);
+  document.querySelector('#t2 tbody').innerHTML = d.scorecard.map((s, i) => `<tr><td>F${i + 1}. ${NX.esc(s.check)}</td><td>${NX.esc(s.before)}</td><td>${NX.esc(s.after)}</td><td class="${s.pass ? 'pass' : 'fail'}">${s.pass ? 'pass' : 'fail'}</td></tr>`).join('');
+  const mname = ym => new Date(ym + '-01').toLocaleString('en-GB', { month: 'short' });
+  document.querySelector('#t3 tbody').innerHTML = d.close.months.map(m => `<tr><td>${mname(m.month)}</td><td class="num">${NX.gbp(m.ledger)}</td><td class="num ${m.at_close !== m.ledger ? 'fail' : ''}">${NX.gbp(m.at_close)}</td><td class="num">${m.files_at_close}/${m.days}</td><td>${m.held ? '<span class="hold">held</span>' : 'published'}</td><td class="mono">${m.published_on}</td></tr>`).join('');
+  ANIM.play(document.body);
+})();
+</script>
+</body>
+</html>
