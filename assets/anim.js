@@ -5,13 +5,14 @@ const ANIM = (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   const reg = {};
-  const sleep = (ms, tok) => new Promise(r => setTimeout(r, RM ? 0 : ms)).then(() => tok.alive);
+  const SLOW = 1.8;   // presentation pace: every pause and tween runs 1.8× longer
+  const sleep = (ms, tok) => new Promise(r => setTimeout(r, RM ? 0 : ms * SLOW)).then(() => tok.alive);
   const tween = (ms, fn, tok) => new Promise(res => {
     if (RM) { fn(1); return res(tok.alive); }
     const t0 = performance.now();
     const step = now => {
       if (!tok.alive) return res(false);
-      const t = Math.min(1, (now - t0) / ms); fn(1 - Math.pow(1 - t, 3));
+      const t = Math.min(1, (now - t0) / (ms * SLOW)); fn(1 - Math.pow(1 - t, 3));
       t < 1 ? requestAnimationFrame(step) : res(true);
     };
     requestAnimationFrame(step);
@@ -41,6 +42,171 @@ const ANIM = (() => {
   function stopHost(h) { if (h._tok) h._tok.alive = false; }
   function stop(slide) { slide.querySelectorAll('[data-anim]').forEach(stopHost); }
 
+  // 0 · the flagship: the engagement on Microsoft Azure. Sources → Data Factory → OneLake
+  // (bronze, silver, gold on Delta) → Power BI, the AI assistant and the fraud model.
+  // Purview sweeps lineage over the top; Entra ID locks each door. Rows carry the six problems
+  // and get fixed where the real pipeline fixes them. Counters come from the last run.
+  reg.azure = async (host, d, tok) => {
+    const s = svg(1200, 560); host.appendChild(s);
+    const C = { az: '#0078d4', fab: '#117865', pbi: '#e8b400', pur: '#8661c5', ok: 'var(--accent)', warn: 'var(--warn)', bad: 'var(--bad)' };
+    const defs = el('defs', {}, s);
+    const glow = el('filter', { id: 'azglow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+    el('feGaussianBlur', { stdDeviation: 3, result: 'b' }, glow);
+    const fm = el('feMerge', {}, glow); el('feMergeNode', { in: 'b' }, fm); el('feMergeNode', { in: 'SourceGraphic' }, fm);
+    const beamG = el('linearGradient', { id: 'azbeam', x1: 0, x2: 1 }, defs);
+    el('stop', { offset: 0, 'stop-color': C.pur, 'stop-opacity': 0 }, beamG);
+    el('stop', { offset: 1, 'stop-color': C.pur, 'stop-opacity': .35 }, beamG);
+
+    const layer = () => el('g', {}, s);
+    const Lwire = layer(), Lnode = layer(), Lpart = layer(), Lfx = layer();
+    const nodes = [];
+    const node = (x, y, w, h, title, sub, col, parent = Lnode) => {
+      const g = el('g', { opacity: 0, transform: `translate(${x} ${y + 12})` }, parent);
+      el('rect', { width: w, height: h, rx: 12, class: 'svg-box' }, g);
+      el('rect', { width: w, height: 5, rx: 2.5, fill: col }, g);
+      el('text', { x: 12, y: 26, class: 'svg-ink', 'font-size': 15, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', 'letter-spacing': '.02em', text: title.toUpperCase() }, g);
+      if (sub) el('text', { x: 12, y: 44, class: 'svg-muted', 'font-size': 11.5, text: sub }, g);
+      const n = { g, x, y, w, h, col, pulse() {
+        const r = el('rect', { x: x - 2, y: y - 2, width: w + 4, height: h + 4, rx: 14, fill: 'none', stroke: col, 'stroke-width': 2, opacity: .9 }, Lfx);
+        tween(500, k => { r.setAttribute('opacity', .9 * (1 - k)); }, tok).then(() => r.remove());
+      } };
+      nodes.push(n); return n;
+    };
+
+    // governance lane
+    const gov = [['Microsoft Purview', 'lineage · classification', C.pur], ['Entra ID', 'groups · row-level security', C.az],
+                 ['Key Vault', 'hash salt · no keys in code', C.az], ['Defender for Cloud', 'storage · vault', C.az]];
+    gov.forEach(([t, sub, c], i) => node(20 + i * 295, 14, 275, 50, t, sub, c));
+    // sources
+    const srcNames = [['Core banking', 'month-end snapshots'], ['CRM export', 'names as typed'], ['Daily txn files', 'SFTP batch'], ['General ledger', 'month-end totals']];
+    const src = srcNames.map(([t, sub], i) => node(20, 118 + i * 94, 160, 64, t, sub, '#7a7d74'));
+    const adf = node(214, 228, 150, 120, 'Data Factory', 'pipeline · close gate', C.az);
+    // OneLake
+    const lake = el('g', { opacity: 0 }, Lnode);
+    el('rect', { x: 398, y: 100, width: 404, height: 402, rx: 16, fill: 'none', stroke: C.fab, 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }, lake);
+    el('text', { x: 414, y: 124, fill: C.fab, 'font-size': 15, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', text: 'ONELAKE · FABRIC LAKEHOUSE (DELTA)' }, lake);
+    el('text', { x: 414, y: 490, class: 'svg-muted', 'font-size': 11.5, text: 'Spark notebooks on Fabric or Azure Databricks' }, lake);
+    const med = [['Bronze', 'MERGE on txn_id', '#b07a3a'], ['Silver', 'matched · SCD2', '#8e9aa6'], ['Gold', '360 view · no PII', '#d4a017']]
+      .map(([t, sub, c], i) => node(414 + i * 128, 138, 116, 330, t, sub, c));
+    const medCount = med.map((m, i) => el('text', { x: m.x + 58, y: 450, 'text-anchor': 'middle', class: 'svg-ink', 'font-size': 20, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', text: '0', opacity: 0 }, Lnode));
+    // consumers
+    const pbi = node(850, 108, 330, 120, 'Power BI', 'Direct Lake · two metric contracts', C.pbi);
+    const ai = node(850, 244, 330, 120, 'Azure OpenAI + AI Search', 'AI Foundry · security-trimmed RAG', C.az);
+    const ml = node(850, 380, 330, 120, 'Azure ML · MLflow', 'fraud model on gold features', C.az);
+    const cons = [pbi, ai, ml];
+    // Power BI mini chart, chat line, gauge
+    const bars = [0, 1, 2, 3, 4, 5].map(i => el('rect', { x: 1030 + i * 22, y: 208, width: 14, height: 0, rx: 3, fill: C.pbi }, Lnode));
+    const chat = el('text', { x: 862, y: 346, class: 'svg-ink', 'font-size': 12.5, 'font-family': 'JetBrains Mono, monospace', text: '' }, Lnode);
+    el('path', { d: 'M1110 480 a 40 40 0 0 1 80 0', fill: 'none', class: 'svg-line', 'stroke-width': 8 }, Lnode);
+    const needle = el('line', { x1: 1150, y1: 480, x2: 1118, y2: 480, stroke: C.bad, 'stroke-width': 3, 'stroke-linecap': 'round' }, Lnode);
+    const gaugeTxt = el('text', { x: 862, y: 482, class: 'svg-muted', 'font-size': 12, text: '' }, Lnode);
+    // counters
+    const foot = el('text', { x: 600, y: 548, 'text-anchor': 'middle', class: 'svg-muted', 'font-size': 13, 'font-family': 'JetBrains Mono, monospace', text: '' }, s);
+
+    // 1 · the platform appears, left to right
+    const order = [...gov, null].length && [...nodes];
+    for (const n of order) {
+      tween(600, k => { n.g.setAttribute('opacity', k); n.g.setAttribute('transform', `translate(${n.x} ${n.y + 12 * (1 - k)})`); }, tok);
+      if (n === adf) tween(700, k => lake.setAttribute('opacity', k), tok);
+      if (!await sleep(110, tok)) return;
+    }
+    medCount.forEach(t => t.setAttribute('opacity', 1));
+
+    // 2 · wires draw
+    const lanes = [200, 260, 320, 380];
+    const route = (si, lane, ci) => {
+      const sy = src[si].y + 32, cy = cons[ci].y + 60;
+      return `M180 ${sy} C200 ${sy} 196 288 214 288 L364 288 C384 288 386 ${lane} 414 ${lane} L786 ${lane} C820 ${lane} 818 ${cy} 850 ${cy}`;
+    };
+    const wires = [];
+    src.forEach((_, si) => wires.push(`M180 ${src[si].y + 32} C200 ${src[si].y + 32} 196 288 214 288`));
+    lanes.forEach(l => wires.push(`M364 288 C384 288 386 ${l} 414 ${l}`));
+    cons.forEach(c => wires.push(`M786 ${c.y > 300 ? 380 : c.y > 200 ? 320 : 260} C820 ${c.y > 300 ? 380 : c.y > 200 ? 320 : 260} 818 ${c.y + 60} 850 ${c.y + 60}`));
+    const drawn = wires.map(dd => { const p = el('path', { d: dd, fill: 'none', class: 'svg-line', 'stroke-width': 2 }, Lwire); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return [p, L]; });
+    await tween(900, k => drawn.forEach(([p, L]) => p.style.strokeDashoffset = L * (1 - k)), tok);
+    if (!tok.alive) return;
+
+    // 3 · Purview sweeps lineage across the platform
+    const beam = el('rect', { x: -80, y: 70, width: 80, height: 440, fill: 'url(#azbeam)' }, Lfx);
+    const lin = el('path', { d: 'M100 84 L1180 84', stroke: C.pur, 'stroke-width': 2, 'stroke-dasharray': '2 6', fill: 'none', opacity: .8 }, Lwire);
+    lin.style.strokeDasharray = '1080'; lin.style.strokeDashoffset = 1080;
+    const dots = [100, 289, 600, 1015].map(x => el('circle', { cx: x, cy: 84, r: 0, fill: C.pur }, Lwire));
+    await tween(1600, k => {
+      const x = -80 + k * 1300; beam.setAttribute('x', x); lin.style.strokeDashoffset = 1080 * (1 - k);
+      dots.forEach(dt => dt.setAttribute('r', x > +dt.getAttribute('cx') ? 4 : 0));
+      nodes.forEach(n => { if (!n._lit && x > n.x) { n._lit = 1; n.pulse(); } });
+    }, tok);
+    beam.remove(); if (!tok.alive) return;
+    // Entra ID locks on each consumer
+    cons.forEach(c => {
+      const g = el('g', { transform: `translate(${c.x + c.w - 30} ${c.y + 14})`, opacity: 0 }, Lfx);
+      el('rect', { x: 0, y: 8, width: 16, height: 12, rx: 2, fill: C.az }, g);
+      el('path', { d: 'M3 8 V5 a5 5 0 0 1 10 0 V8', fill: 'none', stroke: C.az, 'stroke-width': 2 }, g);
+      tween(400, k => g.setAttribute('opacity', k), tok);
+    });
+
+    // 4 · rows flow; each problem is caught where the real pipeline catches it
+    const kinds = ['ok', 'ok', 'dup', 'ok', 'late', 'ok', 'name', 'ok', 'pii', 'ok', 'ok', 'scd'];
+    const colour = { ok: C.ok, dup: C.bad, late: C.warn, name: C.warn, pii: C.bad, scd: C.warn };
+    const flash = (x, y, txt, col) => {
+      const g = el('g', { opacity: 0 }, Lfx);
+      const tw = txt.length * 6.6 + 16;
+      el('rect', { x: x - tw / 2, y: y - 15, width: tw, height: 22, rx: 11, fill: 'var(--surface)', stroke: col, 'stroke-width': 1.5 }, g);
+      el('text', { x, y: y + 1, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: col, text: txt }, g);
+      tween(300, k => g.setAttribute('opacity', k), tok).then(() => sleep(900, tok)).then(a => a && tween(400, k => g.setAttribute('opacity', 1 - k), tok)).then(() => g.remove());
+    };
+    const counts = [0, 0, 0];
+    const caps = [d.landing.rows_kept, d.landing.rows_kept, d.pii.gold_rows];
+    const tick = i => { counts[i]++; medCount[i].textContent = n(Math.min(caps[i], Math.round(counts[i] * caps[i] / 40))); };
+    let nk = 0, delivered = 0, qa = 0;
+    const lines = ['> answer · cited POL-001', '> no access · routed', "> I don't know · to a person"];
+    const parts = [];
+    const spawn = () => {
+      const kind = kinds[nk++ % kinds.length];
+      const si = kind === 'name' || kind === 'scd' ? (kind === 'name' ? 1 : 0) : kind === 'ok' ? nk % 4 : 2;
+      const ci = nk % 3, lane = lanes[nk % 4];
+      const p = el('path', { d: route(si, lane, ci), fill: 'none', stroke: 'none' }, Lpart);
+      const L = p.getTotalLength();
+      const c = el('circle', { r: 6, fill: colour[kind], filter: 'url(#azglow)' }, Lpart);
+      parts.push({ p, L, c, at: 0, kind, ci, held: 0, done: {} });
+    };
+    let last = 0;
+    const frame = now => {
+      if (!tok.alive) return;
+      if (now - last > 420 * SLOW) { last = now; spawn(); }
+      for (const q of parts) {
+        if (q.dead) continue;
+        if (q.held > now) continue;
+        q.at += 2.4 / SLOW * (q.at > 560 && q.at < 1000 ? 0.8 : 1);
+        const pt = q.p.getPointAtLength(Math.min(q.at, q.L));
+        q.c.setAttribute('cx', pt.x); q.c.setAttribute('cy', pt.y);
+        const x = pt.x;
+        if (x >= 364 && !q.done.gate) { q.done.gate = 1;
+          if (q.kind === 'late') { q.held = now + 1500 * SLOW; flash(289, 220, 'month HELD · then published', C.warn); setTimeout(() => tok.alive && (q.c.style.fill = C.ok), 1500 * SLOW); } }
+        if (x >= 420 && !q.done.b) { q.done.b = 1;
+          if (q.kind === 'dup') { q.dead = 1; q.c.remove(); q.p.remove(); flash(472, 160, 're-sent · 0 inserted', C.bad); med[0].pulse(); continue; }
+          tick(0); }
+        if (x >= 548 && !q.done.s) { q.done.s = 1; tick(1);
+          if (q.kind === 'name') { q.c.style.fill = C.ok; flash(600, 160, 'SMITH, John → matched', C.ok); med[1].pulse(); }
+          if (q.kind === 'scd') { q.c.style.fill = C.ok; flash(600, 160, 'moved · new version', C.ok); med[1].pulse(); } }
+        if (x >= 676 && !q.done.g) { q.done.g = 1; tick(2);
+          if (q.kind === 'pii') { q.c.style.fill = C.ok; flash(728, 160, 'email → hash · PII 0', C.ok); med[2].pulse(); } }
+        if (q.at >= q.L) {
+          q.dead = 1; q.c.remove(); q.p.remove(); delivered++;
+          const c = cons[q.ci]; c.pulse();
+          if (q.ci === 0) bars.forEach((b, i) => { const h = 10 + ((delivered * (i + 3)) % 9) * 3; b.setAttribute('y', 208 - h); b.setAttribute('height', h); });
+          if (q.ci === 1) { const t = lines[(delivered / 3 | 0) % 3]; let i = 0; const ty = () => { if (!tok.alive || i > t.length) return; chat.textContent = t.slice(0, i++); setTimeout(ty, 28 * SLOW); }; ty(); }
+          if (q.ci === 2) { const a = Math.PI * (0.15 + ((delivered * 37) % 70) / 100); needle.setAttribute('x2', 1150 - 32 * Math.cos(a)); needle.setAttribute('y2', 480 - 32 * Math.sin(a)); gaugeTxt.textContent = `fraud score · drift checked · run ${delivered}`; }
+          qa = Math.min(d.quality_passed, qa + 1);
+          foot.textContent = `kept ${n(d.landing.rows_kept)} rows · ${d.landing.duplicates_ignored} duplicates ignored · ${d.close.reconciled_after}/12 months reconcile · ${d.matching.matched}/${d.matching.should_match} CRM matched · PII cells ${d.pii.gold_pii_cells} · rules ${qa}/${d.quality_passed}`;
+        }
+      }
+      for (let i = parts.length - 1; i >= 0; i--) if (parts[i].dead) parts.splice(i, 1);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+
   // 1 · the path: rows flow through five stages; bad rows are caught on the way
   reg.path = async (host, d, tok) => {
     const s = svg(1000, 210); host.appendChild(s);
@@ -57,21 +223,21 @@ const ANIM = (() => {
     if (RM) { kept.textContent = `trusted rows: ${n(d.landing.rows_kept)}`; caught.textContent = '6 problem types caught'; return; }
     const parts = []; let k = 0, last = 0, count = 0;
     const kinds = ['ok', 'ok', 'ok', 'dup', 'ok', 'name', 'ok', 'late', 'ok', 'ok', 'pii', 'ok'];
-    const note = (x, txt, col) => { const t = el('text', { x, y: 52, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: col, text: txt }, s); setTimeout(() => t.remove(), 1100); };
+    const note = (x, txt, col) => { const t = el('text', { x, y: 52, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: col, text: txt }, s); setTimeout(() => t.remove(), 1100 * SLOW); };
     const frame = now => {
       if (!tok.alive) return;
-      if (now - last > 330) {
+      if (now - last > 330 * SLOW) {
         last = now; const kind = kinds[k++ % kinds.length];
         parts.push({ x: -10, kind, held: 0, c: el('circle', { cx: -10, cy: 70, r: 7, style: `fill:${kind === 'ok' ? 'var(--accent)' : kind === 'late' || kind === 'name' ? 'var(--warn)' : 'var(--bad)'}` }, s) });
       }
       for (const p of parts) {
         if (p.dead) continue;
         if (p.held > now) continue;
-        p.x += 3.2;
+        p.x += 3.2 / SLOW;
         if (p.kind === 'dup' && p.x >= X[0]) { p.dead = 1; p.c.remove(); note(X[0], 're-sent ✗', 'var(--bad)'); continue; }
         if (p.kind === 'name' && p.x >= X[1]) { p.kind = 'ok'; p.c.style.fill = 'var(--accent)'; note(X[1], 'matched ✓', 'var(--accent)'); }
         if (p.kind === 'pii' && p.x >= X[2]) { p.kind = 'ok'; p.c.style.fill = 'var(--accent)'; note(X[2], 'PII masked', 'var(--accent)'); }
-        if (p.kind === 'late' && p.x >= X[3]) { p.held = now + 1200; p.kind = 'ok'; note(X[3], 'held, then published', 'var(--warn)'); setTimeout(() => tok.alive && (p.c.style.fill = 'var(--accent)'), 1200); }
+        if (p.kind === 'late' && p.x >= X[3]) { p.held = now + 1200 * SLOW; p.kind = 'ok'; note(X[3], 'held, then published', 'var(--warn)'); setTimeout(() => tok.alive && (p.c.style.fill = 'var(--accent)'), 1200 * SLOW); }
         if (p.x > 1010) { p.dead = 1; p.c.remove(); count++; kept.textContent = `trusted rows: ${n(count)}`; continue; }
         p.c.setAttribute('cx', p.x);
       }
@@ -231,24 +397,24 @@ const ANIM = (() => {
 
   // tech stack: the platform builds up, layer by layer
   reg.stack = async (host, d, tok) => {
-    const W = { L: 'Lifepal', D: 'Deloitte', H: 'HACKTIV8' };
+    const W = { L: 'Lifepal', D: 'Deloitte', H: 'HACKTIV8', N: 'built in this repo' };
     const layers = [
-      ['AI & ML', [['RAG copilot', 'L'], ['MCP server', 'L'], ['Embeddings + vector search', 'L'], ['LightGBM / XGBoost', 'L'], ['Evaluation + guardrails', 'L']]],
-      ['Serve & BI', [['Power BI', 'L'], ['Tableau', 'L'], ['Superset', 'L'], ['dbt semantic layer', 'L']]],
-      ['Quality & governance', [['Great Expectations', 'L'], ['Data contracts', 'L'], ['PII masking + RBAC', 'L'], ['Lineage', 'L']]],
-      ['Transform', [['dbt', 'LDH'], ['SQL', 'LDH'], ['Python', 'L'], ['PySpark', 'LH']]],
-      ['Store & compute', [['Databricks + Delta Lake', 'LH'], ['Snowflake', 'LD'], ['BigQuery', '']]],
-      ['Ingest & orchestrate', [['Kafka + Debezium CDC', 'L'], ['AWS DMS', 'L'], ['Airflow', 'L'], ['Azure Data Factory', '']]],
-      ['Cloud & delivery', [['Azure', 'D'], ['AWS', 'LD'], ['Google Cloud (certified)', ''], ['Terraform', 'L'], ['GitHub Actions CI/CD', 'L'], ['Docker', 'L']]],
+      ['AI & ML', [['Azure OpenAI', 'N'], ['Azure AI Search (RAG)', 'N'], ['AI Foundry', 'N'], ['RAG copilot + guardrails', 'L'], ['MCP server', 'L'], ['MLflow + drift monitoring', 'L']]],
+      ['Serve & BI', [['Power BI', 'LN'], ['DAX metric contracts', 'N'], ['Direct Lake', 'N']]],
+      ['Governance & security', [['Microsoft Purview', 'N'], ['Entra ID + RLS', 'N'], ['Key Vault', 'N'], ['Great Expectations', 'L'], ['PII masking + RBAC', 'L']]],
+      ['Transform', [['PySpark', 'LHN'], ['SQL', 'LDH'], ['dbt', 'LDH'], ['Python', 'LN']]],
+      ['Lakehouse', [['Azure Databricks + Delta Lake', 'LHN'], ['Microsoft Fabric / OneLake', 'N'], ['ADLS Gen2', 'N'], ['Snowflake', 'LD']]],
+      ['Ingest & orchestrate', [['Azure Data Factory', 'N'], ['Fabric pipelines', 'N'], ['Kafka + Debezium CDC', 'L'], ['Airflow', 'L']]],
+      ['Cloud & delivery', [['Azure', 'DN'], ['Bicep', 'N'], ['GitHub Actions CI/CD', 'L'], ['Docker', 'L'], ['AWS', 'LD'], ['Google Cloud (certified)', '']]],
     ];
     const box = document.createElement('div'); box.style.cssText = 'display:flex;flex-direction:column-reverse;gap:6px'; host.appendChild(box);
     const legend = document.createElement('div'); legend.className = 'cap';
-    legend.innerHTML = 'Built bottom-up, like a client platform. Dots show where I used it: <b style="color:var(--accent)">●</b> Lifepal <b style="color:#3aa7ff">●</b> Deloitte <b style="color:var(--warn)">●</b> HACKTIV8 (teaching)';
+    legend.innerHTML = 'Built bottom-up, like a client platform. Dots show where: <b style="color:var(--accent)">●</b> Lifepal <b style="color:#3aa7ff">●</b> Deloitte <b style="color:var(--warn)">●</b> HACKTIV8 (teaching) <b style="color:#8661c5">●</b> built in this repo for the Azure version';
     host.appendChild(legend);
-    const col = { L: 'var(--accent)', D: '#3aa7ff', H: 'var(--warn)' };
+    const col = { L: 'var(--accent)', D: '#3aa7ff', H: 'var(--warn)', N: '#8661c5' };
     const rows = [...layers].reverse().map(([name, tools]) => {
       const r = document.createElement('div');
-      r.style.cssText = 'display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--surface2);opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s';
+      r.style.cssText = 'display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--surface2);opacity:0;transform:translateY(14px);transition:opacity .75s,transform .75s';
       r.innerHTML = `<b style="font-family:var(--display);text-transform:uppercase;font-size:16px">${name}</b><div class="tools" style="display:flex;flex-wrap:wrap;gap:6px"></div>`;
       box.appendChild(r);
       return [r, tools];

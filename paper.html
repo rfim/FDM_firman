@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The paper · NEXUS for FDM</title>
-<meta name="description" content="Counted once, explained once: a reproducible case study of six data-quality faults in a synthetic retail bank and the pipeline that resolves them.">
+<meta name="description" content="A reproducible case study of six data-quality faults in a synthetic retail bank and the pipeline that resolves them.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@
     <figcaption><b>Figure 1 (graphical abstract).</b> Rows flow through the five stages of the pipeline. Red rows carry a planted fault and are rejected (a re-sent file) or repaired on the way (amber: unmatched names, late files, raw PII). Only reconciled, governed rows reach the metric layer.</figcaption>
   </figure>
 
-  <h1>Counted Once, Explained Once: A Reproducible Case Study of Six Data-Quality Faults in a Retail Bank</h1>
+  <h1>Six Data-Quality Faults in a Synthetic UK Retail Bank: A Reproducible Case Study</h1>
   <p class="authors">R. Firman Insan Muhammad (Vim)</p>
   <p class="affil">Independent · London, United Kingdom · prepared for FDM Group, Data &amp; AI Consulting · <span data-k="meta.generated_at">–</span></p>
 
@@ -70,7 +70,7 @@
 
   <h2>1&nbsp;&nbsp;Introduction</h2>
   <p>Regulators expect banks' risk data to be accurate, complete, timely and adaptable, and to reconcile with the books.<sup><a href="#r1">[1]</a></sup> In practice the gap between that expectation and an inherited estate is closed by people: engineers and consultants who join a client team, diagnose what is wrong, and leave behind something the team can run. This paper is a worked example of that diagnosis and repair, written so that every claim can be re-checked by running the code.</p>
-  <p>We make three contributions. First, a <i>fault taxonomy</i> of six problems that recur in financial-services estates, each planted in synthetic data at a known location (§3). Second, a <i>five-stage pipeline</i> whose rules are simple enough to read in an interview and general enough to port to dbt on Snowflake or Databricks (§4). Third, a <i>reproducible evaluation</i> in which the published numbers are written by the run and guarded by a test that fails if they drift (§5).</p>
+  <p>We make three contributions. First, a <i>fault taxonomy</i> of six problems that recur in financial-services estates, each planted in synthetic data at a known location (§3). Second, a <i>five-stage pipeline</i> whose rules are simple enough to read in an interview and ported, in the accompanying repository, to Spark notebooks on Delta for Microsoft Fabric or Azure Databricks, where they reproduce the same numbers (§4). Third, a <i>reproducible evaluation</i> in which the published numbers are written by the run and guarded by a test that fails if they drift (§5).</p>
 
   <h2>2&nbsp;&nbsp;Background</h2>
   <p>Dimensional modelling separates facts from the descriptive context that changes slowly around them, and prescribes Type 2 history when that context must be queried as it was.<sup><a href="#r2">[2]</a></sup> Record linkage, the task of deciding when two records refer to the same entity, was formalised probabilistically by Fellegi and Sunter;<sup><a href="#r3">[3]</a></sup> deterministic, rule-based matching remains common where rules can be audited.<sup><a href="#r4">[4]</a></sup> Idempotent processing, in which replaying an input produces no further change, is a standard defence against at-least-once delivery.<sup><a href="#r5">[5]</a></sup> Data protection law requires that personal data be limited to what is necessary for the purpose.<sup><a href="#r6">[6]</a></sup> Finally, retrieval-augmented generation grounds a language model's answer in retrieved documents,<sup><a href="#r7">[7]</a></sup> which makes the governance of those documents a precondition for safe AI.</p>

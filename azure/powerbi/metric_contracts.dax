@@ -1,0 +1,32 @@
+// Metric contracts as Power BI measures on the gold_customer_360 table (Direct Lake on the Fabric Lakehouse).
+// Two named measures, each with an owner and a version in its description, instead of one "Active customers".
+// The as-at date comes from a disconnected 'As At' date table, so both measures answer for the same day.
+
+// Owner: Finance · v1.0 · a customer with at least one booked transaction in the last 90 days
+Active Customers (Finance) :=
+CALCULATE (
+    DISTINCTCOUNT ( gold_customer_360[customer_key] ),
+    gold_customer_360[txns_90d] > 0
+)
+
+// Owner: Marketing · v1.0 · a customer who logged in to the app in the last 30 days
+Engaged Customers (Marketing) :=
+VAR AsAt = MAX ( 'As At'[Date] )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( gold_customer_360[customer_key] ),
+        gold_customer_360[last_login] >= AsAt - 29
+    )
+
+// Both: the overlap the two teams used to argue about
+Active and Engaged :=
+VAR AsAt = MAX ( 'As At'[Date] )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( gold_customer_360[customer_key] ),
+        gold_customer_360[txns_90d] > 0,
+        gold_customer_360[last_login] >= AsAt - 29
+    )
+
+// Row-level security role "Region managers" (Entra ID group): see only their own postcode districts
+// [district] IN VALUES ( 'Manager Districts'[district] )   -- filtered by USERPRINCIPALNAME()

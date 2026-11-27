@@ -1,0 +1,62 @@
+{
+  "name": "pl_nexus_daily",
+  "description": "Daily run in Fabric Data Factory (the same JSON shape works in Azure Data Factory with Databricks notebook activities). Lands each new file, gates the month-end close, rebuilds silver and gold, runs the quality gate, then refreshes the Power BI semantic model. A held month posts to the Finance Teams channel instead of publishing.",
+  "properties": {
+    "parameters": {
+      "new_files": { "type": "array", "defaultValue": [] },
+      "close_month": { "type": "string", "defaultValue": "" }
+    },
+    "activities": [
+      {
+        "name": "Land each file (MERGE on txn_id)",
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": { "value": "@pipeline().parameters.new_files", "type": "Expression" },
+          "activities": [
+            { "name": "nb_01_bronze_land", "type": "TridentNotebook",
+              "typeProperties": { "notebookId": "<nb_01_bronze_land>", "parameters": { "file_id": { "value": "@item()", "type": "string" } } } }
+          ]
+        }
+      },
+      {
+        "name": "Is it close day?",
+        "type": "IfCondition",
+        "dependsOn": [ { "activity": "Land each file (MERGE on txn_id)", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": {
+          "expression": { "value": "@not(empty(pipeline().parameters.close_month))", "type": "Expression" },
+          "ifTrueActivities": [
+            { "name": "nb_02_close_gate", "type": "TridentNotebook",
+              "typeProperties": { "notebookId": "<nb_02_close_gate>", "parameters": { "month": { "value": "@pipeline().parameters.close_month", "type": "string" } } } },
+            {
+              "name": "Held?",
+              "type": "IfCondition",
+              "dependsOn": [ { "activity": "nb_02_close_gate", "dependencyConditions": [ "Succeeded" ] } ],
+              "typeProperties": {
+                "expression": { "value": "@equals(activity('nb_02_close_gate').output.result.exitValue, 'HELD')", "type": "Expression" },
+                "ifTrueActivities": [
+                  { "name": "Tell Finance in Teams", "type": "Teams",
+                    "typeProperties": { "channel": "Finance close", "message": "@concat('Month ', pipeline().parameters.close_month, ' is held: files missing or not reconciled to the ledger. It publishes automatically once complete.')" } }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      { "name": "nb_03_match", "type": "TridentNotebook", "dependsOn": [ { "activity": "Is it close day?", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": { "notebookId": "<nb_03_match>" } },
+      { "name": "nb_04_scd2", "type": "TridentNotebook", "dependsOn": [ { "activity": "nb_03_match", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": { "notebookId": "<nb_04_scd2>" } },
+      { "name": "nb_05_gold", "type": "TridentNotebook", "dependsOn": [ { "activity": "nb_04_scd2", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": { "notebookId": "<nb_05_gold>" } },
+      { "name": "nb_06_quality", "type": "TridentNotebook", "dependsOn": [ { "activity": "nb_05_gold", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": { "notebookId": "<nb_06_quality>" } },
+      { "name": "Refresh Power BI semantic model", "type": "PBISemanticModelRefresh",
+        "dependsOn": [ { "activity": "nb_06_quality", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": { "semanticModelId": "<sm_nexus_customer>", "waitOnCompletion": true } },
+      { "name": "Alert on failure", "type": "Teams",
+        "dependsOn": [ { "activity": "nb_06_quality", "dependencyConditions": [ "Failed" ] } ],
+        "typeProperties": { "channel": "Data platform", "message": "Quality gate failed. Power BI was not refreshed; yesterday's numbers stay up." } }
+    ]
+  }
+}

@@ -8,7 +8,7 @@ A consultant joins a bank's data team on Monday. This repo plays out one engagem
 
 ## How the site works
 
-The home page and the run page are horizontal slides (← → keys, the pill bar, or swipe). Every slide opens with an animation driven by the run's own numbers (`assets/anim.js`, `assets/strip.js`), then the explanation in short bullets. `paper.html` tells the same story as an academic paper, with equations, tables and references.
+The home page and the run page are a slide deck: 16:9 slides scaled to the window, ← → keys, zoom (− / + / 0), full screen (F), with notes under each slide. Every slide opens with an animation driven by the run's own numbers (`assets/anim.js`, `assets/strip.js`), then the explanation in short bullets. `paper.html` tells the same story as an academic paper, with equations, tables and references.
 
 ## The path
 
@@ -34,11 +34,15 @@ Python 3.10+, standard library only:
 
 ```bash
 python3 run.py                                  # the whole engagement; rewrites assets/data/site.json
-python3 -m unittest discover -s tests -t . -v   # 11 tests, one per planted problem plus rules
+python3 -m unittest discover -s tests -t . -v   # 15 tests: the planted problems, rules and the Azure artefacts
 python3 -m http.server 8000                     # then open http://localhost:8000/
 ```
 
-The engine is SQLite so it runs anywhere. On a client the same rules would be dbt models, snapshots and tests on Snowflake or Databricks.
+The engine is SQLite so it runs anywhere.
+
+## On Microsoft Azure
+
+[`azure/`](azure/) has the same engagement on the Microsoft stack: Spark notebooks for Microsoft Fabric or Azure Databricks on Delta, a Data Factory pipeline with the month-end close gate, Power BI metric contracts in DAX, Purview / Entra ID / Key Vault governance, Azure OpenAI + AI Search for the assistant, and Bicep. `python3 azure/run_local_spark.py` runs the notebooks on Spark and checks they match the published numbers.
 
 ## What's real
 
