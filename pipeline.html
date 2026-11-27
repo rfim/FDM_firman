@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <style>
   .stepper { position: sticky; top: 56px; z-index: 4; background: var(--bg); border-bottom: 1px solid var(--line); }
   .stepper .shell { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
@@ -38,7 +38,7 @@
   @media (max-width: 800px) { .split { grid-template-columns: minmax(0,1fr); } .bars { gap: 3px; } }
 </style>
 </head>
-<body>
+<body class="deck-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="shell">
   <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>NEXUS <small>for FDM</small></a>
@@ -54,20 +54,25 @@
 </div></header>
 
 <main id="main">
-<section class="hero" style="padding:40px 0 32px">
-  <div class="shell">
-    <p class="kicker">The run, step by step · Northgate Bank (synthetic)</p>
-    <h1 style="font-size:clamp(32px,6vw,52px)">Six problems. <span style="color:var(--mint)">Six fixes.</span></h1>
-    <p class="lede">Each step below is one stage of <code>nexus/pipeline.py</code>, shown with the numbers from its last run (<span data-k="meta.generated_at">–</span>, <span data-k="meta.total_ms">–</span> ms). The SQL is the rule that does the work. On a client it would be a dbt model and test.</p>
-  </div>
-</section>
+
 
 <div class="strip-nav" id="strip-nav"><div class="shell" role="tablist" aria-label="Steps"></div></div>
 <div class="hstrip" id="strip">
 
+<section class="section dark" id="intro" data-title="Overview">
+  <div class="shell">
+    <div class="index"><span>Overview</span><span>Northgate Bank (synthetic) · <span data-k="meta.generated_at">–</span></span></div>
+    <div class="head"><h2>Six problems. <em>Six fixes.</em></h2>
+      <p>Each slide is one stage of <code>nexus/pipeline.py</code>, with the numbers from its last run (<span data-k="meta.total_ms">–</span> ms). The same rules run as Spark notebooks on Microsoft Fabric or Azure Databricks in <code>azure/</code>.</p></div>
+    <div class="anim" data-anim="run"></div>
+  </div>
+</section>
+
+
+
 <section class="section" id="land" data-title="Re-sent file">
   <div class="shell">
-    <div class="index"><span>1 · Land</span><span>problem: a file delivered twice</span></div>
+    <div class="index"><span>Land</span><span>problem: a file delivered twice</span></div>
     <div class="anim" data-anim="land"></div>
     <div class="head"><h2>Step 1: <em>a file sent twice</em></h2>
       <p>On 12 August an upstream job restarted and delivered the day's file again two days later. Appended as delivered, <b data-k="landing.duplicates_ignored">–</b> transactions are counted twice and August is overstated by <b id="dup-gbp">–</b>.</p></div>
@@ -91,7 +96,7 @@
 
 <section class="section alt" id="close" data-title="Late files &amp; the close">
   <div class="shell">
-    <div class="index"><span>2 · Prove</span><span>problem: files that arrive after month-end</span></div>
+    <div class="index"><span>Prove</span><span>problem: files that arrive after month-end</span></div>
     <div data-anim="close" hidden></div>
     <div class="split">
       <div class="card" data-canvas>
@@ -113,7 +118,7 @@
 
 <section class="section" id="matching" data-title="Matching">
   <div class="shell">
-    <div class="index"><span>3 · Standardise</span><span>problem: one customer, two systems, many spellings</span></div>
+    <div class="index"><span>Standardise</span><span>problem: one customer, two systems, many spellings</span></div>
     <div class="anim" data-anim="match"></div>
     <div class="head"><h2>Step 3: <em>matching CRM to core banking</em></h2>
       <p>The CRM was keyed by a different team. A plain join on name and postcode links <b data-k="matching.naive_exact_join">–</b> of <b data-k="matching.should_match">–</b> customers. Normalising names and postcodes links <b data-k="matching.matched_exact">–</b>. A stricter fallback rule (initial + surname + date of birth + postcode, unique only) links the last <b data-k="matching.matched_fallback">–</b>. Ambiguous matches go to a person, never to a guess. The <b data-k="matching.prospects">–</b> prospects with no account stay unlinked, as they should.</p></div>
@@ -129,7 +134,7 @@
 
 <section class="section alt" id="history" data-title="History">
   <div class="shell">
-    <div class="index"><span>4 · Model</span><span>problem: history overwritten in place</span></div>
+    <div class="index"><span>Model</span><span>problem: history overwritten in place</span></div>
     <div class="anim" data-anim="scd"></div>
     <div class="head"><h2>Step 4: <em>keeping address history</em></h2>
       <p>Core banking updates addresses in place. Only the month-end snapshots remember. <b data-k="history.movers_true">–</b> customers moved during the year; asked "as of <span data-k="history.asof">–</span>", the overwritten table gives the wrong postcode for <b data-k="history.wrong_if_overwritten">–</b> of them. Rebuilding SCD Type 2 from the snapshots keeps <b data-k="history.versions">–</b> versions and detects every move.</p></div>
@@ -147,7 +152,7 @@
 
 <section class="section" id="pii" data-title="PII">
   <div class="shell">
-    <div class="index"><span>5 · Serve</span><span>problem: PII in the report everyone uses</span></div>
+    <div class="index"><span>Serve</span><span>problem: PII in the report everyone uses</span></div>
     <div class="anim" data-anim="pii"></div>
     <div class="head"><h2>Step 5: <em>personal data in reports</em></h2>
       <p>The existing customer report had <b data-k="pii.legacy_pii_cells">–</b> cells of email, phone and full postcode, sent to every reader. The gold customer 360 keeps what analysts need: the postcode district, a salted email hash to join on, and counts. A scan of every gold cell for email, phone and postcode patterns finds <b data-k="pii.gold_pii_cells">–</b>.</p></div>
@@ -161,7 +166,7 @@
 
 <section class="section alt" id="explain" data-title="Metrics">
   <div class="shell">
-    <div class="index"><span>6 · Explain</span><span>problem: one word, two numbers</span></div>
+    <div class="index"><span>Explain</span><span>problem: one word, two numbers</span></div>
     <div class="anim" data-anim="metric"></div>
     <div class="head"><h2>Step 6: <em>two definitions of "active customer"</em></h2>
       <p>Finance counted <b data-k="metrics.finance_active">–</b> active customers. Marketing counted <b data-k="metrics.marketing_active">–</b>. Neither was wrong, they were answering different questions. The fix isn't a better query. It's a conversation, then a contract: two named metrics, each with an owner, a version and a definition, built once in gold.</p></div>
@@ -172,24 +177,28 @@
   </div>
 </section>
 
-</div>
-
-<section class="section">
+<section class="section" id="yourself" data-title="Run it yourself">
   <div class="shell">
     <div class="index"><span>Run it yourself</span><span>Python 3.10+, nothing to install</span></div>
-    <pre>git clone https://github.com/rfim/FDM_firman.git && cd FDM_firman
+    <div class="head"><h2>Every number here <em>comes from this run</em></h2></div>
+    <pre data-canvas style="font-size:15px">git clone https://github.com/rfim/FDM_firman.git && cd FDM_firman
 python3 run.py                                   <span class="c"># the whole engagement; rewrites assets/data/site.json</span>
-python3 -m unittest discover -s tests -t . -v    <span class="c"># 11 tests: one per planted problem, plus rules</span>
-python3 -m http.server 8000                      <span class="c"># then open http://localhost:8000/</span></pre>
+python3 -m unittest discover -s tests -t . -v    <span class="c"># 15 tests: the planted problems, rules and the Azure artefacts</span>
+python3 -m http.server 8000                      <span class="c"># then open http://localhost:8000/</span>
+python3 azure/export.py && python3 azure/run_local_spark.py   <span class="c"># the Fabric / Databricks notebooks on Spark + Delta</span></pre>
   </div>
 </section>
+
+</div>
+
+
 </main>
 
 <footer class="site"><div class="shell"><span>NEXUS for FDM · synthetic data · <a href="index.html">back to the overview</a></span><span>Run: <span data-k="meta.generated_at">–</span></span></div></footer>
 
 <script src="assets/common.js?v=2"></script>
-<script src="assets/anim.js?v=11"></script>
-<script src="assets/strip.js?v=12"></script>
+<script src="assets/anim.js?v=12"></script>
+<script src="assets/strip.js?v=15"></script>
 <script>
 (async () => {
   const d = await NX.load();

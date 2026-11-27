@@ -11,7 +11,7 @@
   shell.innerHTML = `<button class="arrow" data-step="-1" aria-label="Previous slide">←</button>` +
     slides.map((s, i) => `<button role="tab" data-go="${i}"><b>${i + 1}</b>${s.dataset.title || s.id}</button>`).join('') +
     `<button class="arrow" data-step="1" aria-label="Next slide">→</button><span class="count" aria-live="polite"></span>` +
-    `<span class="zoom" role="group" aria-label="Zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="0" class="zl" aria-label="Fit to window">Fit</button><button data-zoom="1" aria-label="Zoom in">+</button><button data-fs aria-label="Full screen (F)" title="Full screen (F)">⛶</button></span>`;
+    `<span class="zoom" role="group" aria-label="Zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="0" class="zl" aria-label="Fit to window">Fit</button><button data-zoom="1" aria-label="Zoom in">+</button><button data-fs aria-label="Full screen (F)" title="Full screen (F)">⛶</button><button data-notes-toggle aria-pressed="false" title="Speaker notes (N)">Notes</button></span>`;
   const pills = [...shell.querySelectorAll('[data-go]')], count = shell.querySelector('.count'), zl = shell.querySelector('.zl');
   const NXT = s => s.dataset.title || s.id;
   const pad2 = n => String(n).padStart(2, '0');
@@ -29,7 +29,7 @@
     const anim = kids.find(k => k.classList.contains('anim')) || inner.querySelector('[data-canvas]');
     let after = (head || anim) && (head || anim).nextElementSibling;
     if (after && after === anim) after = anim.nextElementSibling;      // title above the animation
-    if (after && after.hasAttribute('data-notes')) after = null;      // author wants it in the notes
+    if (after && (after.hasAttribute('data-notes') || after.hidden)) after = null;      // author wants it in the notes, or it's a data source
     // the slide's body: short bullets right after the title, or else its main cards / table
     const bullets = after && after.tagName === 'UL' ? after
       : after && (after.classList.contains('grid') || after.classList.contains('tablewrap')) ? after : null;
@@ -53,7 +53,8 @@
   let cur = 0, zoom = 1;
   const ZOOMS = [0.6, 0.75, 1, 1.25, 1.5, 2];
   const isFS = () => document.fullscreenElement === strip;
-  const dims = () => (strip.clientWidth < 700 && !isFS()) ? [600, 900] : [1280, 720];
+  const DECK = document.body.classList.contains('deck-page');   // one screen: the slide fills the window
+  const dims = () => (strip.clientWidth < 700 && !isFS() && (!DECK || strip.clientHeight > strip.clientWidth * 0.9)) ? [600, 900] : [1280, 720];
 
   // scale one slide's canvas to the window, and shrink its content if it overflows
   function size(k) {
@@ -74,17 +75,17 @@
     frames[k].f = f; frames[k].key = key;
     fit.style.width = (W - PADX) / f + 'px'; fit.style.transform = f < 1 ? `scale(${f})` : '';
     // fit the window (minus header, pill bar and a margin), then apply the user's zoom
-    const aw = (isFS() ? innerWidth : wrap.clientWidth || strip.clientWidth - 32);
-    const ah = isFS() ? innerHeight : innerHeight - header.offsetHeight - nav.offsetHeight - 40;
+    const aw = isFS() ? innerWidth : (wrap.clientWidth || strip.clientWidth - 32);
+    const ah = isFS() ? innerHeight : DECK ? strip.clientHeight - 20 : innerHeight - header.offsetHeight - nav.offsetHeight - 40;
     const s = Math.max(0.2, Math.min(aw / W, Math.max(ah, 240) / H) * (isFS() ? 1 : zoom));
     canvas.style.transform = `scale(${s})`;
     frame.style.width = W * s + 'px'; frame.style.height = H * s + 'px';
   }
   const sizeAll = () => { frames.forEach((_, k) => size(k)); fitH(); };
-  const fitH = () => { strip.style.height = isFS() ? '' : slides[cur].offsetHeight + 'px'; };
+  const fitH = () => { strip.style.height = isFS() || DECK ? '' : slides[cur].offsetHeight + 'px'; };
   const pin = () => { nav.style.top = header.offsetHeight + 'px'; };
   const toTop = () => {
-    if (isFS()) return;
+    if (isFS() || DECK) return;
     const y = strip.getBoundingClientRect().top + scrollY - header.offsetHeight - nav.offsetHeight;
     if (Math.abs(scrollY - y) <= 4) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return window.scrollTo({ top: y, behavior: 'instant' });
@@ -103,6 +104,7 @@
     size(i); fitH();
     if (typeof ANIM !== "undefined") { slides.forEach((s, k) => k !== i && ANIM.stop(s)); ANIM.play(slides[i]); }
     history.replaceState(null, '', '#' + slides[i].id);
+    syncArrows();
   }
   let lock = null;
   const leftOf = i => slides[i].offsetLeft - strip.offsetLeft;
@@ -123,7 +125,25 @@
   const fullscreen = () => isFS() ? document.exitFullscreen() : strip.requestFullscreen && strip.requestFullscreen().catch(() => {});
   document.addEventListener('fullscreenchange', () => { requestAnimationFrame(() => { sizeAll(); strip.scrollTo({ left: leftOf(cur), behavior: 'instant' }); }); });
 
+  // one-screen extras: side arrows, a notes panel, click or Space to go on
+  const notesBtn = shell.querySelector('[data-notes-toggle]');
+  const toggleNotes = on => {
+    on = on ?? !document.body.classList.contains('show-notes');
+    document.body.classList.toggle('show-notes', on); notesBtn.setAttribute('aria-pressed', on);
+    document.documentElement.style.setProperty('--notes-top', (nav.getBoundingClientRect().bottom + 8) + 'px');
+  };
+  let arrows = [];
+  if (DECK) {
+    strip.insertAdjacentHTML('afterend', '<button class="deck-arrow prev" aria-label="Previous slide">‹</button><button class="deck-arrow next" aria-label="Next slide">›</button>');
+    arrows = [...document.querySelectorAll('.deck-arrow')];
+    arrows[0].onclick = () => go(cur - 1); arrows[1].onclick = () => go(cur + 1);
+  }
+  const syncArrows = () => { if (arrows.length) { arrows[0].disabled = cur === 0; arrows[1].disabled = cur === slides.length - 1; } };
+
   document.addEventListener('click', e => {
+    if (e.target.closest('[data-notes-toggle]')) return toggleNotes();
+    if (DECK && e.target.closest('.hstrip .canvas') && !e.target.closest('a, button, input, textarea, select, summary, label, pre, table, .replay')
+        && !getSelection().toString()) return go(cur + 1);
     if (e.target.closest('[data-fs]')) return fullscreen();
     const z = e.target.closest('[data-zoom]'); if (z) return setZoom(+z.dataset.zoom);
     const b = e.target.closest('#strip-nav [data-go], #strip-nav [data-step], .slide-foot button');
@@ -140,6 +160,9 @@
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1, false); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1, false); }
     else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); fullscreen(); }
+    else if (DECK && e.key === ' ' && !e.target.closest('button, a')) { e.preventDefault(); go(cur + (e.shiftKey ? -1 : 1), false); }
+    else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); toggleNotes(); }
+    else if (e.key === 'Escape' && document.body.classList.contains('show-notes')) toggleNotes(false);
     else if (e.key === '+' || e.key === '=') { e.preventDefault(); setZoom(1); }
     else if (e.key === '-' || e.key === '_') { e.preventDefault(); setZoom(-1); }
     else if (e.key === '0') { e.preventDefault(); setZoom(0); }
@@ -151,6 +174,7 @@
   slides.forEach(s => new ResizeObserver(() => s === slides[cur] && fitH()).observe(s));
   pin(); new ResizeObserver(pin).observe(header);
   const start = Math.max(0, slides.findIndex(s => '#' + s.id === location.hash));
+  window.addEventListener('hashchange', () => { const k = slides.findIndex(s => '#' + s.id === location.hash); if (k >= 0 && k !== cur) go(k, false); });
   window.STRIP = { go, start: () => { sizeAll(); strip.scrollTo({ left: leftOf(start), behavior: 'instant' }); mark(start); } };
   if (document.fonts) document.fonts.ready.then(refit);
 })();

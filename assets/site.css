@@ -242,3 +242,35 @@ footer.site .shell { display: flex; justify-content: space-between; gap: 12px; f
 .hstrip:fullscreen .notes, .hstrip:fullscreen .slide-foot { display: none; }
 .hstrip:fullscreen .frame { border-radius: 0; box-shadow: none; }
 .hstrip:fullscreen .stagewrap { overflow: hidden; padding: 0; }
+
+/* ---------- one-screen deck: the slide fills the window, like PowerPoint ---------- */
+body.deck-page { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+body.deck-page main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+body.deck-page .site-header { flex: none; }
+body.deck-page .strip-nav { position: relative; top: auto !important; flex: none; }
+body.deck-page .hstrip { flex: 1; min-height: 0; height: auto !important; background: var(--stage); }
+body.deck-page .hstrip > section.section { height: 100%; padding: 10px 0; display: flex; align-items: center; }
+body.deck-page .hstrip > section > .shell { width: 100%; max-width: none; padding: 0 64px; }
+body.deck-page footer.site, body.deck-page .hstrip .slide-foot { display: none; }
+body.deck-page .hstrip .stagewrap { padding: 0; }
+body.deck-page .hstrip .notes { display: none; }
+body.deck-page.show-notes .hstrip > section:not([inert]) .notes {
+  display: block; position: fixed; right: 12px; top: var(--notes-top, 120px); bottom: 12px; z-index: 30;
+  width: min(480px, calc(100vw - 24px)); margin: 0; overflow: auto; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.deck-arrow { position: fixed; top: 50%; z-index: 25; width: 44px; height: 72px; margin-top: -36px; border: 0; border-radius: 12px;
+  background: rgba(20,20,20,.55); color: #fff; font: 700 30px/1 Inter, sans-serif; cursor: pointer; opacity: .55; transition: opacity .2s, background .2s; }
+.deck-arrow:hover, .deck-arrow:focus-visible { opacity: 1; background: rgba(20,20,20,.85); }
+.deck-arrow.prev { left: 10px; } .deck-arrow.next { right: 10px; }
+.deck-arrow:disabled { opacity: .12; cursor: default; }
+.strip-nav [data-notes-toggle][aria-pressed="true"] { background: var(--mint); color: #141414; border-color: var(--mint); }
+body.deck-page .hstrip .canvas { cursor: pointer; }
+body.deck-page .hstrip .canvas :is(a, button, input, pre, table, summary) { cursor: auto; }
+body.deck-page .hstrip .canvas :is(a, button) { cursor: pointer; }
+@media (max-width: 700px) {
+  body.deck-page .hstrip > section > .shell { padding: 0 8px; }
+  .deck-arrow { width: 28px; height: 52px; margin-top: -26px; font-size: 22px; opacity: .35; } .deck-arrow.prev { left: 2px; } .deck-arrow.next { right: 2px; }
+}
+.exec-row { display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.05); margin-bottom: 8px; opacity: 0; transform: translateX(-24px); transition: opacity .8s, transform .8s; font-size: 19px; color: var(--navy-muted); }
+.exec-row.in { opacity: 1; transform: none; }
+.exec-row b { color: var(--navy-ink); }
+.exec-row .ic { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: rgba(197,255,0,.14); color: var(--mint); font: 800 24px var(--display); }

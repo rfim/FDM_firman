@@ -8,14 +8,14 @@ A consultant joins a bank's data team on Monday. This repo plays out one engagem
 
 ## How the deck is told
 
-Consulting order, answer first: the home page opens with an executive summary (situation, complication, recommendation, value, plan), then the slides follow the same line:
+Consulting order, answer first: slide 1 is the executive summary (situation, complication, recommendation, value, plan), then the slides follow the same line:
 
 1. **Situation**: the client, its sources and what each stakeholder needs
 2. **Complication**: a MECE issue tree. Every problem sits in one of three stages of the data's life (arriving, joining, using), with the evidence from the run
 3. **Objectives**: five measures agreed with the client, with the result
 4. **Recommendation**: one governed platform on Microsoft Azure
 5. **How it works**, **Value** (a MECE value tree: less risk, less rework, more usable customers), **Evidence**, **Governed AI**, **Plan**
-6. **Try it**, then **How I work** and **Credentials**
+6. **Try it**, then the **design process** run twice, at Lifepal (real) and at Northgate (the example), and **credentials**
 
 ## Try it on your own problem
 
@@ -23,7 +23,7 @@ Consulting order, answer first: the home page opens with an executive summary (s
 
 ## How the site works
 
-The home page and the run page are a slide deck: 16:9 slides scaled to the window, ← → keys, zoom (− / + / 0), full screen (F), with notes under each slide. Every slide opens with an animation driven by the run's own numbers (`assets/anim.js`, `assets/strip.js`), then the explanation in short bullets. `paper.html` tells the same story as an academic paper, with equations, tables and references.
+The home page and the run page are one-screen slide decks, like PowerPoint: a 16:9 slide fills the window. Move with ← →, Space, the side arrows, a click on the slide, or a swipe; N opens the speaker notes, F goes full screen, − / + / 0 zoom. Every slide opens with an animation driven by the run's own numbers (`assets/anim.js`, `assets/strip.js`), then the explanation in short bullets. `paper.html` tells the same story as an academic paper, with equations, tables and references.
 
 ## The path
 

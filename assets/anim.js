@@ -43,6 +43,57 @@ const ANIM = (() => {
   function stop(slide) { slide.querySelectorAll('[data-anim]').forEach(stopHost); }
 
   // ---------- consulting storyline ----------
+  // Executive summary: situation, complication, recommendation, value, plan, one row at a time
+  reg.summary = async (host, d, tok) => {
+    const src = host.closest('section').querySelector('ul.exec');
+    host.parentElement.style.background = 'transparent'; host.parentElement.style.border = '0'; host.parentElement.style.padding = '0';
+    const rows = [...src.querySelectorAll('li')].map(li => {
+      const r = document.createElement('div'); r.className = 'exec-row';
+      r.innerHTML = li.innerHTML; host.appendChild(r); return r;
+    });
+    for (const r of rows) { r.classList.add('in'); if (!await sleep(650, tok)) { rows.forEach(x => x.classList.add('in')); return; } }
+  };
+
+  // Design process: the same five stages, at Lifepal (real) and at Northgate (the worked example)
+  reg.process = async (host, d, tok) => {
+    const stages = ['Discover', 'Shape & scope', 'Mobilise', 'Deliver & assure', 'Build capability'];
+    const lanes = [
+      ['LIFEPAL', 'insurance marketplace · real, from my CV', 'var(--warn)', [
+        'Discovery with Finance, Marketing and Product: trusted KPIs, faster reporting, lower cost',
+        'Phased Databricks + Delta roadmap; options to leadership; $11K/month vs $19K forecast',
+        'Team shape, standards, data contracts; onboarding 4 → 2 weeks',
+        'Reporting 24h → <5 min; 500+ checks in CI; governed RAG copilot',
+        'Hired and mentored 3–5 engineers; two promoted to Senior']],
+      ['NORTHGATE', 'retail bank · the worked example here', 'var(--accent)', [
+        'CFO, CMO, DPO, Board: what each needs; follow the numbers end to end',
+        'MECE issue tree; target platform on Azure; 12-week scope signed off',
+        'CI, standards and the first keyed pipeline in week 5',
+        `${d.close.reconciled_after}/12 months reconcile; ${d.matching.matched}/${d.matching.should_match} matched; PII ${d.pii.gold_pii_cells}; ${d.quality_passed}/8 rules`,
+        'Runbook rehearsal: the team reloads a late month without me']],
+    ];
+    const grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));gap:8px;align-items:stretch';
+    host.appendChild(grid);
+    grid.insertAdjacentHTML('beforeend', '<div></div>' + stages.map((t, i) =>
+      `<div class="pst" style="font:800 17px var(--display);text-transform:uppercase;padding:8px 10px;border-radius:10px;background:var(--surface2);opacity:.45;transition:all .7s">${i + 1} · ${t}</div>`).join(''));
+    const cells = lanes.map(([name, sub, col, items]) => {
+      grid.insertAdjacentHTML('beforeend', `<div style="padding:8px 4px"><div style="font:800 22px var(--display);color:${col}">${name}</div><div class="muted" style="font-size:12.5px;line-height:1.3">${sub}</div></div>`);
+      return items.map(t => {
+        const c = document.createElement('div');
+        c.style.cssText = `border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35;background:var(--surface);border:1px solid var(--line);border-top:4px solid ${col};opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s`;
+        c.textContent = t; grid.appendChild(c); return c;
+      });
+    });
+    const heads = [...grid.querySelectorAll('.pst')];
+    for (let i = 0; i < 5; i++) {
+      heads.forEach((h, k) => { h.style.opacity = k <= i ? 1 : .45; h.style.background = k === i ? 'var(--accent)' : 'var(--surface2)'; h.style.color = k === i ? 'var(--on-accent)' : ''; });
+      for (const lane of cells) { lane[i].style.opacity = 1; lane[i].style.transform = 'none'; if (!await sleep(500, tok)) { cells.flat().forEach(c => { c.style.opacity = 1; c.style.transform = 'none'; }); return; } }
+      if (!await sleep(350, tok)) return;
+    }
+    heads.forEach(h => { h.style.opacity = 1; h.style.background = 'var(--surface2)'; h.style.color = ''; });
+  };
+
+
   const gbp = p => '£' + (p / 100).toLocaleString('en-GB', { maximumFractionDigits: 0 });
   const fadeIn = (node, ms = 500) => { node.setAttribute('opacity', 0); return tween(ms, k => node.setAttribute('opacity', k), { alive: true }); };
 

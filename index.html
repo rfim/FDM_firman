@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <style>
   .bullets { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; max-width: 820px; }
   .bullets li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; color: var(--navy-muted); font-size: 16.5px; opacity: 0; transform: translateX(-16px); transition: opacity .45s, transform .45s; }
@@ -18,7 +18,7 @@
   @media (prefers-reduced-motion: reduce) { .bullets li { opacity: 1; transform: none; } }
 </style>
 </head>
-<body>
+<body class="deck-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="shell">
   <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>NEXUS <small>for FDM</small></a>
@@ -34,17 +34,17 @@
 </div></header>
 
 <main id="main">
-<section class="hero">
+
+
+<div class="strip-nav" id="strip-nav"><div class="shell" role="tablist" aria-label="Slides"></div></div>
+<div class="hstrip" id="strip">
+
+<section class="section dark" id="summary" data-title="Summary">
   <div class="shell">
-    <div class="built" aria-label="Built at Lifepal and Deloitte, presented to FDM Group">
-      <div><small>Built at</small><span class="logo-tile"><img src="assets/lifepal.png" alt="Lifepal"><img src="assets/deloitte.png" alt="Deloitte"></span></div>
-      <i aria-hidden="true">→</i>
-      <div><small>Presented to</small><span class="fdm-tile"><img src="assets/fdm-logo.svg" alt="FDM Group"></span></div>
-    </div>
-    <p class="kicker">Executive summary · Senior Consultant, Data &amp; AI Consulting · Vim, November 2026</p>
-    <h1>NEXUS</h1>
-    <div data-anim="bullets" hidden></div>
-    <ul class="bullets">
+    <div class="index"><span>01 · Executive summary</span><span>Senior Consultant, Data &amp; AI Consulting · Vim · November 2026</span></div>
+    <div class="head"><h2>Trusted numbers and safe AI for Northgate, <em>in 12 weeks on Azure</em></h2></div>
+    <div class="anim" data-anim="summary"></div>
+    <ul class="exec" hidden>
       <li><span class="ic">S</span><span><b>Situation:</b> Northgate Bank, a UK retail bank (fictional), wants trusted numbers and an AI assistant.</span></li>
       <li><span class="ic">C</span><span><b>Complication:</b> its data fails at three points, arriving, joining and being used: six problems in all.</span></li>
       <li><span class="ic">R</span><span><b>Recommendation:</b> one governed platform on Microsoft Azure: Data Factory, Fabric or Databricks, Purview, Power BI, Azure OpenAI.</span></li>
@@ -53,27 +53,21 @@
       <li><span class="ic">▶</span><span><b>Try it:</b> describe your own problem and stack, and get a diagnosis, code and a plan.</span></li>
       <li><span class="ic">V</span><span><b>Who:</b> Vim. 2 years at Deloitte Consulting, 4 years leading data at Lifepal. The code runs; every number is from its last run.</span></li>
     </ul>
-    <div class="cta">
-      <a class="button b-mint" href="#client"><span class="live" aria-hidden="true"></span>Start the slides →</a>
-      <a class="button b-primary" href="try.html">Try it on your problem →</a>
+    <div class="cta" data-notes>
+      <a class="button b-mint" href="try.html">Try it on your problem →</a>
       <a class="button b-primary" href="pipeline.html">The run, step by step →</a>
       <a class="button b-primary" href="ai.html">Try governed AI →</a>
       <a class="button b-ghost" href="paper.html">Read it as a paper</a>
       <a class="button b-ghost" href="cv.html">CV</a>
     </div>
-    <div class="proof"><b>PROVEN AT LIFEPAL &amp; DELOITTE</b>
-      <span class="chip dark">24h → &lt;5m reporting</span><span class="chip dark">6h → 90m batch</span>
-      <span class="chip dark">$11K vs $19K forecast</span><span class="chip dark">−60% ad-hoc requests</span>
-      <span class="chip dark">500+ quality checks</span><span class="chip dark">−50% manual processing</span></div>
   </div>
 </section>
 
-<div class="strip-nav" id="strip-nav"><div class="shell" role="tablist" aria-label="Slides"></div></div>
-<div class="hstrip" id="strip">
+
 
 <section class="section" id="client" data-title="The client">
   <div class="shell">
-    <div class="index"><span>01 · Situation</span><span>Northgate Bank · fictional UK retail bank · synthetic data</span></div>
+    <div class="index"><span>02 · Situation</span><span>Northgate Bank · fictional UK retail bank · synthetic data</span></div>
     <div class="head"><h2>Northgate wants trusted numbers and safe AI. <em>Today it has neither.</em></h2></div>
     <div class="anim" data-anim="client"></div>
     <ul data-notes style="padding-left:20px;color:var(--muted)">
@@ -94,7 +88,7 @@
 
 <section class="section dark" id="problems" data-title="The problem">
   <div class="shell">
-    <div class="index"><span>02 · Complication</span><span>planted in the data, caught in the run</span></div>
+    <div class="index"><span>03 · Complication</span><span>planted in the data, caught in the run</span></div>
     <div class="anim" data-anim="tree"></div>
     <div class="head"><h2>The numbers fail at three points: <em>arriving, joining and being used</em></h2>
       <p>Six problems I've met on real client estates, each with a test in <code>tests/test_pipeline.py</code>.</p></div>
@@ -106,7 +100,7 @@
 
 <section class="section alt" id="objectives" data-title="Objectives">
   <div class="shell">
-    <div class="index"><span>03 · Objectives</span><span>agreed with the client in week 2</span></div>
+    <div class="index"><span>04 · Objectives</span><span>agreed with the client in week 2</span></div>
     <div class="head"><h2>Success is five things <em>the client can measure</em></h2></div>
     <div class="anim" data-anim="rows" data-cap="objectives met, measured by the last run"></div>
     <div class="tablewrap"><table>
@@ -122,7 +116,7 @@
 
 <section class="section" id="azure" data-title="Recommendation">
   <div class="shell">
-    <div class="index"><span>04 · Recommendation</span><span>Fabric · Data Factory · Purview · Power BI · Azure OpenAI</span></div>
+    <div class="index"><span>05 · Recommendation</span><span>Fabric · Data Factory · Purview · Power BI · Azure OpenAI</span></div>
     <div class="head"><h2>Recommendation: one governed platform <em>on Microsoft Azure</em></h2></div>
     <div class="anim" data-anim="azure"></div>
     <ul data-notes style="margin:0 0 18px;padding-left:20px;color:var(--muted)">
@@ -137,7 +131,7 @@
 
 <section class="section" id="path" data-title="How it works">
   <div class="shell">
-    <div class="index"><span>05 · How it works</span><span>what runs in this repo</span></div>
+    <div class="index"><span>06 · How it works</span><span>what runs in this repo</span></div>
     <div class="anim" data-anim="path"></div>
     <div class="head"><h2>Five stages, <em>each with one job and one test</em></h2>
       <p>The client is <b>Northgate Bank</b>, a fictional UK retail bank. Day one, they hand over:</p></div>
@@ -160,7 +154,7 @@
 
 <section class="section" id="value" data-title="Value">
   <div class="shell">
-    <div class="index"><span>06 · Value to the client</span><span>less risk · less rework · more usable customers</span></div>
+    <div class="index"><span>07 · Value to the client</span><span>less risk · less rework · more usable customers</span></div>
     <div class="head"><h2>What it's worth to Northgate</h2></div>
     <div class="anim" data-anim="value"></div>
     <ul data-notes style="padding-left:20px">
@@ -173,7 +167,7 @@
 
 <section class="section" id="run" data-title="Evidence">
   <div class="shell">
-    <div class="index"><span>07 · Evidence</span><span>python3 run.py</span></div>
+    <div class="index"><span>08 · Evidence</span><span>python3 run.py</span></div>
     <div class="anim" data-anim="run"></div>
     <div class="head"><h2>Results of <em>the last run</em></h2></div>
     <ul style="margin:-10px 0 16px;padding-left:20px;color:var(--muted)">
@@ -187,7 +181,7 @@
 
 <section class="section dark" id="ai" data-title="Governed AI">
   <div class="shell">
-    <div class="index"><span>08 · Next phase: governed AI</span><span>the foundations come first</span></div>
+    <div class="index"><span>09 · Next phase: governed AI</span><span>the foundations come first</span></div>
     <div class="anim" data-anim="gates"></div>
     <div class="head"><h2>Next phase: an AI assistant <em>with four checks before it answers</em></h2></div>
     <div class="grid g4">
@@ -202,7 +196,7 @@
 
 <section class="section" id="plan" data-title="Plan">
   <div class="shell">
-    <div class="index"><span>09 · Delivery plan</span><span>12 weeks · five phases · sign-off at each</span></div>
+    <div class="index"><span>10 · Delivery plan</span><span>12 weeks · five phases · sign-off at each</span></div>
     <div class="head"><h2>Twelve weeks, <em>handed over to the client's team</em></h2></div>
     <div class="anim" data-anim="plan"></div>
     <div class="cta" data-notes><a class="button b-accent" href="engagement.html">Week by week, with risks and deliverables →</a></div>
@@ -211,31 +205,31 @@
 
 <section class="section alt" id="try" data-title="Try it">
   <div class="shell">
-    <div class="index"><span>10 · Try it</span><span>your problem · your stack</span></div>
+    <div class="index"><span>11 · Try it</span><span>your problem · your stack</span></div>
     <div class="head"><h2>Describe your problem and stack. <em>Get a diagnosis and a plan.</em></h2></div>
     <div class="anim" data-anim="tryit"></div>
     <div class="cta"><a class="button b-accent" href="try.html"><span class="live" aria-hidden="true"></span>Try it on your problem →</a></div>
   </div>
 </section>
 
-<section class="section dark" id="fdm" data-title="How I work">
+<section class="section" id="fdm" data-title="Design process">
   <div class="shell">
-    <div class="index"><span>11 · How I work</span><span>consulting lifecycle, evidenced</span></div>
-    <div class="anim" data-anim="cycle"></div>
-    <div class="head"><h2>Client delivery and <em>developing people</em></h2>
-      <p>FDM pairs technology with delivery-ready people. That's two jobs, and I've done both:</p></div>
-    <div class="grid g2">
-      <div class="card"><div class="kicker" style="color:var(--mint)">Train and deploy, first-hand</div><h3 style="color:#fff">Teaching at HACKTIV8</h3>
-        <ul style="color:var(--navy-muted)"><li>HACKTIV8 instructor since 2019: Databricks, Spark, dbt, modelling</li><li>100+ career-switchers and engineers trained, assessed and mentored into data roles</li><li>Skills matrices, assessments and progression paths</li><li>Maintainer of Kelas Semanggi, an open-source teaching initiative</li></ul></div>
-      <div class="card"><div class="kicker" style="color:var(--mint)">Talent leadership</div><h3 style="color:#fff">Full people responsibility at Lifepal</h3>
-        <ul style="color:var(--navy-muted)"><li>Led 3–5 engineers</li><li>CV screening, interviewing, assessment design</li><li>Performance reviews, budget and capacity planning</li><li>Two promoted to Senior; onboarding 4 → 2 weeks</li></ul></div>
+    <div class="index"><span>12 · Design process</span><span>consulting lifecycle, evidenced</span></div>
+    <div class="anim" data-anim="process"></div>
+    <div class="head"><h2>Same design process, two clients: <em>Lifepal (real) and Northgate (example)</em></h2>
+      <p>The five stages from my CV's consulting lifecycle, with what happened at each. The notes cover how I grow people.</p></div>
+    <div class="grid g2" data-notes>
+      <div class="card"><div class="kicker">Train and deploy, first-hand</div><h3>Teaching at HACKTIV8</h3>
+        <ul><li>HACKTIV8 instructor since 2019: Databricks, Spark, dbt, modelling</li><li>100+ career-switchers and engineers trained, assessed and mentored into data roles</li><li>Skills matrices, assessments and progression paths</li><li>Maintainer of Kelas Semanggi, an open-source teaching initiative</li></ul></div>
+      <div class="card"><div class="kicker">Talent leadership</div><h3>Full people responsibility at Lifepal</h3>
+        <ul><li>Led 3–5 engineers</li><li>CV screening, interviewing, assessment design</li><li>Performance reviews, budget and capacity planning</li><li>Two promoted to Senior; onboarding 4 → 2 weeks</li></ul></div>
     </div>
   </div>
 </section>
 
 <section class="section alt" id="built" data-title="Lifepal &amp; Deloitte">
   <div class="shell">
-    <div class="index"><span>12 · Credentials</span><span>regulated financial services</span></div>
+    <div class="index"><span>13 · Credentials</span><span>regulated financial services</span></div>
     <div class="anim" data-anim="bars"></div>
     <div class="head"><h2>Results at <em>Lifepal and Deloitte</em></h2>
       <p>FDM places consultants where data has to be right and auditable. That's the only kind of data work I've done for six years.</p></div>
@@ -252,7 +246,7 @@
 
 <section class="section" id="stack" data-title="Tech stack">
   <div class="shell">
-    <div class="index"><span>13 · Credentials</span><span>what I build with, and where</span></div>
+    <div class="index"><span>14 · Credentials</span><span>what I build with, and where</span></div>
     <div class="anim" data-anim="stack"></div>
     <div class="head"><h2>Tools I've used, <em>and where</em></h2></div>
     <ul style="margin:-10px 0 0;padding-left:20px;color:var(--muted)">
@@ -267,7 +261,7 @@
 
 <section class="section alt" id="role" data-title="The role">
   <div class="shell">
-    <div class="index"><span>14 · Fit</span><span>where I've done it before</span></div>
+    <div class="index"><span>15 · Fit</span><span>where I've done it before</span></div>
     <div class="anim" data-anim="rows" data-cap="client needs, each matched to work I have done"></div>
     <div class="head"><h2>The role requirements, <em>against my experience</em></h2></div>
     <div class="tablewrap"><table>
@@ -286,7 +280,7 @@
 
 <section class="section" id="me" data-title="About me">
   <div class="shell">
-    <div class="index"><span>15 · About me</span><span>London · UK right to work · no sponsorship</span></div>
+    <div class="index"><span>16 · About me</span><span>London · UK right to work · no sponsorship</span></div>
     <div class="anim" data-anim="career"></div>
     <div class="grid g2">
       <div><h3 style="font-size:24px">R. Firman Insan Muhammad <span class="muted" style="font-weight:500">(Vim)</span></h3>
@@ -306,13 +300,12 @@
 <footer class="site"><div class="shell"><span>NEXUS for FDM · R. Firman Insan Muhammad (Vim) · synthetic data · independent, not affiliated with FDM</span><span>Run: <span data-k="meta.generated_at">–</span></span></div></footer>
 
 <script src="assets/common.js?v=2"></script>
-<script src="assets/anim.js?v=11"></script>
-<script src="assets/strip.js?v=12"></script>
+<script src="assets/anim.js?v=12"></script>
+<script src="assets/strip.js?v=15"></script>
 <script>
 (async () => {
   const d = await NX.load();
   NX.fill();
-  ANIM.play(document.querySelector('.hero'));
   const why = [
     'An upstream restart re-sent one day\'s file. Loaded as delivered, August is overstated.',
     'Three month-end files arrived after the close. Published at close, those months are wrong.',
