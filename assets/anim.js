@@ -42,6 +42,169 @@ const ANIM = (() => {
   function stopHost(h) { if (h._tok) h._tok.alive = false; }
   function stop(slide) { slide.querySelectorAll('[data-anim]').forEach(stopHost); }
 
+  // ---------- consulting storyline ----------
+  const gbp = p => '£' + (p / 100).toLocaleString('en-GB', { maximumFractionDigits: 0 });
+  const fadeIn = (node, ms = 500) => { node.setAttribute('opacity', 0); return tween(ms, k => node.setAttribute('opacity', k), { alive: true }); };
+
+  // Situation: the client, its four sources and what each stakeholder needs
+  reg.client = async (host, d, tok) => {
+    const s = svg(1200, 440); host.appendChild(s);
+    const bank = el('g', { opacity: 0 }, s);
+    el('rect', { x: 470, y: 150, width: 260, height: 130, rx: 18, style: 'fill:var(--accent)' }, bank);
+    el('text', { x: 600, y: 200, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', style: 'fill:var(--on-accent)', text: 'NORTHGATE BANK' }, bank);
+    el('text', { x: 600, y: 228, 'text-anchor': 'middle', 'font-size': 14, style: 'fill:var(--on-accent)', text: `${n(d.meta.customers)} customers · ${n(d.meta.accounts)} accounts` }, bank);
+    el('text', { x: 600, y: 252, 'text-anchor': 'middle', 'font-size': 14, style: 'fill:var(--on-accent)', text: `${n(d.meta.transactions)} transactions a year` }, bank);
+    await tween(600, k => bank.setAttribute('opacity', k), tok);
+    const srcs = [['Core banking', 'overwrites addresses'], ['CRM', 'names typed by hand'], ['Daily transaction files', 'sometimes late or re-sent'], ['General ledger', 'the number Finance trusts']];
+    const who = [['CFO', 'Close every month on time, and right'], ['CMO', 'One view of each customer'], ['DPO', 'No personal data in shared reports'], ['Board', 'An AI assistant it can defend']];
+    const box = (x, y, t, sub, col, right) => {
+      const g = el('g', { opacity: 0 }, s);
+      el('rect', { x, y, width: 330, height: 62, rx: 12, class: 'svg-box' }, g);
+      el('rect', { x: right ? x + 325 : x, y, width: 5, height: 62, rx: 2, style: `fill:${col}` }, g);
+      el('text', { x: x + 18, y: y + 26, class: 'svg-ink', 'font-size': 18, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', text: t.toUpperCase() }, g);
+      el('text', { x: x + 18, y: y + 47, class: 'svg-muted', 'font-size': 14, text: sub }, g);
+      return g;
+    };
+    const wire = (x1, y1, x2, y2) => { const p = el('path', { d: `M${x1} ${y1} C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`, fill: 'none', class: 'svg-line', 'stroke-width': 2 }, s); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return [p, L]; };
+    el('text', { x: 20, y: 30, class: 'svg-muted', 'font-size': 13, 'font-weight': 700, 'letter-spacing': '.08em', text: 'WHAT THEY HAND OVER' }, s);
+    el('text', { x: 1180, y: 30, 'text-anchor': 'end', class: 'svg-muted', 'font-size': 13, 'font-weight': 700, 'letter-spacing': '.08em', text: 'WHAT EACH OF THEM NEEDS' }, s);
+    for (let i = 0; i < 4; i++) {
+      const y = 50 + i * 96;
+      const a = box(20, y, srcs[i][0], srcs[i][1], 'var(--warn)', false);
+      const [p, L] = wire(350, y + 31, 470, 215);
+      await tween(500, k => { a.setAttribute('opacity', k); p.style.strokeDashoffset = L * (1 - k); }, tok);
+      if (!tok.alive) return;
+    }
+    for (let i = 0; i < 4; i++) {
+      const y = 50 + i * 96;
+      const b = box(850, y, who[i][0], who[i][1], 'var(--accent)', true);
+      const [p, L] = wire(730, 215, 850, y + 31);
+      await tween(500, k => { b.setAttribute('opacity', k); p.style.strokeDashoffset = L * (1 - k); }, tok);
+      if (!tok.alive) return;
+    }
+  };
+
+  // Complication: the MECE issue tree. Key question → three stages of the data's life → six problems
+  reg.tree = async (host, d, tok) => {
+    const s = svg(1200, 470); host.appendChild(s);
+    const root = el('g', { opacity: 0 }, s);
+    el('rect', { x: 20, y: 185, width: 250, height: 100, rx: 14, style: 'fill:var(--accent)' }, root);
+    ['Why can’t Northgate', 'trust or safely use', 'its numbers?'].forEach((t, i) => el('text', { x: 145, y: 220 + i * 22, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', style: 'fill:var(--on-accent)', text: t.toUpperCase() }, root));
+    await tween(500, k => root.setAttribute('opacity', k), tok);
+    const br = [
+      ['ARRIVING', 'is every row in, once?', [['Re-sent file', `${d.landing.duplicates_ignored} rows, ${gbp(d.close.double_counted_pence_without_keys)} double-counted`], ['Late files', `${d.close.wrong_if_published_at_close} of 12 months short at close`]]],
+      ['JOINING', 'does it line up over people and time?', [['Two systems, many spellings', `${d.matching.naive_exact_join} of ${d.matching.should_match} found by a plain join`], ['History overwritten', `${d.history.wrong_if_overwritten} customers wrong as of ${d.history.asof}`]]],
+      ['USING', 'is it safe and meant one way?', [['Personal data in reports', `${n(d.pii.legacy_pii_cells)} PII cells in the shared report`], ['One word, two numbers', `“active” = ${d.metrics.finance_active} or ${d.metrics.marketing_active}`]]],
+    ];
+    const line = (x1, y1, x2, y2) => { const p = el('path', { d: `M${x1} ${y1} H${(x1 + x2) / 2} V${y2} H${x2}`, fill: 'none', class: 'svg-line', 'stroke-width': 2 }, s); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return [p, L]; };
+    el('text', { x: 330, y: 22, class: 'svg-muted', 'font-size': 12.5, 'font-weight': 700, 'letter-spacing': '.08em', text: 'THREE STAGES · NO OVERLAP, NO GAPS' }, s);
+    el('text', { x: 690, y: 22, class: 'svg-muted', 'font-size': 12.5, 'font-weight': 700, 'letter-spacing': '.08em', text: 'SIX PROBLEMS · EVIDENCE FROM THE RUN' }, s);
+    for (let b = 0; b < 3; b++) {
+      const by = 50 + b * 145;
+      const [p, L] = line(270, 235, 330, by + 55);
+      const g = el('g', { opacity: 0 }, s);
+      el('rect', { x: 330, y: by + 15, width: 290, height: 80, rx: 12, class: 'svg-box' }, g);
+      el('text', { x: 348, y: by + 48, class: 'svg-ink', 'font-size': 22, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', text: br[b][0] }, g);
+      el('text', { x: 348, y: by + 72, class: 'svg-muted', 'font-size': 14, text: br[b][1] }, g);
+      await tween(500, k => { p.style.strokeDashoffset = L * (1 - k); g.setAttribute('opacity', k); }, tok);
+      if (!tok.alive) return;
+      for (let l = 0; l < 2; l++) {
+        const ly = by + l * 62;
+        const [p2, L2] = line(620, by + 55, 690, ly + 26);
+        const g2 = el('g', { opacity: 0 }, s);
+        const card = el('rect', { x: 690, y: ly, width: 490, height: 54, rx: 10, style: 'fill:var(--bad-soft)' }, g2);
+        el('rect', { x: 690, y: ly, width: 5, height: 54, rx: 2, style: 'fill:var(--bad)' }, g2);
+        el('text', { x: 708, y: ly + 22, 'font-size': 16, 'font-weight': 800, style: 'fill:var(--bad)', text: br[b][2][l][0] }, g2);
+        el('text', { x: 708, y: ly + 42, 'font-size': 14, style: 'fill:var(--bad)', 'font-family': 'JetBrains Mono, monospace', text: br[b][2][l][1] }, g2);
+        await tween(450, k => { p2.style.strokeDashoffset = L2 * (1 - k); g2.setAttribute('opacity', k); }, tok);
+        if (!tok.alive) return;
+      }
+    }
+  };
+
+  // Value: MECE value tree. Risk down, cost down, revenue and decisions up
+  reg.value = async (host, d, tok) => {
+    const short = d.close.months.filter(m => m.naive_published_wrong).reduce((a, m) => a + (m.ledger - m.at_close), 0);
+    const cols = [
+      ['LESS RISK', 'var(--bad)', [
+        [d.close.wrong_if_published_at_close, '', 'months stopped from going out short', `${gbp(short)} understated`],
+        [d.pii.legacy_pii_cells, '', 'personal-data cells taken out of the shared report', 'now 0'],
+        [d.history.wrong_if_overwritten, '', 'customers whose past address is now right', 'for KYC and regulator questions']]],
+      ['LESS REWORK', 'var(--warn)', [
+        [d.landing.duplicates_ignored, '', 'duplicate rows ignored, no manual clean-up', `${gbp(d.close.double_counted_pence_without_keys)} not double-counted`],
+        [d.quality_passed, '/8', 'quality rules checked on every run', 'a failure stops the refresh'],
+        [2, '', 'named metrics end the "which number?" meetings', 'Finance and Marketing each own one']]],
+      ['MORE USABLE CUSTOMERS', 'var(--accent)', [
+        [d.matching.matched - d.matching.naive_exact_join, '', 'more CRM customers linked to their accounts', `${d.matching.naive_exact_join} → ${d.matching.matched}, no wrong links`],
+        [d.metrics.both, '', 'customers both active and engaged', 'a clean target list for Marketing'],
+        [d.pii.gold_rows, '', 'customers in a gold table AI can use', 'governed, no raw PII']]],
+    ];
+    const wrap = document.createElement('div'); wrap.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:14px'; host.appendChild(wrap);
+    const all = [];
+    cols.forEach(([h, col, items]) => {
+      const c = document.createElement('div'); c.style.cssText = `border-radius:14px;background:var(--surface2);padding:14px;border-top:5px solid ${col}`;
+      c.innerHTML = `<div style="font:800 20px var(--display);letter-spacing:.03em;color:${col}">${h}</div>`;
+      items.forEach(([v, suf, what, sub]) => {
+        const r = document.createElement('div'); r.style.cssText = 'margin-top:12px;opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s';
+        r.innerHTML = `<div style="font:800 40px/1 var(--display)"><span class="vv">0</span>${suf}</div><div style="font-size:15px;font-weight:600;margin-top:4px">${what}</div><div class="muted" style="font-size:13px">${sub}</div>`;
+        c.appendChild(r); all.push([r, v]);
+      });
+      wrap.appendChild(c);
+    });
+    for (const [r, v] of all) {
+      r.style.opacity = 1; r.style.transform = 'none';
+      const vv = r.querySelector('.vv');
+      if (!await tween(700, k => vv.textContent = n(Math.round(v * k)), tok)) { all.forEach(([r2, v2]) => { r2.style.opacity = 1; r2.style.transform = 'none'; r2.querySelector('.vv').textContent = n(v2); }); return; }
+      if (!await sleep(120, tok)) return;
+    }
+  };
+
+  // Plan: 12 weeks, five phases, a sign-off at the end of each
+  reg.plan = async (host, d, tok) => {
+    const s = svg(1200, 330); host.appendChild(s);
+    const X = w => 230 + w * 78;
+    for (let w = 0; w <= 12; w++) el('line', { x1: X(w), y1: 40, x2: X(w), y2: 300, class: 'svg-line', 'stroke-width': 1 }, s);
+    for (let w = 1; w <= 12; w++) el('text', { x: X(w) - 39, y: 30, 'text-anchor': 'middle', class: 'svg-muted', 'font-size': 12, 'font-weight': 700, text: 'W' + w }, s);
+    const ph = [
+      ['Discover', 0, 2, 'stakeholders · sources · success measures', '#0078d4'],
+      ['Assess & recommend', 2, 4, 'profile the estate · target architecture · signed scope', '#8661c5'],
+      ['Mobilise', 4, 5, 'team · standards · CI · first pipeline', '#117865'],
+      ['Build & prove', 5, 11, 'close gate · matching · SCD2 · gold · metric contracts', 'var(--accent)'],
+      ['Hand over', 11, 12, 'runbook · pairing · close-out', 'var(--warn)'],
+    ];
+    for (let i = 0; i < ph.length; i++) {
+      const [t, a, b, sub, col] = ph[i], y = 48 + i * 50;
+      el('text', { x: 20, y: y + 26, class: 'svg-ink', 'font-size': 17, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', text: t.toUpperCase() }, s);
+      const r = el('rect', { x: X(a), y: y + 6, width: 0, height: 32, rx: 8, style: `fill:${col}` }, s);
+      const lab = el('text', { x: X(a) + 10, y: y + 27, 'font-size': 13, 'font-weight': 600, style: 'fill:#fff', opacity: 0, text: sub }, s);
+      if (!await tween(700, k => r.setAttribute('width', (X(b) - X(a)) * k), tok)) return;
+      if (X(b) - X(a) < 300) { lab.setAttribute('x', X(b) + 10); lab.setAttribute('class', 'svg-muted'); lab.style.fill = ''; }
+      lab.setAttribute('opacity', 1);
+      const m = el('path', { d: `M${X(b)} ${y + 2} l7 7 l-7 7 l-7 -7 z`, style: 'fill:var(--ink)' }, s);
+      if (!await sleep(250, tok)) return;
+    }
+    el('text', { x: 20, y: 318, class: 'svg-muted', 'font-size': 13, text: '◆ = sign-off with the client before the next phase starts' }, s);
+  };
+
+  // Try it: a visitor types a problem and a stack; the diagnosis appears
+  reg.tryit = async (host, d, tok) => {
+    host.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="border-radius:14px;background:var(--surface2);padding:16px">
+        <div class="kicker">Your problem</div><div class="ty1" style="font:15px var(--mono);min-height:46px"></div>
+        <div class="kicker" style="margin-top:12px">Your stack</div><div class="ty2" style="display:flex;gap:6px;flex-wrap:wrap;min-height:34px"></div></div>
+      <div class="out" style="border-radius:14px;background:var(--surface2);padding:16px"><div class="kicker">Diagnosis</div></div></div>`;
+    const t1 = host.querySelector('.ty1'), t2 = host.querySelector('.ty2'), out = host.querySelector('.out');
+    const msg = 'Month-end numbers change after we publish, and Finance and Marketing disagree on active customers.';
+    for (let i = 0; i <= msg.length; i += 2) { t1.textContent = msg.slice(0, i); if (!await sleep(22, tok)) return; }
+    for (const c of ['Azure', 'Databricks', 'Data Factory', 'Power BI']) { const sp = document.createElement('span'); sp.className = 'chipcol'; sp.textContent = c; t2.appendChild(sp); if (!await sleep(280, tok)) return; }
+    for (const [b, p, f] of [['Arriving', 'Late files', 'close gate in Data Factory, hold until complete'], ['Using', 'One word, two numbers', 'two DAX measures, each with an owner']]) {
+      const r = document.createElement('div'); r.style.cssText = 'margin-top:10px;opacity:0;transition:opacity .7s';
+      r.innerHTML = `<span class="chipcol pii">${b}</span> <b>${p}</b><div class="muted" style="font-size:14px">→ ${f}</div>`;
+      out.appendChild(r); await sleep(30, tok); r.style.opacity = 1;
+      if (!await sleep(700, tok)) return;
+    }
+  };
+
   // 0 · the flagship: the engagement on Microsoft Azure. Sources → Data Factory → OneLake
   // (bronze, silver, gold on Delta) → Power BI, the AI assistant and the fraud model.
   // Purview sweeps lineage over the top; Entra ID locks each door. Rows carry the six problems
@@ -366,7 +529,7 @@ const ANIM = (() => {
     const slide = host.closest('section'), table = slide.querySelector('table');
     const rows = [...table.querySelectorAll('tr')].slice(1);
     const big = document.createElement('div'); big.className = 'big'; big.style.fontSize = '52px'; host.appendChild(big);
-    const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = 'client needs, each matched to work I have done'; host.appendChild(cap);
+    const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = host.closest('[data-anim]').dataset.cap || 'client needs, each matched to work I have done'; host.appendChild(cap);
     table.classList.add('rowsrev', 'pre'); rows.forEach(r => r.classList.remove('in'));
     for (let i = 0; i < rows.length; i++) {
       big.textContent = `${i + 1} / ${rows.length}`; rows[i].classList.add('in');

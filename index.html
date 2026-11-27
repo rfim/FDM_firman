@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <style>
   .bullets { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; max-width: 820px; }
   .bullets li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; color: var(--navy-muted); font-size: 16.5px; opacity: 0; transform: translateX(-16px); transition: opacity .45s, transform .45s; }
@@ -26,6 +26,7 @@
     <a href="engagement.html">The engagement</a>
     <a href="pipeline.html">The run, step by step</a>
     <a href="ai.html">Governed AI</a>
+    <a href="try.html">Try it</a>
     <a href="paper.html">The paper</a>
     <a href="https://github.com/rfim/FDM_firman">GitHub ↗</a>
     <a href="cv.html" class="cv">CV</a>
@@ -40,21 +41,21 @@
       <i aria-hidden="true">→</i>
       <div><small>Presented to</small><span class="fdm-tile"><img src="assets/fdm-logo.svg" alt="FDM Group"></span></div>
     </div>
-    <p class="kicker">Senior Consultant · Data &amp; AI Consulting · application by Vim, November 2026</p>
+    <p class="kicker">Executive summary · Senior Consultant, Data &amp; AI Consulting · Vim, November 2026</p>
     <h1>NEXUS</h1>
     <div data-anim="bullets" hidden></div>
     <ul class="bullets">
-      <li><span class="ic">1</span><span><b>Monday:</b> a consultant joins a bank's data team.</span></li>
-      <li><span class="ic">✓</span><span><b>By the end:</b> the months reconcile, each metric has one definition, and personal data is masked.</span></li>
-      <li><span class="ic">V</span><span><b>I'm Vim</b> (R. Firman Insan Muhammad), a data and AI consultant in London.</span></li>
-      <li><span class="ic">D</span><span><b>2 years at Deloitte Consulting</b> building data warehouses for banking and insurance clients.</span></li>
-      <li><span class="ic">L</span><span><b>4 years leading the data platform at Lifepal</b>, a regulated insurance marketplace.</span></li>
-      <li><span class="ic">▶</span><span><b>This site:</b> one client engagement, end to end, at a fictional UK bank on synthetic data.</span></li>
-      <li><span class="ic">A</span><span><b>On Microsoft Azure:</b> Fabric, Data Factory, Purview, Power BI and Azure OpenAI, with the notebooks in the repo.</span></li>
-      <li><span class="ic">⚙</span><span><b>The code runs:</b> every number here comes from its last run (<span data-k="meta.total_ms">–</span> ms, <span data-k="quality_passed">–</span>/8 rules, 11 tests).</span></li>
+      <li><span class="ic">S</span><span><b>Situation:</b> Northgate Bank, a UK retail bank (fictional), wants trusted numbers and an AI assistant.</span></li>
+      <li><span class="ic">C</span><span><b>Complication:</b> its data fails at three points, arriving, joining and being used: six problems in all.</span></li>
+      <li><span class="ic">R</span><span><b>Recommendation:</b> one governed platform on Microsoft Azure: Data Factory, Fabric or Databricks, Purview, Power BI, Azure OpenAI.</span></li>
+      <li><span class="ic">£</span><span><b>Value:</b> 3 short months stopped, <span data-k="matching.matched">–</span> customers linked instead of <span data-k="matching.naive_exact_join">–</span>, <span data-k="pii.legacy_pii_cells">–</span> personal-data cells removed, one owner per metric.</span></li>
+      <li><span class="ic">12</span><span><b>Plan:</b> 12 weeks in five phases, handed over to the client's own team.</span></li>
+      <li><span class="ic">▶</span><span><b>Try it:</b> describe your own problem and stack, and get a diagnosis, code and a plan.</span></li>
+      <li><span class="ic">V</span><span><b>Who:</b> Vim. 2 years at Deloitte Consulting, 4 years leading data at Lifepal. The code runs; every number is from its last run.</span></li>
     </ul>
     <div class="cta">
-      <a class="button b-mint" href="#path"><span class="live" aria-hidden="true"></span>Start the slides →</a>
+      <a class="button b-mint" href="#client"><span class="live" aria-hidden="true"></span>Start the slides →</a>
+      <a class="button b-primary" href="try.html">Try it on your problem →</a>
       <a class="button b-primary" href="pipeline.html">The run, step by step →</a>
       <a class="button b-primary" href="ai.html">Try governed AI →</a>
       <a class="button b-ghost" href="paper.html">Read it as a paper</a>
@@ -70,10 +71,59 @@
 <div class="strip-nav" id="strip-nav"><div class="shell" role="tablist" aria-label="Slides"></div></div>
 <div class="hstrip" id="strip">
 
-<section class="section" id="azure" data-title="On Azure">
+<section class="section" id="client" data-title="The client">
   <div class="shell">
-    <div class="index"><span>01 · The engagement on Microsoft Azure</span><span>Fabric · Data Factory · Purview · Power BI · Azure OpenAI</span></div>
-    <div class="head"><h2>The platform, <em>on the Microsoft stack</em></h2></div>
+    <div class="index"><span>01 · Situation</span><span>Northgate Bank · fictional UK retail bank · synthetic data</span></div>
+    <div class="head"><h2>Northgate wants trusted numbers and safe AI. <em>Today it has neither.</em></h2></div>
+    <div class="anim" data-anim="client"></div>
+    <ul data-notes style="padding-left:20px;color:var(--muted)">
+      <li><span data-k="meta.customers">–</span> customers, <span data-k="meta.accounts">–</span> accounts and <span data-k="meta.transactions">–</span> transactions a year: a small bank, scaled down so the whole run takes under a second</li>
+      <li>Four sources: core banking, a CRM, daily transaction files from an upstream batch, and the general ledger</li>
+      <li>Finance closes each month two days after month-end</li>
+      <li>The board has asked for an AI assistant for customer service and risk</li>
+    </ul>
+    <div class="tablewrap" data-notes><table>
+      <tr><th>Stakeholder</th><th>What they need</th><th>What gets in the way today</th></tr>
+      <tr><td class="k">CFO</td><td>A month-end close that's on time and right</td><td>Late files make some months short; nobody knows until later</td></tr>
+      <tr><td class="k">CMO</td><td>One view of each customer, and one "active customers" number</td><td>CRM and core banking don't join; two teams count "active" differently</td></tr>
+      <tr><td class="k">DPO</td><td>No personal data in reports the whole bank reads</td><td>The shared customer report carries email, phone and full postcode</td></tr>
+      <tr><td class="k">Board / CRO</td><td>An AI assistant it can defend, and answers about the past</td><td>Raw tables, overwritten history, no lineage</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="section dark" id="problems" data-title="The problem">
+  <div class="shell">
+    <div class="index"><span>02 · Complication</span><span>planted in the data, caught in the run</span></div>
+    <div class="anim" data-anim="tree"></div>
+    <div class="head"><h2>The numbers fail at three points: <em>arriving, joining and being used</em></h2>
+      <p>Six problems I've met on real client estates, each with a test in <code>tests/test_pipeline.py</code>.</p></div>
+    <p data-notes>The tree is MECE: every problem sits in exactly one branch, and the three branches cover the whole life of the data, from the file arriving to the number on a dashboard. The six cards below are the as-found evidence and the fix for each.</p>
+    <div class="grid g3" id="problem-cards" data-notes></div>
+    <div class="cta"><a class="button b-mint" href="pipeline.html"><span class="live" aria-hidden="true"></span>Watch all six, step by step →</a></div>
+  </div>
+</section>
+
+<section class="section alt" id="objectives" data-title="Objectives">
+  <div class="shell">
+    <div class="index"><span>03 · Objectives</span><span>agreed with the client in week 2</span></div>
+    <div class="head"><h2>Success is five things <em>the client can measure</em></h2></div>
+    <div class="anim" data-anim="rows" data-cap="objectives met, measured by the last run"></div>
+    <div class="tablewrap"><table>
+      <tr><th>Objective</th><th>Measure</th><th>As found</th><th>Target</th><th>Result</th></tr>
+      <tr><td class="k">Every month closes right</td><td>months published that reconcile to the ledger</td><td>9 of 12 right at close</td><td>12 of 12</td><td><b>12 of 12</b> (3 held, then published)</td></tr>
+      <tr><td class="k">Every row counted once</td><td>rows double-counted after a re-send</td><td><span data-k="landing.duplicates_ignored">–</span></td><td>0</td><td><b>0</b></td></tr>
+      <tr><td class="k">One customer, one record</td><td>CRM records linked to core banking</td><td><span data-k="matching.naive_exact_join">–</span> of <span data-k="matching.should_match">–</span></td><td>all, no wrong links</td><td><b><span data-k="matching.matched">–</span> of <span data-k="matching.should_match">–</span></b>, 100% precise</td></tr>
+      <tr><td class="k">No personal data in shared reports</td><td>PII cells in the customer report</td><td><span data-k="pii.legacy_pii_cells">–</span></td><td>0</td><td><b>0</b></td></tr>
+      <tr><td class="k">One number per question</td><td>metrics with a named owner</td><td>"active" = <span data-k="metrics.finance_active">–</span> or <span data-k="metrics.marketing_active">–</span></td><td>one owner each</td><td><b>2 contracts</b>, Finance and Marketing</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="section" id="azure" data-title="Recommendation">
+  <div class="shell">
+    <div class="index"><span>04 · Recommendation</span><span>Fabric · Data Factory · Purview · Power BI · Azure OpenAI</span></div>
+    <div class="head"><h2>Recommendation: one governed platform <em>on Microsoft Azure</em></h2></div>
     <div class="anim" data-anim="azure"></div>
     <ul data-notes style="margin:0 0 18px;padding-left:20px;color:var(--muted)">
       <li>Data Factory lands each file and holds a month until it's complete</li>
@@ -85,11 +135,11 @@
   </div>
 </section>
 
-<section class="section" id="path" data-title="The path">
+<section class="section" id="path" data-title="How it works">
   <div class="shell">
-    <div class="index"><span>02 · The path</span><span>what runs in this repo</span></div>
+    <div class="index"><span>05 · How it works</span><span>what runs in this repo</span></div>
     <div class="anim" data-anim="path"></div>
-    <div class="head"><h2>Four source systems, <em>five pipeline stages</em></h2>
+    <div class="head"><h2>Five stages, <em>each with one job and one test</em></h2>
       <p>The client is <b>Northgate Bank</b>, a fictional UK retail bank. Day one, they hand over:</p></div>
     <ul style="margin:-10px 0 18px;padding-left:20px;color:var(--muted)">
       <li>a core banking table that gets overwritten in place</li>
@@ -108,35 +158,84 @@
   </div>
 </section>
 
-<section class="section dark" id="problems" data-title="Six problems">
+<section class="section" id="value" data-title="Value">
   <div class="shell">
-    <div class="index"><span>03 · Six problems</span><span>planted in the data, caught in the run</span></div>
-    <div class="anim" data-anim="six"></div>
-    <div class="head"><h2>Six data problems <em>I've seen on real projects</em></h2>
-      <p>Six problems I've met on real client estates, each with a test in <code>tests/test_pipeline.py</code>.</p></div>
-    <div class="grid g3" id="problem-cards"></div>
-    <div class="cta"><a class="button b-mint" href="pipeline.html"><span class="live" aria-hidden="true"></span>Watch all six, step by step →</a></div>
+    <div class="index"><span>06 · Value to the client</span><span>less risk · less rework · more usable customers</span></div>
+    <div class="head"><h2>What it's worth to Northgate</h2></div>
+    <div class="anim" data-anim="value"></div>
+    <ul data-notes style="padding-left:20px">
+      <li>The value tree is MECE too: each benefit is counted once, under risk, cost or revenue.</li>
+      <li>The amounts are small because the bank is small (<span data-k="meta.customers">–</span> customers). The rules don't change at millions of customers; the amounts do.</li>
+      <li>Real results with the same approach: at Lifepal, ad-hoc requests −60% and reporting from 24 hours to under 5 minutes; at Deloitte, manual processing −50% across three business units.</li>
+    </ul>
   </div>
 </section>
 
-<section class="section" id="stack" data-title="Tech stack">
+<section class="section" id="run" data-title="Evidence">
   <div class="shell">
-    <div class="index"><span>04 · Tech stack</span><span>what I build with, and where</span></div>
-    <div class="anim" data-anim="stack"></div>
-    <div class="head"><h2>Tools I've used, <em>and where</em></h2></div>
-    <ul style="margin:-10px 0 0;padding-left:20px;color:var(--muted)">
-      <li><b>Lakehouse:</b> Azure Databricks and Delta Lake, ADLS Gen2, Microsoft Fabric / OneLake; Snowflake.</li>
-      <li><b>Pipelines:</b> Azure Data Factory, PySpark, SQL, dbt; Kafka + Debezium CDC.</li>
-      <li><b>Governance:</b> Purview, Entra ID, Key Vault, Great Expectations, PII masking, RBAC.</li>
-      <li><b>BI and AI:</b> Power BI, Azure OpenAI with AI Search, MLflow, MCP.</li>
-      <li><b>Teaching:</b> Databricks, Spark, dbt and modelling to 100+ learners at HACKTIV8.</li>
+    <div class="index"><span>07 · Evidence</span><span>python3 run.py</span></div>
+    <div class="anim" data-anim="run"></div>
+    <div class="head"><h2>Results of <em>the last run</em></h2></div>
+    <ul style="margin:-10px 0 16px;padding-left:20px;color:var(--muted)">
+      <li><span data-k="meta.customers">–</span> customers, <span data-k="meta.accounts">–</span> accounts, <span data-k="meta.crm_records">–</span> CRM records</li>
+      <li><span data-k="meta.transactions">–</span> transactions in <span data-k="meta.files">–</span> daily files</li>
+      <li>numbers written to <code>assets/data/site.json</code>; a test fails if they drift from the code</li>
     </ul>
+    <div class="tablewrap"><table id="scorecard"><thead><tr><th>Check</th><th>Estate as found</th><th>After the pipeline</th><th>Test</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="section dark" id="ai" data-title="Governed AI">
+  <div class="shell">
+    <div class="index"><span>08 · Next phase: governed AI</span><span>the foundations come first</span></div>
+    <div class="anim" data-anim="gates"></div>
+    <div class="head"><h2>Next phase: an AI assistant <em>with four checks before it answers</em></h2></div>
+    <div class="grid g4">
+      <div class="card"><div class="kicker" style="color:var(--mint)">1 · Redact</div><h3 style="color:#fff">Mask first</h3><p>Phone, email, card and postcode are masked before anything reads the question.</p></div>
+      <div class="card"><div class="kicker" style="color:var(--mint)">2 · Filter</div><h3 style="color:#fff">Access before retrieval</h3><p>A chatbot and a risk analyst search different documents.</p></div>
+      <div class="card"><div class="kicker" style="color:var(--mint)">3 · Retrieve</div><h3 style="color:#fff">Cite the source</h3><p>Every answer names the document it came from.</p></div>
+      <div class="card"><div class="kicker" style="color:var(--mint)">4 · Guard</div><h3 style="color:#fff">Refuse when unsure</h3><p>Weak evidence → "I don't know", routed to a person.</p></div>
+    </div>
+    <div class="cta"><a class="button b-mint" href="ai.html"><span class="live" aria-hidden="true"></span>Try it in your browser →</a></div>
+  </div>
+</section>
+
+<section class="section" id="plan" data-title="Plan">
+  <div class="shell">
+    <div class="index"><span>09 · Delivery plan</span><span>12 weeks · five phases · sign-off at each</span></div>
+    <div class="head"><h2>Twelve weeks, <em>handed over to the client's team</em></h2></div>
+    <div class="anim" data-anim="plan"></div>
+    <div class="cta" data-notes><a class="button b-accent" href="engagement.html">Week by week, with risks and deliverables →</a></div>
+  </div>
+</section>
+
+<section class="section alt" id="try" data-title="Try it">
+  <div class="shell">
+    <div class="index"><span>10 · Try it</span><span>your problem · your stack</span></div>
+    <div class="head"><h2>Describe your problem and stack. <em>Get a diagnosis and a plan.</em></h2></div>
+    <div class="anim" data-anim="tryit"></div>
+    <div class="cta"><a class="button b-accent" href="try.html"><span class="live" aria-hidden="true"></span>Try it on your problem →</a></div>
+  </div>
+</section>
+
+<section class="section dark" id="fdm" data-title="How I work">
+  <div class="shell">
+    <div class="index"><span>11 · How I work</span><span>consulting lifecycle, evidenced</span></div>
+    <div class="anim" data-anim="cycle"></div>
+    <div class="head"><h2>Client delivery and <em>developing people</em></h2>
+      <p>FDM pairs technology with delivery-ready people. That's two jobs, and I've done both:</p></div>
+    <div class="grid g2">
+      <div class="card"><div class="kicker" style="color:var(--mint)">Train and deploy, first-hand</div><h3 style="color:#fff">Teaching at HACKTIV8</h3>
+        <ul style="color:var(--navy-muted)"><li>HACKTIV8 instructor since 2019: Databricks, Spark, dbt, modelling</li><li>100+ career-switchers and engineers trained, assessed and mentored into data roles</li><li>Skills matrices, assessments and progression paths</li><li>Maintainer of Kelas Semanggi, an open-source teaching initiative</li></ul></div>
+      <div class="card"><div class="kicker" style="color:var(--mint)">Talent leadership</div><h3 style="color:#fff">Full people responsibility at Lifepal</h3>
+        <ul style="color:var(--navy-muted)"><li>Led 3–5 engineers</li><li>CV screening, interviewing, assessment design</li><li>Performance reviews, budget and capacity planning</li><li>Two promoted to Senior; onboarding 4 → 2 weeks</li></ul></div>
+    </div>
   </div>
 </section>
 
 <section class="section alt" id="built" data-title="Lifepal &amp; Deloitte">
   <div class="shell">
-    <div class="index"><span>05 · Built at Lifepal &amp; Deloitte</span><span>regulated financial services</span></div>
+    <div class="index"><span>12 · Credentials</span><span>regulated financial services</span></div>
     <div class="anim" data-anim="bars"></div>
     <div class="head"><h2>Results at <em>Lifepal and Deloitte</em></h2>
       <p>FDM places consultants where data has to be right and auditable. That's the only kind of data work I've done for six years.</p></div>
@@ -151,54 +250,25 @@
   </div>
 </section>
 
-<section class="section" id="run" data-title="The last run">
+<section class="section" id="stack" data-title="Tech stack">
   <div class="shell">
-    <div class="index"><span>06 · The last run</span><span>python3 run.py</span></div>
-    <div class="anim" data-anim="run"></div>
-    <div class="head"><h2>Results of <em>the last run</em></h2></div>
-    <ul style="margin:-10px 0 16px;padding-left:20px;color:var(--muted)">
-      <li><span data-k="meta.customers">–</span> customers, <span data-k="meta.accounts">–</span> accounts, <span data-k="meta.crm_records">–</span> CRM records</li>
-      <li><span data-k="meta.transactions">–</span> transactions in <span data-k="meta.files">–</span> daily files</li>
-      <li>numbers written to <code>assets/data/site.json</code>; a test fails if they drift from the code</li>
+    <div class="index"><span>13 · Credentials</span><span>what I build with, and where</span></div>
+    <div class="anim" data-anim="stack"></div>
+    <div class="head"><h2>Tools I've used, <em>and where</em></h2></div>
+    <ul style="margin:-10px 0 0;padding-left:20px;color:var(--muted)">
+      <li><b>Lakehouse:</b> Azure Databricks and Delta Lake, ADLS Gen2, Microsoft Fabric / OneLake; Snowflake.</li>
+      <li><b>Pipelines:</b> Azure Data Factory, PySpark, SQL, dbt; Kafka + Debezium CDC.</li>
+      <li><b>Governance:</b> Purview, Entra ID, Key Vault, Great Expectations, PII masking, RBAC.</li>
+      <li><b>BI and AI:</b> Power BI, Azure OpenAI with AI Search, MLflow, MCP.</li>
+      <li><b>Teaching:</b> Databricks, Spark, dbt and modelling to 100+ learners at HACKTIV8.</li>
     </ul>
-    <div class="tablewrap"><table id="scorecard"><thead><tr><th>Check</th><th>Estate as found</th><th>After the pipeline</th><th>Test</th></tr></thead><tbody></tbody></table></div>
-  </div>
-</section>
-
-<section class="section dark" id="ai" data-title="Data &amp; AI">
-  <div class="shell">
-    <div class="index"><span>07 · Data &amp; AI</span><span>the foundations come first</span></div>
-    <div class="anim" data-anim="gates"></div>
-    <div class="head"><h2>Four checks before <em>the assistant answers</em></h2></div>
-    <div class="grid g4">
-      <div class="card"><div class="kicker" style="color:var(--mint)">1 · Redact</div><h3 style="color:#fff">Mask first</h3><p>Phone, email, card and postcode are masked before anything reads the question.</p></div>
-      <div class="card"><div class="kicker" style="color:var(--mint)">2 · Filter</div><h3 style="color:#fff">Access before retrieval</h3><p>A chatbot and a risk analyst search different documents.</p></div>
-      <div class="card"><div class="kicker" style="color:var(--mint)">3 · Retrieve</div><h3 style="color:#fff">Cite the source</h3><p>Every answer names the document it came from.</p></div>
-      <div class="card"><div class="kicker" style="color:var(--mint)">4 · Guard</div><h3 style="color:#fff">Refuse when unsure</h3><p>Weak evidence → "I don't know", routed to a person.</p></div>
-    </div>
-    <div class="cta"><a class="button b-mint" href="ai.html"><span class="live" aria-hidden="true"></span>Try it in your browser →</a></div>
-  </div>
-</section>
-
-<section class="section dark" id="fdm" data-title="FDM's model">
-  <div class="shell">
-    <div class="index"><span>08 · Built for FDM's model</span><span>consulting lifecycle, evidenced</span></div>
-    <div class="anim" data-anim="cycle"></div>
-    <div class="head"><h2>Client delivery and <em>developing people</em></h2>
-      <p>FDM pairs technology with delivery-ready people. That's two jobs, and I've done both:</p></div>
-    <div class="grid g2">
-      <div class="card"><div class="kicker" style="color:var(--mint)">Train and deploy, first-hand</div><h3 style="color:#fff">Teaching at HACKTIV8</h3>
-        <ul style="color:var(--navy-muted)"><li>HACKTIV8 instructor since 2019: Databricks, Spark, dbt, modelling</li><li>100+ career-switchers and engineers trained, assessed and mentored into data roles</li><li>Skills matrices, assessments and progression paths</li><li>Maintainer of Kelas Semanggi, an open-source teaching initiative</li></ul></div>
-      <div class="card"><div class="kicker" style="color:var(--mint)">Talent leadership</div><h3 style="color:#fff">Full people responsibility at Lifepal</h3>
-        <ul style="color:var(--navy-muted)"><li>Led 3–5 engineers</li><li>CV screening, interviewing, assessment design</li><li>Performance reviews, budget and capacity planning</li><li>Two promoted to Senior; onboarding 4 → 2 weeks</li></ul></div>
-    </div>
   </div>
 </section>
 
 <section class="section alt" id="role" data-title="The role">
   <div class="shell">
-    <div class="index"><span>09 · The role, line by line</span><span>where I've done it before</span></div>
-    <div class="anim" data-anim="rows"></div>
+    <div class="index"><span>14 · Fit</span><span>where I've done it before</span></div>
+    <div class="anim" data-anim="rows" data-cap="client needs, each matched to work I have done"></div>
     <div class="head"><h2>The role requirements, <em>against my experience</em></h2></div>
     <div class="tablewrap"><table>
       <tr><th>The client needs</th><th>What I've done</th><th>Here</th></tr>
@@ -216,7 +286,7 @@
 
 <section class="section" id="me" data-title="About me">
   <div class="shell">
-    <div class="index"><span>10 · About me</span><span>London · UK right to work · no sponsorship</span></div>
+    <div class="index"><span>15 · About me</span><span>London · UK right to work · no sponsorship</span></div>
     <div class="anim" data-anim="career"></div>
     <div class="grid g2">
       <div><h3 style="font-size:24px">R. Firman Insan Muhammad <span class="muted" style="font-weight:500">(Vim)</span></h3>
@@ -236,7 +306,7 @@
 <footer class="site"><div class="shell"><span>NEXUS for FDM · R. Firman Insan Muhammad (Vim) · synthetic data · independent, not affiliated with FDM</span><span>Run: <span data-k="meta.generated_at">–</span></span></div></footer>
 
 <script src="assets/common.js?v=2"></script>
-<script src="assets/anim.js?v=8"></script>
+<script src="assets/anim.js?v=11"></script>
 <script src="assets/strip.js?v=12"></script>
 <script>
 (async () => {

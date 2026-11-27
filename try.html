@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it · NEXUS for FDM</title>
+<meta name="description" content="Describe your data problem and your stack. Get a MECE diagnosis, an architecture on your cloud, the fix in your SQL dialect, a plan and the value.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=10">
+<style>
+  .ex { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
+  .ex button, .chips button { font: inherit; font-size: 14px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .chips button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  textarea { width: 100%; min-height: 110px; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); resize: vertical; }
+  #csv { min-height: 140px; font: 13px var(--mono); }
+  .mece { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .branch { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; margin: 0; background: var(--surface); min-width: 0; }
+  .branch legend { padding: 0 6px; font-size: 14px; } .branch legend span { color: var(--muted); }
+  .sym { display: grid; grid-template-columns: 20px 1fr; gap: 8px; padding: 8px 4px; border-top: 1px solid var(--line); cursor: pointer; }
+  .sym:first-of-type { border-top: 0; }
+  .sym input { margin-top: 4px; accent-color: var(--accent); }
+  .sym b { display: block; font-size: 15px; } .sym small { color: var(--muted); font-size: 13px; }
+  .pick { margin-top: 12px; }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s, transform .8s; }
+  .reveal.in { opacity: 1; transform: none; }
+  .rh { margin: 34px 0 12px; } .rh h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 4vw, 38px); line-height: 1.05; margin: 4px 0 6px; }
+  .tree { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tb { border-radius: 14px; background: var(--surface2); padding: 12px; opacity: .55; }
+  .tb.on { opacity: 1; }
+  .tbh { display: grid; gap: 2px; margin-bottom: 8px; } .tbh b { font: 800 22px var(--display); text-transform: uppercase; } .tbh span { color: var(--muted); font-size: 13px; } .tbh em { font-style: normal; font: 600 12px var(--mono); color: var(--muted); }
+  .tl { border-radius: 10px; padding: 8px 10px; margin-top: 6px; background: var(--surface); font-size: 14px; border-left: 4px solid var(--line); transition: background .8s, border-color .8s, transform .8s; }
+  .tl.on.lit { background: var(--bad-soft); border-color: var(--bad); color: var(--ink); font-weight: 600; transform: translateX(4px); }
+  .fix { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 16px; margin: 12px 0; }
+  .fixh { display: flex; align-items: center; gap: 10px; } .fixh h3 { margin: 0; font-size: 19px; }
+  .fixg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; margin-top: 10px; }
+  .fixg p { margin: 0 0 8px; font-size: 15px; } .fix .ev { color: var(--accent); font-weight: 600; font-size: 14px; }
+  .lang { font: 700 12px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .fix pre { font-size: 12.5px; white-space: pre; }
+  .gantt { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 6px 12px; align-items: center; }
+  .gl { font-size: 14px; font-weight: 600; } .gt { position: relative; height: 22px; background: var(--surface2); border-radius: 6px; }
+  .gt i { position: absolute; top: 0; bottom: 0; border-radius: 6px; transform-origin: left; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .gw { display: grid; grid-template-columns: repeat(var(--weeks), 1fr); font: 600 11px var(--mono); color: var(--muted); } .gw span { text-align: center; }
+  b.bad { color: var(--bad); }
+  @media (max-width: 760px) { .mece, .tree { grid-template-columns: minmax(0, 1fr); } .fixg { grid-template-columns: minmax(0, 1fr); } .gantt { grid-template-columns: 110px minmax(0,1fr); } .gw span:nth-child(even) { visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .gt i { animation: none; } }
+  @media print { .site-header, .inputs, footer, .cta { display: none !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>NEXUS <small>for FDM</small></a>
+  <nav aria-label="Primary">
+    <a href="engagement.html">The engagement</a>
+    <a href="pipeline.html">The run, step by step</a>
+    <a href="ai.html">Governed AI</a>
+    <a href="try.html">Try it</a>
+    <a href="paper.html">The paper</a>
+    <a href="https://github.com/rfim/FDM_firman">GitHub ↗</a>
+    <a href="cv.html" class="cv">CV</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero" style="padding:44px 0 30px">
+  <div class="shell">
+    <p class="kicker">Try it · your problem, your stack</p>
+    <h1 style="font-size:clamp(40px,7vw,72px)">Diagnose your data</h1>
+    <p style="max-width:70ch;color:var(--navy-muted)">Describe what’s going wrong and what you run. You get a diagnosis on a MECE tree, an architecture on your cloud, the fix for each problem in your own SQL dialect, a plan and the value. It runs in your browser; nothing is sent anywhere.</p>
+  </div>
+</section>
+
+<section class="section inputs">
+  <div class="shell">
+    <div class="index"><span>1 · Your problem</span><span>in your own words, or tick the symptoms</span></div>
+    <label for="problem" class="kicker" style="display:block;margin-bottom:6px">What’s going wrong?</label>
+    <textarea id="problem" placeholder="e.g. Our month-end numbers change after we publish, and Finance and Marketing disagree on active customers. We use Azure Databricks and Power BI."></textarea>
+    <div class="ex"><span class="muted" style="font-size:14px;align-self:center">Examples:</span><button type="button" data-example="bank">A UK bank on Azure</button><button type="button" data-example="insurer">An insurer on Snowflake</button><button type="button" data-example="retail">A retailer on Google Cloud</button></div>
+
+    <div class="kicker" style="margin:22px 0 8px">Symptoms, by stage of the data’s life</div>
+    <div class="mece" id="symptoms"></div>
+
+    <div class="index" style="margin-top:30px"><span>2 · Your stack</span><span>pick what you run today; leave blank if unsure</span></div>
+    <div id="stack"></div>
+
+    <div class="cta" style="margin-top:22px"><button class="button b-accent" id="go" type="button"><span class="live" aria-hidden="true"></span>Diagnose →</button></div>
+
+    <details style="margin-top:26px">
+      <summary class="kicker" style="cursor:pointer">Optional · check a sample of your own data</summary>
+      <p class="muted" style="font-size:15px;margin:10px 0">Paste a CSV, or open a file. It’s checked in this browser tab for duplicate keys, missing days, personal data and name variants. Nothing is uploaded. Use made-up or masked data if in doubt.</p>
+      <textarea id="csv" placeholder="txn_id,booked_date,customer_name,email,amount"></textarea>
+      <div class="cta" style="margin-top:10px"><button class="button b-light" id="sample" type="button">Use a sample</button><label class="button b-light" style="cursor:pointer">Open a CSV<input type="file" id="file" accept=".csv,text/csv" hidden></label><button class="button b-accent" id="check" type="button">Check it</button></div>
+      <div id="checks" style="margin-top:14px"></div>
+    </details>
+  </div>
+</section>
+
+<section class="section alt" id="result-wrap">
+  <div class="shell"><div id="result" hidden></div></div>
+</section>
+</main>
+
+<footer class="site"><div class="shell"><span>NEXUS for FDM · runs in your browser · <a href="index.html">back to the overview</a></span><span><a href="https://github.com/rfim/FDM_firman/blob/main/assets/try.js">assets/try.js</a></span></div></footer>
+<script src="assets/common.js?v=2"></script>
+<script src="assets/try.js?v=4"></script>
+</body>
+</html>
