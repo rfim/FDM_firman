@@ -1,4 +1,4 @@
-"""Synthetic data for a fictional UK retail bank ("Northgate Bank").
+"""Synthetic data for a fictional UK national bank (the pre-sales study case).
 
 Everything here is made up. The generator writes what a client's estate
 typically hands a consultant on day one: a core-banking customer table that

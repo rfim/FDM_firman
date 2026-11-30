@@ -58,6 +58,7 @@
   .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: middle; }
   .skills { display: grid; grid-template-columns: 180px 1fr; gap: 8px 16px; }
   .skills dt { font-weight: 700; } .skills dd { margin: 0; color: var(--muted); }
+  .skills .tools { display: flex; flex-wrap: wrap; gap: 6px; } .tchip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 9px 3px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
   .card p { color: var(--muted); font-size: 15px; margin: 6px 0 0; }
   .edu p { margin-bottom: 6px; } .edu .when { color: var(--muted); font-size: 14px; }
@@ -194,6 +195,7 @@
       <dt>Governance &amp; BI</dt><dd>Data contracts, Great Expectations, lineage, RBAC, PII masking, KPI and semantic layers, self-serve analytics</dd>
       <dt>Cloud</dt><dd>Azure (Databricks, ADLS Gen2, Data Factory), AWS, Google Cloud (certified)</dd>
       <dt>People</dt><dd>Hiring and assessment, mentoring, performance reviews, curriculum and skills-path design</dd>
+      <dt>Tools</dt><dd class="tools"><span class="tchip" data-tech="Azure Databricks">Azure Databricks</span><span class="tchip" data-tech="ADLS Gen2">ADLS Gen2</span><span class="tchip" data-tech="Azure Data Factory">Azure Data Factory</span><span class="tchip" data-tech="Power BI">Power BI</span><span class="tchip" data-tech="Delta Lake">Delta Lake</span><span class="tchip" data-tech="Apache Spark">Apache Spark</span><span class="tchip" data-tech="dbt">dbt</span><span class="tchip" data-tech="Apache Airflow">Apache Airflow</span><span class="tchip" data-tech="Apache Kafka">Apache Kafka</span><span class="tchip" data-tech="Debezium">Debezium</span><span class="tchip" data-tech="Snowflake">Snowflake</span><span class="tchip" data-tech="Python">Python</span><span class="tchip" data-tech="SQL">SQL</span><span class="tchip" data-tech="Great Expectations">Great Expectations</span><span class="tchip" data-tech="scikit-learn">scikit-learn</span><span class="tchip" data-tech="XGBoost / LightGBM">XGBoost / LightGBM</span><span class="tchip" data-tech="AWS">AWS</span><span class="tchip" data-tech="Google Cloud">Google Cloud</span></dd>
     </dl>
   </section>
 
@@ -219,5 +221,7 @@
     <button class="print-btn" onclick="window.print()">Save as PDF</button>
   </div>
 </footer>
+<script src="assets/icons.js?v=1"></script>
+<script>TECH.decorate();</script>
 </body>
 </html>

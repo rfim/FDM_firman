@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="assets/site.css?v=13">
 <style>
   .bullets { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; max-width: 820px; }
   .bullets li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; color: var(--navy-muted); font-size: 16.5px; opacity: 0; transform: translateX(-16px); transition: opacity .45s, transform .45s; }
@@ -39,19 +39,62 @@
 <div class="strip-nav" id="strip-nav"><div class="shell" role="tablist" aria-label="Slides"></div></div>
 <div class="hstrip" id="strip">
 
-<section class="section dark" id="summary" data-title="Summary">
+<section class="section dark" id="intro" data-title="Introduction">
   <div class="shell">
-    <div class="index"><span>01 · Executive summary</span><span>Senior Consultant, Data &amp; AI Consulting · Vim · November 2026</span></div>
-    <div class="head"><h2>Trusted numbers and safe AI for Northgate, <em>in 12 weeks on Azure</em></h2></div>
+    <div class="index"><span>01 · Introduction</span><span>FDM Group · Senior Consultant, Data &amp; AI</span></div>
+    <div class="head"><h2>Hi, I'm Vim. <em>Nice to meet you.</em></h2></div>
     <div class="anim" data-anim="summary"></div>
     <ul class="exec" hidden>
-      <li><span class="ic">S</span><span><b>Situation:</b> Northgate Bank, a UK retail bank (fictional), wants trusted numbers and an AI assistant.</span></li>
+      <li><span class="ic">10</span><span>I've worked with data for about ten years. Mostly I bring data together from different places, shape it around what the business needs, and keep making it better.</span></li>
+      <li><span class="ic">D</span><span>I spent two years at Deloitte, working with financial services clients, including a national bank.</span></li>
+      <li><span class="ic">L</span><span>Then four years at Lifepal, an insurtech, where I lead the data team. We got reports from a day old to a few minutes, and put AI to work on data we could trust.</span></li>
+      <li><span class="ic">P</span><span>I really enjoy growing people. Two of my engineers became seniors, and I teach data engineering on the side.</span></li>
+      <li><span class="ic">UK</span><span>I live in London, and I'm free to work in the UK.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="agenda" data-title="Agenda">
+  <div class="shell">
+    <div class="index"><span>02 · Agenda</span><span>the three parts of the role</span></div>
+    <div class="head"><h2>Three parts of the role, <em>and how I'd do each</em></h2></div>
+    <div class="anim" data-anim="agenda"></div>
+  </div>
+</section>
+
+<section class="section" id="assess" data-title="1 · Assess">
+  <div class="shell">
+    <div class="index"><span>03 · Part 1 · MVP and pre-sales · Assess</span><span>start from the client's problem, not the tool</span></div>
+    <div class="head"><h2>Assess: <em>which kind of problem is it?</em></h2></div>
+    <div class="anim" data-anim="framework"></div>
+    <ul data-notes style="padding-left:20px">
+      <li>In a first pre-sales conversation I go through these eight questions in order. The answer decides the shape of the solution: an integration fix, a warehouse, a lake, governance, BI, ML, generative AI, a migration, or an operating-model change.</li>
+      <li>Foundation first. Most "AI projects" I've seen were really Integrate or Trust problems underneath.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section alt" id="try" data-title="1 · Solution">
+  <div class="shell">
+    <div class="index"><span>04 · Part 1 · MVP and pre-sales · Solution</span><span>a prospect's problem and stack in, an MVP and a plan out</span></div>
+    <div class="head"><h2>Solution: <em>generate the MVP from the problem</em></h2></div>
+    <div class="anim" data-anim="tryit"></div>
+    <div class="cta"><a class="button b-accent" href="try.html"><span class="live" aria-hidden="true"></span>Open the MVP generator →</a></div>
+  </div>
+</section>
+
+<section class="section dark" id="cases" data-title="Study case">
+  <div class="shell">
+    <div class="index"><span>05 · Part 1 · Study case</span><span>a national bank · built from my fintech and insurtech work · synthetic data</span></div>
+    <div class="head"><h2>Study case: trusted numbers and safe AI for a bank, <em>in 12 weeks on Azure</em></h2></div>
+    <div class="anim" data-anim="summary"></div>
+    <ul class="exec" hidden>
+      <li><span class="ic">S</span><span><b>Situation:</b> a UK national bank wants trusted numbers and an AI assistant. Built from what I've seen in fintech and insurtech; the data is synthetic.</span></li>
       <li><span class="ic">C</span><span><b>Complication:</b> its data fails at three points, arriving, joining and being used: six problems in all.</span></li>
       <li><span class="ic">R</span><span><b>Recommendation:</b> one governed platform on Microsoft Azure: Data Factory, Fabric or Databricks, Purview, Power BI, Azure OpenAI.</span></li>
       <li><span class="ic">£</span><span><b>Value:</b> 3 short months stopped, <span data-k="matching.matched">–</span> customers linked instead of <span data-k="matching.naive_exact_join">–</span>, <span data-k="pii.legacy_pii_cells">–</span> personal-data cells removed, one owner per metric.</span></li>
       <li><span class="ic">12</span><span><b>Plan:</b> 12 weeks in five phases, handed over to the client's own team.</span></li>
-      <li><span class="ic">▶</span><span><b>Try it:</b> describe your own problem and stack, and get a diagnosis, code and a plan.</span></li>
-      <li><span class="ic">V</span><span><b>Who:</b> Vim. 2 years at Deloitte Consulting, 4 years leading data at Lifepal. The code runs; every number is from its last run.</span></li>
+      <li><span class="ic">▶</span><span><b>MVP generator:</b> any prospect can describe their problem and stack, pick tools from the periodic table, and get a diagnosis, code, an MVP stack and a plan.</span></li>
     </ul>
     <div class="cta" data-notes>
       <a class="button b-mint" href="try.html">Try it on your problem →</a>
@@ -63,12 +106,10 @@
   </div>
 </section>
 
-
-
-<section class="section" id="client" data-title="The client">
+<section class="section" id="client" data-title="The bank">
   <div class="shell">
-    <div class="index"><span>02 · Situation</span><span>Northgate Bank · fictional UK retail bank · synthetic data</span></div>
-    <div class="head"><h2>Northgate wants trusted numbers and safe AI. <em>Today it has neither.</em></h2></div>
+    <div class="index"><span>06 · Part 1 · Study case · Situation</span><span>study case · UK national bank · synthetic data</span></div>
+    <div class="head"><h2>The bank wants trusted numbers and safe AI. <em>Today it has neither.</em></h2></div>
     <div class="anim" data-anim="client"></div>
     <ul data-notes style="padding-left:20px;color:var(--muted)">
       <li><span data-k="meta.customers">–</span> customers, <span data-k="meta.accounts">–</span> accounts and <span data-k="meta.transactions">–</span> transactions a year: a small bank, scaled down so the whole run takes under a second</li>
@@ -88,10 +129,10 @@
 
 <section class="section dark" id="problems" data-title="The problem">
   <div class="shell">
-    <div class="index"><span>03 · Complication</span><span>planted in the data, caught in the run</span></div>
+    <div class="index"><span>07 · Part 1 · Study case · Complication</span><span>planted in the data, caught in the run</span></div>
     <div class="anim" data-anim="tree"></div>
     <div class="head"><h2>The numbers fail at three points: <em>arriving, joining and being used</em></h2>
-      <p>Six problems I've met on real client estates, each with a test in <code>tests/test_pipeline.py</code>.</p></div>
+      <p>Six problems I've met in banking and insurance data, each with a test in <code>tests/test_pipeline.py</code>.</p></div>
     <p data-notes>The tree is MECE: every problem sits in exactly one branch, and the three branches cover the whole life of the data, from the file arriving to the number on a dashboard. The six cards below are the as-found evidence and the fix for each.</p>
     <div class="grid g3" id="problem-cards" data-notes></div>
     <div class="cta"><a class="button b-mint" href="pipeline.html"><span class="live" aria-hidden="true"></span>Watch all six, step by step →</a></div>
@@ -100,7 +141,7 @@
 
 <section class="section alt" id="objectives" data-title="Objectives">
   <div class="shell">
-    <div class="index"><span>04 · Objectives</span><span>agreed with the client in week 2</span></div>
+    <div class="index"><span>08 · Part 1 · Study case · Objectives</span><span>agreed with the client in week 2</span></div>
     <div class="head"><h2>Success is five things <em>the client can measure</em></h2></div>
     <div class="anim" data-anim="rows" data-cap="objectives met, measured by the last run"></div>
     <div class="tablewrap"><table>
@@ -116,7 +157,7 @@
 
 <section class="section" id="azure" data-title="Recommendation">
   <div class="shell">
-    <div class="index"><span>05 · Recommendation</span><span>Fabric · Data Factory · Purview · Power BI · Azure OpenAI</span></div>
+    <div class="index"><span>09 · Part 1 · Study case · Recommendation</span><span>Fabric · Data Factory · Purview · Power BI · Azure OpenAI</span></div>
     <div class="head"><h2>Recommendation: one governed platform <em>on Microsoft Azure</em></h2></div>
     <div class="anim" data-anim="azure"></div>
     <ul data-notes style="margin:0 0 18px;padding-left:20px;color:var(--muted)">
@@ -131,10 +172,10 @@
 
 <section class="section" id="path" data-title="How it works">
   <div class="shell">
-    <div class="index"><span>06 · How it works</span><span>what runs in this repo</span></div>
+    <div class="index"><span>10 · Part 1 · Study case · How it works</span><span>what runs in this repo</span></div>
     <div class="anim" data-anim="path"></div>
     <div class="head"><h2>Five stages, <em>each with one job and one test</em></h2>
-      <p>The client is <b>Northgate Bank</b>, a fictional UK retail bank. Day one, they hand over:</p></div>
+      <p>The study case is a UK national bank, on synthetic data. Day one, they hand over:</p></div>
     <ul style="margin:-10px 0 18px;padding-left:20px;color:var(--muted)">
       <li>a core banking table that gets overwritten in place</li>
       <li>a CRM keyed differently</li>
@@ -154,8 +195,8 @@
 
 <section class="section" id="value" data-title="Value">
   <div class="shell">
-    <div class="index"><span>07 · Value to the client</span><span>less risk · less rework · more usable customers</span></div>
-    <div class="head"><h2>What it's worth to Northgate</h2></div>
+    <div class="index"><span>11 · Part 1 · Study case · Value</span><span>less risk · less rework · more usable customers</span></div>
+    <div class="head"><h2>What it's worth to the bank</h2></div>
     <div class="anim" data-anim="value"></div>
     <ul data-notes style="padding-left:20px">
       <li>The value tree is MECE too: each benefit is counted once, under risk, cost or revenue.</li>
@@ -167,7 +208,7 @@
 
 <section class="section" id="run" data-title="Evidence">
   <div class="shell">
-    <div class="index"><span>08 · Evidence</span><span>python3 run.py</span></div>
+    <div class="index"><span>12 · Part 1 · Study case · Evidence</span><span>python3 run.py</span></div>
     <div class="anim" data-anim="run"></div>
     <div class="head"><h2>Results of <em>the last run</em></h2></div>
     <ul style="margin:-10px 0 16px;padding-left:20px;color:var(--muted)">
@@ -181,7 +222,7 @@
 
 <section class="section dark" id="ai" data-title="Governed AI">
   <div class="shell">
-    <div class="index"><span>09 · Next phase: governed AI</span><span>the foundations come first</span></div>
+    <div class="index"><span>13 · Part 1 · Study case · Next phase: governed AI</span><span>the foundations come first</span></div>
     <div class="anim" data-anim="gates"></div>
     <div class="head"><h2>Next phase: an AI assistant <em>with four checks before it answers</em></h2></div>
     <div class="grid g4">
@@ -196,27 +237,55 @@
 
 <section class="section" id="plan" data-title="Plan">
   <div class="shell">
-    <div class="index"><span>10 · Delivery plan</span><span>12 weeks · five phases · sign-off at each</span></div>
+    <div class="index"><span>14 · Part 1 · Study case · Delivery plan</span><span>12 weeks · five phases · sign-off at each</span></div>
     <div class="head"><h2>Twelve weeks, <em>handed over to the client's team</em></h2></div>
     <div class="anim" data-anim="plan"></div>
     <div class="cta" data-notes><a class="button b-accent" href="engagement.html">Week by week, with risks and deliverables →</a></div>
   </div>
 </section>
 
-<section class="section alt" id="try" data-title="Try it">
+<section class="section" id="mentor" data-title="2 · Team">
   <div class="shell">
-    <div class="index"><span>11 · Try it</span><span>your problem · your stack</span></div>
-    <div class="head"><h2>Describe your problem and stack. <em>Get a diagnosis and a plan.</em></h2></div>
-    <div class="anim" data-anim="tryit"></div>
-    <div class="cta"><a class="button b-accent" href="try.html"><span class="live" aria-hidden="true"></span>Try it on your problem →</a></div>
+    <div class="index"><span>15 · Part 2 · Managing the team</span><span>growing engineers and learners</span></div>
+    <div class="head"><h2>Managing the team: <em>mentoring, hiring, growing people</em></h2></div>
+    <div class="anim" data-anim="mentor"></div>
+    <ul data-notes style="padding-left:20px">
+      <li>At Lifepal I have full people responsibility: CV screening, interviewing, assessment design, performance reviews, budget and capacity planning.</li>
+      <li>Onboarding went from four weeks to two through playbooks and pairing.</li>
+      <li>At HACKTIV8 I design and teach the curriculum and the assessments, so I've seen the train-and-deploy model from the inside.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="adhoc" data-title="3 · On site">
+  <div class="shell">
+    <div class="index"><span>16 · Part 3 · On site · Where</span><span>private sector so far; what carries over to public sector</span></div>
+    <div class="head"><h2>On site with the client: <em>where I've done it</em></h2></div>
+    <div class="anim" data-anim="adhoc"></div>
+    <ul data-notes style="padding-left:20px">
+      <li>How I start on a new client problem: find who decides what, follow the numbers end to end, and agree what "fixed" looks like before building anything.</li>
+      <li>Public sector is new for me. The parts that matter most there, data protection, audit trails, access control and clear ownership, are what I've done in regulated financial services.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="onsite" data-title="How I work">
+  <div class="shell">
+    <div class="index"><span>17 · Part 3 · On site · How</span><span>DevOps and delivery inside a client team</span></div>
+    <div class="head"><h2>On site: <em>how I work inside a client team</em></h2></div>
+    <div class="anim" data-anim="onsite"></div>
+    <ul data-notes style="padding-left:20px">
+      <li>The practices are the same on any stack: Azure DevOps or GitHub, Fabric or Databricks. What changes is fitting them to how the client's own team already works.</li>
+      <li>From my CV: 500+ Great Expectations checks in CI, data contracts, audit-traceable lineage, SLA monitoring, blameless post-mortems, and onboarding halved through playbooks and pairing.</li>
+    </ul>
   </div>
 </section>
 
 <section class="section" id="fdm" data-title="Design process">
   <div class="shell">
-    <div class="index"><span>12 · Design process</span><span>consulting lifecycle, evidenced</span></div>
+    <div class="index"><span>18 · Credentials · Design process</span><span>consulting lifecycle, evidenced</span></div>
     <div class="anim" data-anim="process"></div>
-    <div class="head"><h2>Same design process, two clients: <em>Lifepal (real) and Northgate (example)</em></h2>
+    <div class="head"><h2>Same design process, two clients: <em>Lifepal (insurtech) and a national bank (Deloitte)</em></h2>
       <p>The five stages from my CV's consulting lifecycle, with what happened at each. The notes cover how I grow people.</p></div>
     <div class="grid g2" data-notes>
       <div class="card"><div class="kicker">Train and deploy, first-hand</div><h3>Teaching at HACKTIV8</h3>
@@ -229,7 +298,7 @@
 
 <section class="section alt" id="built" data-title="Lifepal &amp; Deloitte">
   <div class="shell">
-    <div class="index"><span>13 · Credentials</span><span>regulated financial services</span></div>
+    <div class="index"><span>19 · Credentials · Results</span><span>regulated financial services</span></div>
     <div class="anim" data-anim="bars"></div>
     <div class="head"><h2>Results at <em>Lifepal and Deloitte</em></h2>
       <p>FDM places consultants where data has to be right and auditable. That's the only kind of data work I've done for six years.</p></div>
@@ -246,7 +315,7 @@
 
 <section class="section" id="stack" data-title="Tech stack">
   <div class="shell">
-    <div class="index"><span>14 · Credentials</span><span>what I build with, and where</span></div>
+    <div class="index"><span>20 · Credentials · Tech stack</span><span>what I build with, and where</span></div>
     <div class="anim" data-anim="stack"></div>
     <div class="head"><h2>Tools I've used, <em>and where</em></h2></div>
     <ul style="margin:-10px 0 0;padding-left:20px;color:var(--muted)">
@@ -261,7 +330,7 @@
 
 <section class="section alt" id="role" data-title="The role">
   <div class="shell">
-    <div class="index"><span>15 · Fit</span><span>where I've done it before</span></div>
+    <div class="index"><span>21 · Credentials · The role, line by line</span><span>where I've done it before</span></div>
     <div class="anim" data-anim="rows" data-cap="client needs, each matched to work I have done"></div>
     <div class="head"><h2>The role requirements, <em>against my experience</em></h2></div>
     <div class="tablewrap"><table>
@@ -278,9 +347,9 @@
   </div>
 </section>
 
-<section class="section" id="me" data-title="About me">
+<section class="section" id="me" data-title="Contact">
   <div class="shell">
-    <div class="index"><span>16 · About me</span><span>London · UK right to work · no sponsorship</span></div>
+    <div class="index"><span>22 · Contact</span><span>London · UK right to work · no sponsorship</span></div>
     <div class="anim" data-anim="career"></div>
     <div class="grid g2">
       <div><h3 style="font-size:24px">R. Firman Insan Muhammad <span class="muted" style="font-weight:500">(Vim)</span></h3>
@@ -288,7 +357,7 @@
         <div class="cta"><a class="button b-accent" href="cv.html">Read the CV →</a><a class="button b-light" href="paper.html">Read the paper</a><a class="button b-light" href="mailto:firman.insan.m@gmail.com">Email</a><a class="button b-light" href="https://linkedin.com/in/firmaninsan">LinkedIn</a></div></div>
       <div class="card"><h3>What's real here</h3><ul>
         <li><b>Real:</b> my Lifepal and Deloitte outcomes, and all the code, which runs end to end.</li>
-        <li><b>Synthetic:</b> Northgate Bank and every record in it.</li>
+        <li><b>Synthetic:</b> the study-case bank and every record in it.</li>
         <li><b>Not affiliated:</b> an independent application. FDM Group did not make or endorse it.</li></ul></div>
     </div>
   </div>
@@ -300,7 +369,8 @@
 <footer class="site"><div class="shell"><span>NEXUS for FDM · R. Firman Insan Muhammad (Vim) · synthetic data · independent, not affiliated with FDM</span><span>Run: <span data-k="meta.generated_at">–</span></span></div></footer>
 
 <script src="assets/common.js?v=2"></script>
-<script src="assets/anim.js?v=12"></script>
+<script src="assets/icons.js?v=1"></script>
+<script src="assets/anim.js?v=14"></script>
 <script src="assets/strip.js?v=15"></script>
 <script>
 (async () => {

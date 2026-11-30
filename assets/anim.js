@@ -43,6 +43,116 @@ const ANIM = (() => {
   function stop(slide) { slide.querySelectorAll('[data-anim]').forEach(stopHost); }
 
   // ---------- consulting storyline ----------
+  // Assess: a MECE map of data and AI consulting. Eight questions in order; each lands in one solution type.
+  reg.framework = async (host, d, tok) => {
+    const P = [['FOUNDATION', 'can we get, keep and trust the data?', 'var(--warn)', [['Integrate', 'Is every row getting in, once and on time?', 'ingestion · CDC · streaming'], ['Store', 'Is there one right place for it to live?', 'warehouse · lake · lakehouse'], ['Trust', 'Can people trust it, and is it safe?', 'quality · matching · privacy']]],
+               ['VALUE', 'what does the business do with it?', 'var(--accent)', [['Report', 'Do they need to see what happened?', 'BI · semantic layer'], ['Predict', 'Do they need to know what will happen?', 'machine learning'], ['Generate', 'Do they need answers in plain language?', 'generative AI · RAG · agents']]],
+               ['CHANGE', 'what has to change around it?', '#3aa7ff', [['Modernise', 'Is the platform holding them back?', 'migration · cost'], ['Organise', 'Is the organisation the bottleneck?', 'ownership · skills · roadmap']]]];
+    const g = document.createElement('div'); g.style.cssText = 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px'; host.appendChild(g);
+    let n = 0; const items = [];
+    for (const [t, q, c, sols] of P) {
+      const col = document.createElement('div'); col.className = 'rise';
+      col.innerHTML = `<div style="border-top:6px solid ${c};border-radius:14px;background:var(--surface2);padding:12px 14px;height:100%">
+        <div style="font:800 24px var(--display);color:${c}">${t}</div><div class="muted" style="font-size:14px;margin-bottom:6px">${q}</div></div>`;
+      const box = col.firstElementChild;
+      for (const [name, ques, sub] of sols) {
+        n++;
+        const r = document.createElement('div'); r.className = 'rise';
+        r.style.cssText += ';display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line)';
+        r.innerHTML = `<div style="width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:${c};color:#fff;font:800 15px var(--display)">${n}</div>
+          <div><div style="font-size:15px;font-weight:600;line-height:1.3">${ques}</div><div style="font:800 18px var(--display);text-transform:uppercase;margin-top:2px">→ ${name}</div><div class="muted" style="font-size:12.5px">${sub}</div></div>`;
+        box.appendChild(r); items.push(r);
+      }
+      g.appendChild(col); items.unshift(col);
+    }
+    const cols = [...g.children];
+    for (const c of cols) { c.classList.add('in'); if (!await sleep(350, tok)) break; }
+    for (const r of items.filter(x => !cols.includes(x))) { r.classList.add('in'); if (!await sleep(420, tok)) { items.forEach(x => x.classList.add('in')); return; } }
+    const foot = document.createElement('div'); foot.className = 'rise';
+    foot.style.cssText += ';margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--accent-soft);font-size:15px';
+    foot.innerHTML = '<b>MECE:</b> each problem lands in exactly one solution type, and the eight cover data and AI consulting. Foundation first: value and change depend on it.';
+    host.appendChild(foot); await sleep(100, tok); foot.classList.add('in');
+  };
+
+  // On site: how I work inside a client team, from code to handover. Practices from the CV.
+  reg.onsite = async (host, d, tok) => {
+    const S = [['Version control & review', 'every change in Git, reviewed by a second pair of eyes', '#8e9aa6'],
+               ['CI with quality gates', '500+ automated data checks run in CI at Lifepal; a failure blocks the release', 'var(--accent)'],
+               ['Contracts at the door', 'data contracts with each source; a breaking change is caught on arrival', '#3aa7ff'],
+               ['Monitoring & SLAs', 'freshness and SLA monitoring, lineage you can audit', 'var(--warn)'],
+               ['Incidents', 'blameless post-mortems; fix the cause, not the person', 'var(--bad)'],
+               ['Handover', 'playbooks and pairing: onboarding from four weeks to two', '#8661c5']];
+    const row = document.createElement('div'); row.style.cssText = 'display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:stretch'; host.appendChild(row);
+    const els = S.map(([t, s, c], i) => {
+      const e = document.createElement('div'); e.className = 'rise';
+      e.innerHTML = `<div style="height:100%;border-radius:14px;background:var(--surface2);padding:12px;border-top:6px solid ${c};position:relative">
+        <div style="font:800 32px/1 var(--display);color:${c}">${i + 1}</div><div style="font:800 18px/1.1 var(--display);text-transform:uppercase;margin:6px 0">${t}</div>
+        <div class="muted" style="font-size:13.5px;line-height:1.4">${s}</div>${i < 5 ? '<div style="position:absolute;right:-12px;top:22px;font-size:18px;color:var(--muted)">›</div>' : ''}</div>`;
+      row.appendChild(e); return e;
+    });
+    for (const e of els) { e.classList.add('in'); if (!await sleep(500, tok)) { els.forEach(x => x.classList.add('in')); return; } }
+    const foot = document.createElement('div'); foot.className = 'rise';
+    foot.style.cssText += ';margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:14.5px';
+    foot.innerHTML = ['<b>Week one:</b> who decides what, follow the numbers end to end, agree what “done” means.',
+      '<b>Every week:</b> a short update to the client lead, risks in the open, decisions written down.',
+      '<b>Before I leave:</b> the team ships a change without me, and the runbook is rehearsed.']
+      .map(x => `<div style="border-radius:12px;padding:10px 12px;background:var(--accent-soft)">${x}</div>`).join('');
+    host.appendChild(foot); await sleep(150, tok); foot.classList.add('in');
+  };
+
+
+  // cards that rise in one at a time (agenda, mentorship, client work)
+  const cardsIn = async (host, tok, cols, cards, ms = 550) => {
+    const g = document.createElement('div'); g.style.cssText = `display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:14px`; host.appendChild(g);
+    const els = cards.map(html => { const c = document.createElement('div'); c.className = 'rise'; c.innerHTML = html; g.appendChild(c); return c; });
+    for (const c of els) { c.classList.add('in'); if (!await sleep(ms, tok)) { els.forEach(x => x.classList.add('in')); return els; } }
+    return els;
+  };
+  const count = async (els, tok) => { for (const e of els) { const v = +e.dataset.v; if (!await tween(800, k => e.textContent = Math.round(v * k) + (e.dataset.s || ''), tok)) { els.forEach(x => x.textContent = x.dataset.v + (x.dataset.s || '')); return; } } };
+
+  // Agenda: the three parts of the role
+  reg.agenda = async (host, d, tok) => {
+    const P = [['1', 'MVP and pre-sales', ['Assess the client’s problem (a MECE map)', 'Generate the solution and an MVP', 'A worked study case: a national bank'], '#assess', 'var(--accent)'],
+               ['2', 'Managing the team', ['Mentoring and growing engineers', 'Hiring and assessment', 'Teaching 100+ learners since 2019'], '#mentor', '#3aa7ff'],
+               ['3', 'On site with the client', ['Where I’ve done it: Deloitte, ATI, Lifepal', 'How I work: DevOps, CI and quality gates', 'Monitoring, incidents and handover'], '#adhoc', 'var(--warn)']];
+    await cardsIn(host, tok, 3, P.map(([n, t, br, h, c]) => `<a href="${h}" style="display:block;height:100%;text-decoration:none;color:inherit;border-radius:16px;padding:18px;background:var(--surface2);border-top:6px solid ${c}">
+      <div style="font:800 64px/1 var(--display);color:${c}">${n}</div><div style="font:800 28px/1.05 var(--display);text-transform:uppercase;margin:8px 0 10px">${t}</div>
+      ${br.map(b => `<div style="display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:15.5px"><span style="color:${c};font-weight:800">↳</span>${b}</div>`).join('')}
+      <div style="margin-top:12px;font-weight:700;color:${c}">Go to part ${n} →</div></a>`), 700);
+  };
+
+  // Mentorship: real numbers from the CV
+  reg.mentor = async (host, d, tok) => {
+    const card = (t, sub, col, rows) => `<div style="border-radius:16px;padding:16px;background:var(--surface2);border-top:6px solid ${col};height:100%">
+      <div style="font:800 24px var(--display);text-transform:uppercase;color:${col}">${t}</div><div class="muted" style="font-size:13px;margin-bottom:10px">${sub}</div>
+      ${rows.map(([v, s, what]) => `<div style="margin-top:12px"><div style="font:800 40px/1 var(--display)">${v === null ? '' : `<span class="cv" data-v="${v}" data-s="${s}">0${s}</span>`}${v === null ? s : ''}</div><div style="font-size:15px;font-weight:600">${what}</div></div>`).join('')}</div>`;
+    const els = await cardsIn(host, tok, 3, [
+      card('Lifepal team', 'Lead Data Engineer · full people responsibility', 'var(--accent)', [[null, '3–5', 'engineers led, hired through CV screening, interviews and assessments I designed'], [2, '', 'promoted to Senior'], [null, '4 → 2', 'weeks to onboard, with playbooks and pairing']]),
+      card('HACKTIV8', 'Data Engineering Instructor · since 2019', '#3aa7ff', [[100, '+', 'career-switchers and engineers trained, assessed and mentored into data roles'], [null, 'Curriculum', 'Databricks, Spark, dbt, dimensional modelling'], [null, 'Paths', 'skills matrices, assessments, progression']]),
+      card('Kelas Semanggi', 'open-source teaching initiative · maintainer', 'var(--warn)', [[null, 'Open', 'learning material anyone can use and improve'], [null, 'Give back', 'the same habit as returning patterns to the team at Deloitte']]),
+    ], 650);
+    if (els) await count([...host.querySelectorAll('.cv')], tok);
+  };
+
+  // Ad-hoc client work: dropping in, across the private sector
+  reg.adhoc = async (host, d, tok) => {
+    const c = (yrs, org, sector, col, lines) => `<div style="border-radius:14px;padding:14px;background:var(--surface2);border-left:6px solid ${col};height:100%">
+      <div style="font:600 12px var(--mono);color:var(--muted)">${yrs}</div><div style="font:800 22px var(--display);text-transform:uppercase">${org}</div>
+      <div style="font-size:12.5px;color:${col};font-weight:700;margin-bottom:6px">${sector}</div><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.4">${lines.map(l => `<li>${l}</li>`).join('')}</ul></div>`;
+    await cardsIn(host, tok, 4, [
+      c('2016–2019', 'Astra', 'Private · automotive group', '#8e9aa6', ['Python pipelines and SQL models for large operational workloads']),
+      c('2019–2020', 'ATI', 'Private · consulting', 'var(--warn)', ['Advised on and delivered a legacy ETL → cloud ELT migration', '−20% cost, +30% faster queries']),
+      c('2020–2022', 'Deloitte', 'Private · financial services clients', '#3aa7ff', ['Requirements workshops with client teams', 'Solution designs and delivery plans', 'Presented to client stakeholders; manual work −50%']),
+      c('2022–now', 'Lifepal', 'Private · regulated insurtech', 'var(--accent)', ['Discovery with Finance, Marketing, Product', 'SLA monitoring, blameless post-mortems', 'Self-serve data: ad-hoc requests −60%']),
+    ], 600);
+    const s = document.createElement('div'); s.className = 'rise';
+    s.style.cssText += ';margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px';
+    s.innerHTML = `<div style="border-radius:14px;padding:12px 14px;background:var(--accent-soft)"><b>Private sector:</b> banking, insurance, consulting and a large industrial group.</div>
+      <div style="border-radius:14px;padding:12px 14px;background:var(--surface2)"><b>Public sector:</b> not yet. What carries over: GDPR and audit trails, access control, data contracts, and explaining data to non-technical owners.</div>`;
+    host.appendChild(s); await sleep(200, tok); s.classList.add('in');
+  };
+
+
   // Executive summary: situation, complication, recommendation, value, plan, one row at a time
   reg.summary = async (host, d, tok) => {
     const src = host.closest('section').querySelector('ul.exec');
@@ -54,22 +164,22 @@ const ANIM = (() => {
     for (const r of rows) { r.classList.add('in'); if (!await sleep(650, tok)) { rows.forEach(x => x.classList.add('in')); return; } }
   };
 
-  // Design process: the same five stages, at Lifepal (real) and at Northgate (the worked example)
+  // Design process: the same five stages, at Lifepal (insurtech) and at a national bank (Deloitte Consulting). CV facts only.
   reg.process = async (host, d, tok) => {
     const stages = ['Discover', 'Shape & scope', 'Mobilise', 'Deliver & assure', 'Build capability'];
     const lanes = [
-      ['LIFEPAL', 'insurance marketplace · real, from my CV', 'var(--warn)', [
+      ['LIFEPAL', 'insurtech · from my CV', 'var(--warn)', [
         'Discovery with Finance, Marketing and Product: trusted KPIs, faster reporting, lower cost',
         'Phased Databricks + Delta roadmap; options to leadership; $11K/month vs $19K forecast',
         'Team shape, standards, data contracts; onboarding 4 → 2 weeks',
         'Reporting 24h → <5 min; 500+ checks in CI; governed RAG copilot',
         'Hired and mentored 3–5 engineers; two promoted to Senior']],
-      ['NORTHGATE', 'retail bank · the worked example here', 'var(--accent)', [
-        'CFO, CMO, DPO, Board: what each needs; follow the numbers end to end',
-        'MECE issue tree; target platform on Azure; 12-week scope signed off',
-        'CI, standards and the first keyed pipeline in week 5',
-        `${d.close.reconciled_after}/12 months reconcile; ${d.matching.matched}/${d.matching.should_match} matched; PII ${d.pii.gold_pii_cells}; ${d.quality_passed}/8 rules`,
-        'Runbook rehearsal: the team reloads a late month without me']],
+      ['NATIONAL BANK', 'Deloitte Consulting · from my CV', '#3aa7ff', [
+        'Facilitated requirements workshops with client teams',
+        'Shaped solution designs and delivery plans with engagement leads',
+        'Worked alongside client analysts and IT teams',
+        'Azure and AWS data platforms with dbt and Snowflake; manual processing −50% across three business units',
+        'Gave reusable patterns back to the team: dimensional modelling, ELT templates']],
     ];
     const grid = document.createElement('div');
     grid.style.cssText = 'display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));gap:8px;align-items:stretch';
@@ -102,7 +212,7 @@ const ANIM = (() => {
     const s = svg(1200, 440); host.appendChild(s);
     const bank = el('g', { opacity: 0 }, s);
     el('rect', { x: 470, y: 150, width: 260, height: 130, rx: 18, style: 'fill:var(--accent)' }, bank);
-    el('text', { x: 600, y: 200, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', style: 'fill:var(--on-accent)', text: 'NORTHGATE BANK' }, bank);
+    el('text', { x: 600, y: 200, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', style: 'fill:var(--on-accent)', text: 'NATIONAL BANK' }, bank);
     el('text', { x: 600, y: 228, 'text-anchor': 'middle', 'font-size': 14, style: 'fill:var(--on-accent)', text: `${n(d.meta.customers)} customers · ${n(d.meta.accounts)} accounts` }, bank);
     el('text', { x: 600, y: 252, 'text-anchor': 'middle', 'font-size': 14, style: 'fill:var(--on-accent)', text: `${n(d.meta.transactions)} transactions a year` }, bank);
     await tween(600, k => bank.setAttribute('opacity', k), tok);
@@ -140,7 +250,7 @@ const ANIM = (() => {
     const s = svg(1200, 470); host.appendChild(s);
     const root = el('g', { opacity: 0 }, s);
     el('rect', { x: 20, y: 185, width: 250, height: 100, rx: 14, style: 'fill:var(--accent)' }, root);
-    ['Why can’t Northgate', 'trust or safely use', 'its numbers?'].forEach((t, i) => el('text', { x: 145, y: 220 + i * 22, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', style: 'fill:var(--on-accent)', text: t.toUpperCase() }, root));
+    ['Why can’t the bank', 'trust or safely use', 'its numbers?'].forEach((t, i) => el('text', { x: 145, y: 220 + i * 22, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', style: 'fill:var(--on-accent)', text: t.toUpperCase() }, root));
     await tween(500, k => root.setAttribute('opacity', k), tok);
     const br = [
       ['ARRIVING', 'is every row in, once?', [['Re-sent file', `${d.landing.duplicates_ignored} rows, ${gbp(d.close.double_counted_pence_without_keys)} double-counted`], ['Late files', `${d.close.wrong_if_published_at_close} of 12 months short at close`]]],
@@ -247,7 +357,7 @@ const ANIM = (() => {
     const t1 = host.querySelector('.ty1'), t2 = host.querySelector('.ty2'), out = host.querySelector('.out');
     const msg = 'Month-end numbers change after we publish, and Finance and Marketing disagree on active customers.';
     for (let i = 0; i <= msg.length; i += 2) { t1.textContent = msg.slice(0, i); if (!await sleep(22, tok)) return; }
-    for (const c of ['Azure', 'Databricks', 'Data Factory', 'Power BI']) { const sp = document.createElement('span'); sp.className = 'chipcol'; sp.textContent = c; t2.appendChild(sp); if (!await sleep(280, tok)) return; }
+    for (const c of ['Azure', 'Databricks', 'Data Factory', 'Power BI']) { const sp = document.createElement('span'); sp.className = 'chipcol'; sp.innerHTML = (typeof TECH !== 'undefined' ? TECH.html(c, 14) : '') + c; t2.appendChild(sp); if (!await sleep(280, tok)) return; }
     for (const [b, p, f] of [['Arriving', 'Late files', 'close gate in Data Factory, hold until complete'], ['Using', 'One word, two numbers', 'two DAX measures, each with an owner']]) {
       const r = document.createElement('div'); r.style.cssText = 'margin-top:10px;opacity:0;transition:opacity .7s';
       r.innerHTML = `<span class="chipcol pii">${b}</span> <b>${p}</b><div class="muted" style="font-size:14px">→ ${f}</div>`;
@@ -280,6 +390,8 @@ const ANIM = (() => {
       el('rect', { width: w, height: 5, rx: 2.5, fill: col }, g);
       el('text', { x: 12, y: 26, class: 'svg-ink', 'font-size': 15, 'font-weight': 800, 'font-family': 'Barlow Condensed, sans-serif', 'letter-spacing': '.02em', text: title.toUpperCase() }, g);
       if (sub) el('text', { x: 12, y: 44, class: 'svg-muted', 'font-size': 11.5, text: sub }, g);
+      const icon = typeof TECH !== 'undefined' && TECH.msFile(title);
+      if (icon) el('image', { href: icon, x: w - 34, y: 12, width: 24, height: 24 }, g);
       const n = { g, x, y, w, h, col, pulse() {
         const r = el('rect', { x: x - 2, y: y - 2, width: w + 4, height: h + 4, rx: 14, fill: 'none', stroke: col, 'stroke-width': 2, opacity: .9 }, Lfx);
         tween(500, k => { r.setAttribute('opacity', .9 * (1 - k)); }, tok).then(() => r.remove());
@@ -353,7 +465,7 @@ const ANIM = (() => {
     beam.remove(); if (!tok.alive) return;
     // Entra ID locks on each consumer
     cons.forEach(c => {
-      const g = el('g', { transform: `translate(${c.x + c.w - 30} ${c.y + 14})`, opacity: 0 }, Lfx);
+      const g = el('g', { transform: `translate(${c.x + c.w - 62} ${c.y + 16})`, opacity: 0 }, Lfx);
       el('rect', { x: 0, y: 8, width: 16, height: 12, rx: 2, fill: C.az }, g);
       el('path', { d: 'M3 8 V5 a5 5 0 0 1 10 0 V8', fill: 'none', stroke: C.az, 'stroke-width': 2 }, g);
       tween(400, k => g.setAttribute('opacity', k), tok);
@@ -638,7 +750,7 @@ const ANIM = (() => {
       const t = r.querySelector('.tools');
       for (const [tool, where] of tools) {
         const c = document.createElement('span'); c.className = 'chipcol'; c.style.cssText = 'opacity:0;transform:scale(.8)';
-        c.innerHTML = `${tool} ${[...where].map(w => `<b title="${W[w]}" style="color:${col[w]}">●</b>`).join('')}`;
+        c.innerHTML = `${typeof TECH !== 'undefined' ? TECH.html(tool, 15) : ''}${tool} ${[...where].map(w => `<b title="${W[w]}" style="color:${col[w]}">●</b>`).join('')}`;
         t.appendChild(c);
         requestAnimationFrame(() => { c.style.opacity = 1; c.style.transform = 'none'; });
         if (!await sleep(70, tok)) { host.querySelectorAll('[style*="opacity:0"], [style*="opacity: 0"]').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); return; }

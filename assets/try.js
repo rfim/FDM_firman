@@ -8,59 +8,97 @@
   const gbp = p => '£' + (p / 100).toLocaleString('en-GB', { maximumFractionDigits: 0 });
 
   // ---------- the MECE tree: three stages of the data's life, three problems each ----------
+  // MECE: every client problem lands in exactly one solution type; the eight types cover data and AI consulting.
   const BRANCHES = [
-    ['arriving', 'Arriving', 'is every row in, once, and on time?'],
-    ['joining', 'Joining', 'does it line up across systems and over time?'],
-    ['using', 'Using', 'is it safe, and does each number mean one thing?'],
+    ['foundation', 'Foundation', 'can we get, keep and trust the data?'],
+    ['value', 'Value', 'what does the business do with it?'],
+    ['change', 'Change', 'what has to change around it?'],
   ];
+  const SOL = {
+    integrate: ['Integrate', 'foundation', 'ingestion, CDC, streaming, contracts', 'Is every row getting in, once and on time?'],
+    store: ['Store', 'foundation', 'warehouse, lake or lakehouse, history', 'Is there one right place for it to live?'],
+    trust: ['Trust', 'foundation', 'quality, matching, privacy, governance', 'Can people trust it and is it safe?'],
+    report: ['Report', 'value', 'BI, semantic layer, metric contracts', 'Do they need to see what happened?'],
+    predict: ['Predict', 'value', 'machine learning, forecasting, scoring', 'Do they need to know what will happen?'],
+    generate: ['Generate', 'value', 'generative AI, RAG, agents', 'Do they need answers in plain language?'],
+    modernise: ['Modernise', 'change', 'migration, cost, performance', 'Is the platform itself holding them back?'],
+    organise: ['Organise', 'change', 'ownership, skills, roadmap', 'Is the organisation the bottleneck?'],
+  };
+  const SOL_ORDER = ['integrate', 'store', 'trust', 'report', 'predict', 'generate', 'modernise', 'organise'];
   const P = {
-    dup: { b: 'arriving', name: 'Rows loaded twice', sym: 'A file is re-sent, or a job re-runs, and totals jump',
+    dup: { s: 'integrate', name: 'Rows loaded twice', sym: 'A file is re-sent, or a job re-runs, and totals jump',
       re: /duplicat|re-?sent|resend|twice|double[- ]?count|re-?run|replay|loaded again/i, weeks: 0.5, val: ['rework', 'No manual clean-up after a re-send; totals stay right'],
       fix: 'Key the landing table on the business key and load with MERGE. A re-sent file then inserts nothing.',
       test: 'Load the same file twice. The row count doesn’t change.',
       ev: d => `In the sample bank: a re-sent file of ${d.landing.resend.rows} rows inserted ${d.landing.resend.inserted}; ${gbp(d.close.double_counted_pence_without_keys)} not double-counted.` },
-    late: { b: 'arriving', name: 'Late or missing files', sym: 'Month-end numbers change after they’re published',
+    late: { s: 'integrate', name: 'Late or missing files', sym: 'Month-end numbers change after they’re published',
       re: /late|missing (file|day)|month[- ]?end|close|incomplete|reconcil|change after|restat|ledger/i, weeks: 1, val: ['risk', 'No month goes out short; Finance is told before, not after'],
       fix: 'Before publishing a period, check one file arrived for every business day and the total reconciles to the ledger. If not, hold it, alert the owner and publish automatically once complete.',
       test: 'Hold back one day’s file. The month is held; when the file lands, it publishes and reconciles.',
       ev: d => `In the sample bank: ${d.close.wrong_if_published_at_close} of 12 months would have gone out short; all 12 now reconcile.` },
-    fresh: { b: 'arriving', name: 'Data arrives too slowly', sym: 'Reports are a day old; the overnight batch overruns',
+    fresh: { s: 'integrate', name: 'Data arrives too slowly', sym: 'Reports are a day old; the overnight batch overruns',
       re: /slow|stale|delay|overnight|24 ?h|yesterday|real[- ]?time|latency|batch window|takes hours|refresh/i, weeks: 2, val: ['usable', 'Decisions on today’s data, not yesterday’s'],
       fix: 'Capture changes from the source database (CDC) into the lakehouse and build models incrementally, instead of reloading everything overnight.',
       test: 'Change a row at the source. It shows in the report within minutes.',
       ev: () => 'Real result, same approach: at Lifepal, reporting went from 24 hours to under 5 minutes with Kafka + Debezium CDC.' },
-    identity: { b: 'joining', name: 'Same customer, different records', sym: '“SMITH, John” in one system, “john smith” in another',
+    identity: { s: 'trust', name: 'Same customer, different records', sym: '“SMITH, John” in one system, “john smith” in another',
       re: /match|spelling|same (customer|person|policyholder|client|patient|member)|appears? different|two systems|single (customer )?view|360|crm|entity|golden record|mdm|don.?t join|can.?t join|dedup.*customer/i, weeks: 2, val: ['usable', 'One view of each customer for service and marketing'],
       fix: 'Normalise names, dates and postcodes; match exactly first, then on initial + surname + date of birth + postcode only when one record fits. Ambiguous pairs go to a review queue, never a guess. Measure precision against a hand-checked sample.',
       test: 'Precision and recall on a labelled sample; no customer linked to two people.',
       ev: d => `In the sample bank: a plain join found ${d.matching.naive_exact_join} of ${d.matching.should_match}; the rules link all ${d.matching.matched}, 100% precise.` },
-    history: { b: 'joining', name: 'History overwritten', sym: 'Nobody can say what a record looked like last quarter',
+    history: { s: 'store', name: 'History overwritten', sym: 'Nobody can say what a record looked like last quarter',
       re: /histor|overwrit|as[- ]of|point[- ]in[- ]time|scd|slowly changing|audit|track(ing)? change|previous (address|value)/i, weeks: 1, val: ['risk', 'Answers for auditors and regulators about any past date'],
       fix: 'Keep every version with valid-from and valid-to dates (SCD Type 2), so “as of” questions have one answer.',
       test: 'Pick a customer who moved. The as-of query returns the old address before the move and the new one after.',
       ev: d => `In the sample bank: ${d.history.wrong_if_overwritten} customers would show the wrong address as of ${d.history.asof}; ${d.history.versions} versions kept.` },
-    drift: { b: 'joining', name: 'Sources change without warning', sym: 'A column is renamed upstream and a pipeline breaks or silently goes wrong',
+    drift: { s: 'integrate', name: 'Sources change without warning', sym: 'A column is renamed upstream and a pipeline breaks or silently goes wrong',
       re: /schema|column (rename|change|added|dropped)|upstream change|contract|break(s|ing)? (the )?pipeline|silently/i, weeks: 1, val: ['rework', 'Breaks are caught at the door, not in the board pack'],
       fix: 'Agree a data contract with each source owner (columns, types, keys, freshness). Check it on arrival and quarantine what doesn’t match, with an alert to the owner.',
       test: 'Rename a column in a test file. It’s quarantined and the owner is told; nothing downstream changes.',
       ev: () => 'Real result, same approach: 500+ automated checks in CI at Lifepal; data-trust escalations down 60%.' },
-    pii: { b: 'using', name: 'Personal data where it shouldn’t be', sym: 'Emails and phone numbers sit in reports the whole company reads',
+    pii: { s: 'trust', name: 'Personal data where it shouldn’t be', sym: 'Emails and phone numbers sit in reports the whole company reads',
       re: /pii|personal|gdpr|email|phone|mask|privacy|dpo|sensitive|anonymi|pseudonym|confidential/i, weeks: 1, val: ['risk', 'Lower GDPR exposure; the DPO can sign off'],
       fix: 'Serve a gold layer without raw personal data: district instead of full postcode, a salted hash for joining, masking for the few who need more. Scan for personal-data patterns and fail the run if any get through.',
       test: 'The pattern scan finds 0 personal-data cells in gold; classification shows only expected columns as sensitive.',
       ev: d => `In the sample bank: ${n(d.pii.legacy_pii_cells)} personal-data cells in the shared report; ${d.pii.gold_pii_cells} in gold.` },
-    metric: { b: 'using', name: 'One word, two numbers', sym: 'Finance and Marketing report different “active customers”',
+    metric: { s: 'report', name: 'One word, two numbers', sym: 'Finance and Marketing report different “active customers”',
       re: /definition|disagree|two numbers|different numbers|kpi|metric|single source|semantic|which number|active (customer|user)|conflict/i, weeks: 1, val: ['rework', 'Fewer “which number is right?” meetings'],
       fix: 'Write each metric down as a contract: name, definition, owner and version, in the semantic layer. If two teams need two meanings, publish two named metrics.',
       test: 'Every dashboard tile maps to one contract; the owner signs off a change before it ships.',
       ev: d => `In the sample bank: “active” was ${d.metrics.finance_active} or ${d.metrics.marketing_active}; now two named metrics, one owner each.` },
-    ai: { b: 'using', name: 'AI on data nobody can defend', sym: 'An assistant or model reads raw tables and can’t show its sources',
-      re: /\bai\b|llm|chat ?bot|copilot|rag|gpt|assistant|gen ?ai|openai|hallucin|machine learning|\bml\b/i, weeks: 3, val: ['usable', 'An assistant the business can trust and audit'],
+    ai: { s: 'generate', name: 'AI on data nobody can defend', sym: 'An assistant or model reads raw tables and can’t show its sources',
+      re: /\bai\b|llm|chat ?bot|copilot|\brag\b|gpt|assistant|gen ?ai|openai|hallucin|agent/i, weeks: 3, val: ['usable', 'An assistant the business can trust and audit'],
       fix: 'Put the assistant on governed gold data and approved documents only: redact the question, filter by the user’s access group, cite every source, refuse when the evidence is weak, and evaluate before each release.',
       test: 'A release check: answers questions it should, refuses ones it shouldn’t, never cites a document the user can’t see.',
       ev: () => 'Real result, same approach: a production RAG copilot at Lifepal serving 1,000+ outcomes a day on governed data.' },
+    warehouse: { s: 'store', name: 'No single place for reporting', sym: 'Reports are built from spreadsheets and extracts that never quite match',
+      re: /spreadsheet|excel|extracts?|warehouse|data mart|star schema|reporting database|no single (place|version)|copy.?paste/i, weeks: 2, val: ['rework', 'One place to report from; no more stitching spreadsheets'],
+      fix: 'Model the business as facts and dimensions (a star schema) in one warehouse, loaded by pipelines, with each table owned and tested.',
+      test: 'Last month’s board pack is rebuilt from the warehouse and matches the finance ledger.',
+      ev: () => 'Real result, same approach: at Deloitte, Snowflake and dbt warehouses cut manual processing by 50% across three business units.' },
+    lake: { s: 'store', name: 'Large or messy data with nowhere to go', sym: 'Logs, files, documents or events pile up; the warehouse can’t hold them cheaply',
+      re: /data lake|lakehouse|unstructured|logs?|documents|images|parquet|raw data|big data|terabyte|volume|clickstream|events pile/i, weeks: 2, val: ['usable', 'Keep everything cheaply; use it for analytics and AI later'],
+      fix: 'Land raw data as-is in a lake on cheap storage, in an open table format (Delta or Iceberg), then refine it into curated tables. One copy serves BI, ML and AI.',
+      test: 'A new source lands raw on day one and is queryable as a table without a custom pipeline.',
+      ev: () => 'Real result, same approach: a Databricks and Delta Lake lakehouse at Lifepal, delivered at about $11K a month against a $19K forecast.' },
+    predict: { s: 'predict', name: 'Decisions made on gut feel', sym: 'They want forecasts, churn, fraud or risk scores, not just last month’s numbers',
+      re: /forecast|predict|churn|fraud|risk scor|propensity|recommend(ation)? engine|scoring|machine learning|ml|model drift/i, weeks: 3, val: ['usable', 'Earlier, better decisions: who will churn, what is fraud'],
+      fix: 'Build features on governed gold data, train and track models in MLflow, deploy with monitoring for drift, and retrain on a schedule. Start with one decision that has a clear owner.',
+      test: 'The model beats the current rule on a hold-out period, and drift alerts reach the owner.',
+      ev: () => 'Real result, same approach: ML pipelines for risk and fraud at Lifepal, with drift monitoring and retraining.' },
+    modernise: { s: 'modernise', name: 'Legacy platform, slow and costly', sym: 'Old SSIS, on-premises SQL Server or Hadoop; costs rise and every change takes weeks',
+      re: /legacy|on[- ]?prem|ssis|hadoop|migrat|old (system|platform|stack)|expensive|cost(s|ly)? (rise|too high)|licen[cs]e|end of (life|support)|mainframe|takes weeks/i, weeks: 3, val: ['rework', 'Lower running cost; changes in days, not weeks'],
+      fix: 'Inventory what exists and who uses it, then move one business domain at a time. Run old and new side by side until the numbers reconcile, then switch over and retire the old.',
+      test: 'For each migrated domain, old and new produce the same totals for a full month before switch-over.',
+      ev: () => 'Real result, same approach: a legacy ETL to cloud ELT migration at ATI, 20% cheaper with 30% faster queries.' },
+    organise: { s: 'organise', name: 'Nobody owns the data', sym: 'No clear owners, a skills gap, or no data strategy everyone agrees on',
+      re: /owner|ownership|strategy|skills? gap|training|operating model|culture|literacy|roadmap|nobody (owns|knows)|who is responsible|hire|upskill/i, weeks: 1, val: ['risk', 'Clear owners, so problems get fixed instead of passed around'],
+      fix: 'Name an owner for each data domain and key metric, agree a roadmap tied to business outcomes, and pair the team with a training and mentoring plan so they can run it after handover.',
+      test: 'Every gold table and metric has a named owner; the client’s team ships a change on their own before handover.',
+      ev: () => 'Real result, same approach: at Lifepal, two engineers promoted to Senior and onboarding halved; 100+ learners taught at HACKTIV8.' },
   };
-  const ORDER = ['dup', 'late', 'fresh', 'identity', 'history', 'drift', 'pii', 'metric', 'ai'];
+  const ORDER = ['dup', 'late', 'fresh', 'drift', 'warehouse', 'lake', 'history', 'identity', 'pii', 'metric', 'predict', 'ai', 'modernise', 'organise'];
+  const pillarOf = k => SOL[P[k].s][1];
 
   // ---------- stack ----------
   const STACK = {
@@ -284,6 +322,55 @@ FROM \`silver.customer_current\`;
 -- raw columns carry a policy tag; only the PII reader group can see them`,
     },
   };
+  CODE.warehouse = {
+    spark: `CREATE TABLE gold.dim_customer (customer_key BIGINT, segment STRING, district STRING, valid_from DATE, valid_to DATE);
+CREATE TABLE gold.fact_transaction (date_key INT, customer_key BIGINT, account_key BIGINT, amount DECIMAL(18,2))
+  PARTITIONED BY (date_key);   -- facts: what happened; dimensions: who, what, where, when`,
+    tsql: `CREATE TABLE gold.dim_customer (customer_key int IDENTITY PRIMARY KEY, customer_id varchar(20), segment varchar(30), district varchar(8));
+CREATE TABLE gold.fact_transaction (date_key int, customer_key int REFERENCES gold.dim_customer, amount decimal(18,2))
+  WITH (DISTRIBUTION = HASH(customer_key), CLUSTERED COLUMNSTORE INDEX);   -- Synapse / Fabric Warehouse`,
+    snowflake: `CREATE TABLE gold.dim_customer (customer_key NUMBER AUTOINCREMENT, customer_id STRING, segment STRING, district STRING);
+CREATE TABLE gold.fact_transaction (date_key NUMBER, customer_key NUMBER, amount NUMBER(18,2))
+  CLUSTER BY (date_key);   -- modelled and tested in dbt`,
+    bigquery: `CREATE TABLE gold.dim_customer (customer_key INT64, customer_id STRING, segment STRING, district STRING);
+CREATE TABLE gold.fact_transaction (txn_date DATE, customer_key INT64, amount NUMERIC)
+  PARTITION BY txn_date CLUSTER BY customer_key;`,
+  };
+  CODE.lake = {
+    spark: `# land every new file as-is, then query it as a Delta table (Auto Loader / Fabric)
+(spark.readStream.format("cloudFiles").option("cloudFiles.format", "json")
+  .load("abfss://landing@lake.dfs.core.windows.net/events/")
+  .writeStream.option("checkpointLocation", "/chk/events").toTable("bronze.events"))`,
+    tsql: `-- query raw Parquet in the lake without loading it first (Synapse serverless / Fabric)
+SELECT TOP 100 * FROM OPENROWSET(
+  BULK 'https://lake.dfs.core.windows.net/landing/events/*.parquet', FORMAT = 'PARQUET') AS rows;`,
+    snowflake: `CREATE STAGE landing URL = 's3://lake/landing/' STORAGE_INTEGRATION = lake_int;
+CREATE EXTERNAL TABLE bronze.events WITH LOCATION = @landing/events/ FILE_FORMAT = (TYPE = PARQUET);
+-- or Iceberg tables, so other engines read the same files`,
+    bigquery: `CREATE EXTERNAL TABLE bronze.events
+WITH CONNECTION \`eu.lake\`
+OPTIONS (format = 'PARQUET', uris = ['gs://lake/landing/events/*.parquet']);   -- BigLake`,
+  };
+  const ANY_CODE = {
+    predict: `import mlflow, lightgbm as lgb
+features = spark.table("gold.customer_features").toPandas()          # governed gold data only
+with mlflow.start_run(run_name="churn-v1"):
+    model = lgb.LGBMClassifier().fit(features[X], features["churned"])
+    mlflow.log_metric("auc", auc(model, holdout))
+    mlflow.sklearn.log_model(model, "model", registered_model_name="churn")
+# serve it, monitor drift weekly, retrain when the drift alert fires`,
+    modernise: `-- run old and new side by side; switch a domain over only when this is empty for a month
+SELECT COALESCE(o.month, n.month) AS month, o.total AS legacy, n.total AS new_platform
+FROM legacy.monthly_totals o FULL OUTER JOIN gold.monthly_totals n ON o.month = n.month
+WHERE o.total IS NULL OR n.total IS NULL OR o.total <> n.total;`,
+    organise: `# data products: every domain has an owner, a purpose and a promise
+- name: customer_360
+  owner: Head of Customer Analytics
+  steward: data team, customer domain
+  purpose: one view of each customer for service and marketing
+  freshness: daily by 07:00
+  quality_rules: [one row per customer, no raw personal data]`,
+  };
   const METRIC_CODE = {
     powerbi: `// Owner: Finance · v1.0 · booked a transaction in the last 90 days
 Active Customers (Finance) :=
@@ -362,9 +449,10 @@ if not resp.results:
 
   // build the symptom picker (MECE) and the stack picker
   $('#symptoms').innerHTML = BRANCHES.map(([b, t, q]) => `<fieldset class="branch"><legend><b>${t}</b> <span>${q}</span></legend>` +
-    ORDER.filter(k => P[k].b === b).map(k => `<label class="sym"><input type="checkbox" value="${k}"><span><b>${P[k].name}</b><small>${P[k].sym}</small></span></label>`).join('') + '</fieldset>').join('');
+    SOL_ORDER.filter(x => SOL[x][1] === b).map(x => `<div class="soltype">${SOL[x][0]} <span>· ${SOL[x][2]}</span></div>` +
+      ORDER.filter(k => P[k].s === x).map(k => `<label class="sym"><input type="checkbox" value="${k}"><span><b>${P[k].name}</b><small>${P[k].sym}</small></span></label>`).join('')).join('') + '</fieldset>').join('');
   $('#stack').innerHTML = Object.entries({ cloud: 'Cloud', platform: 'Data platform', orch: 'Orchestration', bi: 'BI', gov: 'Governance' }).map(([k, t]) =>
-    `<div class="pick"><div class="kicker">${t}</div><div class="chips" data-k="${k}">${STACK[k].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div></div>`).join('');
+    `<div class="pick"><div class="kicker">${t}</div><div class="chips" data-k="${k}">${STACK[k].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="false">${typeof TECH !== 'undefined' ? TECH.html(l, 15) : ''}${l}</button>`).join('')}</div></div>`).join('');
 
   const syncChecks = () => $$('#symptoms input').forEach(i => i.checked = state.problems.has(i.value));
   const syncChips = () => $$('#stack .chips').forEach(c => c.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', state.stack[c.dataset.k] === b.dataset.v)));
@@ -413,19 +501,24 @@ if not resp.results:
     const aiCloud = cloud === 'aws' ? 'aws' : cloud === 'gcp' ? 'gcp' : 'azure';
 
     // 1 · diagnosis tree
+    const solsOn = new Set(chosen.map(k => P[k].s));
+    const flow = `<div class="flow">` + SOL_ORDER.map((x, n) => `<div class="fq ${solsOn.has(x) ? 'on' : ''}">
+        <div class="fqn">${n + 1}</div><div class="fqq">${SOL[x][3]}</div><div class="fqa">${solsOn.has(x) ? 'Yes →' : 'No'}</div>
+        <div class="fqs"><b>${SOL[x][0]}</b><span>${SOL[x][2]}</span></div></div>`).join('') + `</div>`;
     const tree = `<div class="tree">` + BRANCHES.map(([b, t, q]) => {
-      const leaves = ORDER.filter(k => P[k].b === b);
+      const leaves = ORDER.filter(k => pillarOf(k) === b);
       const on = leaves.filter(k => state.problems.has(k)).length;
       return `<div class="tb ${on ? 'on' : ''}"><div class="tbh"><b>${t}</b><span>${q}</span><em>${on} of ${leaves.length}</em></div>` +
-        leaves.map(k => `<div class="tl ${state.problems.has(k) ? 'on' : ''}">${P[k].name}</div>`).join('') + `</div>`;
+        SOL_ORDER.filter(x => SOL[x][1] === b).map(x => `<div class="tsol">${SOL[x][0]}</div>` +
+          ORDER.filter(k => P[k].s === x).map(k => `<div class="tl ${state.problems.has(k) ? 'on' : ''}">${P[k].name}</div>`).join('')).join('') + `</div>`;
     }).join('') + `</div>`;
 
     // 2 · fixes
     const fixes = chosen.map((k, i) => {
       const p = P[k];
-      const code = k === 'metric' ? METRIC_CODE[bi] : k === 'ai' ? AI_CODE[aiCloud] : CODE[k][dialect];
-      const lang = k === 'metric' ? { powerbi: 'Power BI DAX', tableau: 'Tableau', looker: 'LookML', dbt: 'dbt semantic layer' }[bi] : k === 'ai' ? 'Python' : DIALECT_NAME[dialect];
-      return `<article class="fix reveal"><div class="fixh"><span class="chip ${p.b === 'arriving' ? 'warn' : p.b === 'joining' ? '' : 'bad'}">${BRANCHES.find(x => x[0] === p.b)[1]}</span><h3>${i + 1}. ${p.name}</h3></div>
+      const code = k === 'metric' ? METRIC_CODE[bi] : k === 'ai' ? AI_CODE[aiCloud] : ANY_CODE[k] || CODE[k][dialect];
+      const lang = k === 'metric' ? { powerbi: 'Power BI DAX', tableau: 'Tableau', looker: 'LookML', dbt: 'dbt semantic layer' }[bi] : k === 'ai' || k === 'predict' ? 'Python' : k === 'modernise' ? 'SQL' : k === 'organise' ? 'YAML' : DIALECT_NAME[dialect];
+      return `<article class="fix reveal"><div class="fixh"><span class="chip ${pillarOf(k) === 'foundation' ? 'warn' : pillarOf(k) === 'value' ? '' : 'bad'}">${SOL[p.s][0]}</span><h3>${i + 1}. ${p.name}</h3></div>
         <div class="fixg"><div><p><b>Fix.</b> ${p.fix}</p><p><b>How you’ll know.</b> ${p.test}</p><p class="ev">${d ? p.ev(d) : ''}</p></div>
         <div><div class="lang">${lang}</div><pre><code>${esc(code)}</code></pre></div></div></article>`;
     }).join('');
@@ -449,21 +542,28 @@ if not resp.results:
       return `<div class="card" style="border-top:4px solid ${c}"><h3 style="color:${c}">${t}</h3>${items.length ? '<ul>' + items.map(x => `<li>${P[x].val[1]}</li>`).join('') + '</ul>' : '<p>Not in scope for these problems.</p>'}</div>`;
     }).join('') + `</div>`;
 
+    // 6 · MVP stack from the periodic table (picks first, then the stack above, then defaults for the cloud)
+    const M = typeof PT !== 'undefined' ? PT.mvp(state.stack, chosen) : null;
+    const mvpHtml = M ? `<div class="mvp">${M.rows.map(r => `<div class="mvp-row">${PT.tile(r.k, r.name)}<div><b>${LAYER_NAMES[r.k]}</b><div class="muted">${r.why}${r.note ? ' · ' + r.note : ''}</div></div><div class="mvp-c">${r.c == null ? '–' : '$' + r.c.toLocaleString('en-US')}</div></div>`).join('')}
+      <div class="mvp-total"><span>About <b>$${M.total.toLocaleString('en-US')}</b> a month in licences and services, for ${M.scaleLabel.replace(/^\w/, c => c.toLowerCase())}. People not included.</span></div></div>` : '';
+
     out.hidden = false;
     out.innerHTML = `
-      <div class="rh reveal"><div class="kicker">1 · Diagnosis</div><h2>${chosen.length} problem${chosen.length > 1 ? 's' : ''}, in ${new Set(chosen.map(k => P[k].b)).size} of the 3 stages</h2>
-        <p class="muted">Every data-trust problem sits in exactly one stage of the data’s life. Fix the earliest stage first: later fixes depend on it.</p></div>
+      <div class="rh reveal"><div class="kicker">1 · Diagnosis</div><h2>${chosen.length} problem${chosen.length > 1 ? 's' : ''} → ${solsOn.size} solution type${solsOn.size > 1 ? 's' : ''}</h2>
+        <p class="muted">Eight questions, in order. Each problem lands in exactly one solution type (mutually exclusive), and the eight cover data and AI consulting (collectively exhaustive). Foundation comes first: value and change depend on it.</p></div>
+      <div class="reveal">${flow}</div>
       <div class="reveal">${tree}</div>
       <div class="rh reveal"><div class="kicker">2 · Recommended architecture</div><h2>On ${esc((STACK.cloud.find(x => x[0] === cloud) || [, 'Azure'])[1])}${arch.keep.length ? ', keeping ' + esc(arch.keep.join(', ')) : ''}</h2>
         <p class="muted">Built on what you already run. No migration for its own sake.</p></div>
-      <div class="tablewrap reveal"><table><tr><th>Layer</th><th>Use</th></tr>${arch.rows.map(([a, b]) => `<tr><td class="k">${a}</td><td>${esc(b)}</td></tr>`).join('')}</table></div>
+      <div class="tablewrap reveal"><table><tr><th>Layer</th><th>Use</th></tr>${arch.rows.map(([a, b]) => `<tr><td class="k">${a}</td><td>${b.split(/ \+ | or | and |, /).map(x => typeof TECH !== 'undefined' ? TECH.html(x, 16) : '').join('')}${esc(b)}</td></tr>`).join('')}</table></div>
       <div class="rh reveal"><div class="kicker">3 · The fixes, in your stack</div><h2>What to build, and how you’ll know it worked</h2></div>
       ${fixes}
       <div class="rh reveal"><div class="kicker">4 · Plan</div><h2>${total} weeks, with a sign-off at the end of each phase</h2></div>
       <div class="reveal">${gantt}</div>
       <div class="rh reveal"><div class="kicker">5 · Value</div><h2>What it’s worth, counted once</h2></div>
       <div class="reveal">${value}</div>
-      <div class="cta reveal"><button class="button b-accent" id="copy" type="button">Copy as a brief</button><button class="button b-light" type="button" onclick="print()">Print / save as PDF</button><a class="button b-light" href="index.html#client">See the full worked example →</a></div>`;
+      ${M ? `<div class="rh reveal"><div class="kicker">6 · Your MVP stack</div><h2>One element per layer, and what it costs</h2><p class="muted">From the periodic table: your picks first, then what you run, then defaults for your cloud. Change the scale or click elements above to refine it. Ballparks from public list prices.</p></div><div class="reveal">${mvpHtml}</div>` : ''}
+      <div class="cta reveal"><button class="button b-accent" id="copy" type="button">Copy as a brief</button><button class="button b-light" type="button" onclick="print()">Print / save as PDF</button><a class="button b-light" href="index.html#cases">See the pre-sales study case →</a></div>`;
     // reveal one block at a time
     const blocks = [...out.querySelectorAll('.reveal')];
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -471,12 +571,19 @@ if not resp.results:
     out.querySelectorAll('.tl.on').forEach((l, i) => { l.classList.remove('lit'); setTimeout(() => l.classList.add('lit'), RM ? 0 : 500 + 260 * i); });
     out.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
     $('#copy').onclick = () => {
-      const md = [`# Data diagnosis`, ``, `## Problems`, ...chosen.map(k => `- **${P[k].name}** (${P[k].b}): ${P[k].fix}`), ``,
+      const md = [`# Data diagnosis`, ``, `## Problems`, ...chosen.map(k => `- **${P[k].name}** (${SOL[P[k].s][0]}): ${P[k].fix}`), ``,
         `## Architecture`, ...arch.rows.map(([a, b]) => `- ${a}: ${b}`), ``, `## Plan: ${total} weeks`, ...plan.map(([t, a, b]) => `- W${Math.floor(a) + 1}–W${Math.ceil(b)}: ${t}`), ``,
-        `## Value`, ...chosen.map(k => `- ${V[P[k].val[0]][0]}: ${P[k].val[1]}`), ``, `Generated at rfim.github.io/FDM_firman/try.html`].join('\n');
+        `## Value`, ...chosen.map(k => `- ${V[P[k].val[0]][0]}: ${P[k].val[1]}`), ``, ...(M ? [`## MVP stack (about $${M.total.toLocaleString('en-US')}/month)`, ...M.rows.map(r => `- ${LAYER_NAMES[r.k]}: ${r.name}${r.c != null ? ` ($${r.c.toLocaleString('en-US')}/month)` : ''}`), ``] : []), `Generated at rfim.github.io/FDM_firman/try.html`].join('\n');
       navigator.clipboard.writeText(md).then(() => { $('#copy').textContent = 'Copied ✓'; }, () => { $('#copy').textContent = 'Copy failed'; });
     };
   }
+
+  // interface for the periodic table (assets/ptable.js)
+  window.TRY = {
+    setStack(k, v) { state.stack[k] = v; syncChips(); },
+    hasResult: () => !$('#result').hidden && state.problems.size > 0,
+    render: () => render(),
+  };
 
   // ---------- check your own CSV, in the browser ----------
   function parseCSV(text) {

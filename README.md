@@ -4,22 +4,31 @@ An independent Data & AI consulting portfolio by R. Firman Insan Muhammad (Vim),
 
 **Live site:** https://rfim.github.io/FDM_firman/ · **The engagement:** [engagement.html](https://rfim.github.io/FDM_firman/engagement.html) · **The run, step by step:** [pipeline.html](https://rfim.github.io/FDM_firman/pipeline.html) · **Governed AI:** [ai.html](https://rfim.github.io/FDM_firman/ai.html) · **Try it on your problem:** [try.html](https://rfim.github.io/FDM_firman/try.html) · **The paper:** [paper.html](https://rfim.github.io/FDM_firman/paper.html) · **CV:** [cv.html](https://rfim.github.io/FDM_firman/cv.html)
 
-A consultant joins a bank's data team on Monday. This repo plays out one engagement at **Northgate Bank**, a fictional UK retail bank, on synthetic data: what the client hands over, the six problems hiding in it, the pipeline that fixes them, and the 12 weeks around it. Every number on the site comes from the last run of the code here.
+The deck follows the three parts of the role: **MVP and pre-sales**, **managing the team**, and **working on site with the client**. Part 1 includes a pre-sales study case: a national bank, built from my fintech and insurtech work, on synthetic data so every step and number can be shown. Every number in the study case comes from the last run of the code here.
 
 ## How the deck is told
 
-Consulting order, answer first: slide 1 is the executive summary (situation, complication, recommendation, value, plan), then the slides follow the same line:
+1. **Introduction**, then an **agenda** of the three parts
+2. **Part 1 · MVP and pre-sales**
+   - **Assess**: a MECE map of data and AI consulting. Eight questions in three pillars (Foundation: Integrate, Store, Trust · Value: Report, Predict, Generate · Change: Modernise, Organise). Each problem lands in exactly one solution type.
+   - **Solution**: the MVP generator (below)
+   - **Study case**: the bank, its problems, objectives, a recommendation on Microsoft Azure, how it works, value, evidence, governed AI and a 12-week plan
+3. **Part 2 · Managing the team**: mentoring, hiring, growing people (Lifepal, HACKTIV8, Kelas Semanggi)
+4. **Part 3 · On site with the client**: where (Astra, ATI, Deloitte, Lifepal; private sector, and what carries over to public sector) and how (version control and review, CI quality gates, data contracts, monitoring, post-mortems, handover)
+5. **Credentials**: the same design process at Lifepal and at a national bank at Deloitte (CV facts only), results, tech stack with brand icons, the role line by line, contact
 
-1. **Situation**: the client, its sources and what each stakeholder needs
-2. **Complication**: a MECE issue tree. Every problem sits in one of three stages of the data's life (arriving, joining, using), with the evidence from the run
-3. **Objectives**: five measures agreed with the client, with the result
-4. **Recommendation**: one governed platform on Microsoft Azure
-5. **How it works**, **Value** (a MECE value tree: less risk, less rework, more usable customers), **Evidence**, **Governed AI**, **Plan**
-6. **Try it**, then the **design process** run twice, at Lifepal (real) and at Northgate (the example), and **credentials**
+## The MVP generator
 
-## Try it on your own problem
+[`try.html`](https://rfim.github.io/FDM_firman/try.html): a prospect describes the problem and picks their stack, or builds it from the **periodic table of data tech** (129 tools in 9 layers, from my [Nexus Decision Atlas](https://github.com/rfim/nexus-decision-atlas)). It returns:
 
-[`try.html`](https://rfim.github.io/FDM_firman/try.html): describe what's going wrong and pick your stack (cloud, platform, orchestration, BI, governance). It returns the diagnosis on the same MECE tree, an architecture on your cloud that keeps what you already run, the fix for each problem with code in your dialect (Spark SQL on Delta, T-SQL, Snowflake, BigQuery; DAX, Tableau, LookML or dbt for metrics), a tailored plan and the value. You can also paste a CSV to check it for duplicate keys, missing days, personal data and name variants. Everything runs in the browser; nothing is uploaded.
+1. the diagnosis: the eight-question flowchart and the MECE tree
+2. an architecture on their cloud that keeps what they already run
+3. the fix for each problem, with code in their dialect (Spark SQL on Delta, T-SQL, Snowflake, BigQuery; DAX, Tableau, LookML or dbt for metrics; Python, SQL or YAML where the dialect doesn't matter)
+4. a plan sized to the fixes
+5. the value (less risk, less rework, more usable data)
+6. an **MVP stack**: one element per layer, with a monthly cost at small, medium or large scale
+
+A pasted CSV can be checked in the browser for duplicate keys, missing days, personal data and name variants. Nothing is uploaded.
 
 ## How the site works
 
@@ -62,7 +71,9 @@ The engine is SQLite so it runs anywhere.
 ## What's real
 
 - **Real:** my Lifepal and Deloitte outcomes (from my CV), and all the code here, which runs end to end.
-- **Synthetic:** Northgate Bank, its customers, accounts, transactions and policy documents.
+- **Synthetic:** the study-case bank, its customers, accounts, transactions and policy documents.
 - **The AI page** runs retrieval in the browser (TF-IDF and cosine similarity) with access filtering, PII redaction, citations and refusal. No LLM is called; the answer is the retrieved passage.
+
+Brand icons: Microsoft's official Azure architecture icons, and [Simple Icons](https://simpleicons.org) (CC0). Trademarks belong to their owners and are used only to name the tools.
 
 This is an independent application. It is not affiliated with or endorsed by FDM Group.
