@@ -46,6 +46,23 @@
   .gw { display: grid; grid-template-columns: repeat(var(--weeks), 1fr); font: 600 11px var(--mono); color: var(--muted); } .gw span { text-align: center; }
   b.bad { color: var(--bad); }
 
+
+  /* symptom picker, tidy */
+  .mece { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .branch { border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 8px; margin: 0; background: var(--surface); min-width: 0; }
+  .bh { padding-bottom: 10px; margin-bottom: 4px; border-bottom: 2px solid var(--accent); }
+  .bh b { display: block; font: 800 24px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+  .bh span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+  .soltype { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 14px 2px 2px; }
+  .soltype b { font: 800 16px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--accent); }
+  .soltype span { font: 500 12.5px/1.3 Inter, sans-serif; color: var(--muted); }
+  .sym { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 8px; margin: 0 -6px; border-radius: 10px; cursor: pointer; border: 0 !important; }
+  .sym:hover { background: var(--surface2); }
+  .sym input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent); }
+  .sym .st b { display: block; font-size: 15px; line-height: 1.3; font-weight: 700; }
+  .sym .st small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .sym:has(input:checked) { background: var(--accent-soft); }
+  @media (max-width: 760px) { .mece { grid-template-columns: minmax(0, 1fr); } }
   /* MECE solution framework */
   .soltype { font: 800 15px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--accent); margin: 10px 4px 0; }
   .soltype span { font: 500 12px Inter, sans-serif; text-transform: none; letter-spacing: 0; color: var(--muted); }
@@ -161,7 +178,7 @@
 <script src="assets/common.js?v=2"></script>
 <script src="assets/icons.js?v=1"></script>
 <script src="assets/ptable-data.js?v=1"></script>
-<script src="assets/try.js?v=6"></script>
+<script src="assets/try.js?v=7"></script>
 <script src="assets/ptable.js?v=2"></script>
 </body>
 </html>

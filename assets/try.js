@@ -448,9 +448,9 @@ if not resp.results:
   NX.load().then(d => { DATA = d; }).catch(() => {});
 
   // build the symptom picker (MECE) and the stack picker
-  $('#symptoms').innerHTML = BRANCHES.map(([b, t, q]) => `<fieldset class="branch"><legend><b>${t}</b> <span>${q}</span></legend>` +
-    SOL_ORDER.filter(x => SOL[x][1] === b).map(x => `<div class="soltype">${SOL[x][0]} <span>· ${SOL[x][2]}</span></div>` +
-      ORDER.filter(k => P[k].s === x).map(k => `<label class="sym"><input type="checkbox" value="${k}"><span><b>${P[k].name}</b><small>${P[k].sym}</small></span></label>`).join('')).join('') + '</fieldset>').join('');
+  $('#symptoms').innerHTML = BRANCHES.map(([b, t, q]) => `<div class="branch"><div class="bh"><b>${t}</b><span>${q}</span></div>` +
+    SOL_ORDER.filter(x => SOL[x][1] === b).map(x => `<div class="soltype"><b>${SOL[x][0]}</b><span>${SOL[x][2]}</span></div>` +
+      ORDER.filter(k => P[k].s === x).map(k => `<label class="sym"><input type="checkbox" value="${k}"><span class="st"><b>${P[k].name}</b><small>${P[k].sym}</small></span></label>`).join('')).join('') + '</div>').join('');
   $('#stack').innerHTML = Object.entries({ cloud: 'Cloud', platform: 'Data platform', orch: 'Orchestration', bi: 'BI', gov: 'Governance' }).map(([k, t]) =>
     `<div class="pick"><div class="kicker">${t}</div><div class="chips" data-k="${k}">${STACK[k].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="false">${typeof TECH !== 'undefined' ? TECH.html(l, 15) : ''}${l}</button>`).join('')}</div></div>`).join('');
 
