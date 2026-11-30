@@ -130,6 +130,7 @@ const ANIM = (() => {
         </div>
         <div class="ld-photo rise">
           <img src="assets/vim.jpg" alt="R. Firman Insan Muhammad (Vim)">
+          <div class="ld-name"><b>R. Firman Insan Muhammad</b><span>Vim · London</span></div>
           <div class="ld-stats">
             <div class="ld-stat pop"><div class="ld-n"><span class="cv" data-v="10" data-s="+">0+</span></div><div class="ld-l">years in data</div><div class="ld-pill">↑ Deloitte · Lifepal</div></div>
             <div class="ld-stat pop"><div class="ld-n"><span class="cv" data-v="100" data-s="+">0+</span></div><div class="ld-l">learners taught</div><div class="ld-pill">↑ 2 engineers promoted</div></div>

@@ -353,3 +353,12 @@ body.deck-page .hstrip .canvas :is(a, button) { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .ld-track { animation: none; } .ld-stat { opacity: 1; transform: none; } }
 .canvas.portrait .ld-h { font-size: 40px; } .canvas.portrait .ld-tile { width: 44px; height: 38px; font-size: 22px; }
 .canvas.portrait .ld-row { grid-template-columns: minmax(0, 1fr); } .canvas.portrait .ld-photo { min-height: 360px; }
+/* photo as a circle portrait */
+.ld-photo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px 14px 14px;
+  background: radial-gradient(circle at 50% 34%, rgba(197,255,0,.28), transparent 62%), var(--surface2); }
+.ld-photo img { position: static; inset: auto; width: 196px; height: 196px; border-radius: 50%; object-fit: cover; object-position: 50% 40%;
+  border: 6px solid var(--surface); box-shadow: 0 0 0 3px var(--mint), 0 14px 34px rgba(0,0,0,.25); }
+.ld-name { text-align: center; line-height: 1.2; } .ld-name b { display: block; font: 800 18px Inter, sans-serif; color: var(--ink); } .ld-name span { font-size: 13px; color: var(--muted); }
+.ld-stats { position: static; width: 100%; }
+.ld-stat { border: 1px solid var(--line); }
+.canvas.portrait .ld-photo { min-height: 0; }
