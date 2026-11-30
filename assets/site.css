@@ -317,3 +317,39 @@ body.deck-page .hstrip .canvas :is(a, button) { cursor: pointer; }
 .canvas.portrait .hi-year { margin: 0; width: 44px; flex: none; }
 .canvas.portrait .hi-card { min-height: 0; padding: 10px 12px; align-items: flex-start; }
 .canvas.portrait .hi-stats { gap: 8px; } .canvas.portrait .hi-tag { grid-column: 1 / -1; justify-self: start; }
+
+/* landing slide (slide 1) */
+.ld-kick { display: flex; justify-content: center; gap: 8px; font: 600 13px Inter, sans-serif; letter-spacing: .04em; color: var(--muted); }
+.ld-kick span { color: var(--accent); font-weight: 800; }
+.ld-kick.light { justify-content: flex-start; color: #b3b6ad; } .ld-kick.light span { color: var(--mint); }
+.ld-h { text-align: center; font: 800 58px/1.02 Inter, sans-serif; letter-spacing: -.035em; text-transform: none; margin: 8px 0 10px; color: var(--ink); }
+.ld-g { color: color-mix(in srgb, var(--ink) 38%, transparent); }
+.ld-tile { display: inline-grid; place-items: center; width: 60px; height: 52px; border-radius: 12px; background: var(--mint); color: #141414; font-size: 30px; vertical-align: 2px; transform: rotate(-4deg); }
+.ld-sub { text-align: center; max-width: 64ch; margin: 0 auto 18px; font-size: 16px; color: var(--muted); line-height: 1.5; }
+.ld-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; }
+.ld-dark { background: #1e1e1e; color: #f4f4f0; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; min-height: 330px; }
+.ld-dh { font: 800 44px/1.02 Inter, sans-serif; letter-spacing: -.03em; margin: 10px 0; }
+.ld-dark .ld-g { color: #8d8f88; }
+.ld-dark p { font-size: 14.5px; line-height: 1.5; color: #c9cbc3; margin: 0 0 14px; max-width: 52ch; }
+.ld-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.ld-btn { font: 600 13.5px Inter, sans-serif; padding: 8px 14px; border-radius: 999px; background: #fff; color: #141414; text-decoration: none; }
+.ld-btn.lime { background: var(--mint); }
+.ld-mini { margin-top: auto; display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,.22); text-decoration: none; color: #f4f4f0; }
+.ld-mlogo { flex: none; width: 74px; height: 56px; border-radius: 10px; background: #fff; display: grid; place-items: center; }
+.ld-mlogo img { width: 58px; height: auto; }
+.ld-mini b { display: block; font-size: 15px; font-weight: 600; } .ld-mini em { font-style: normal; font-size: 12.5px; color: var(--mint); font-weight: 600; }
+.ld-photo { position: relative; border-radius: 20px; overflow: hidden; min-height: 330px; background: #ddd; }
+.ld-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+.ld-stats { position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ld-stat { background: #fff; color: #141414; border-radius: 14px; padding: 10px 12px; opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .7s, transform .7s; }
+.ld-stat.in { opacity: 1; transform: none; }
+.ld-n { font: 800 28px/1 Inter, sans-serif; letter-spacing: -.02em; } .ld-n span::after { content: ""; }
+.ld-l { font-size: 12px; color: #5d6058; margin-top: 2px; }
+.ld-pill { display: inline-block; margin-top: 6px; font-size: 11.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid #dfe0d8; color: #3d3f39; }
+.ld-marquee { margin-top: 14px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ld-track { display: flex; gap: 28px; width: max-content; animation: ld-scroll 38s linear infinite; }
+.ld-tool { display: inline-flex; align-items: center; gap: 2px; font: 700 15px Inter, sans-serif; color: var(--muted); white-space: nowrap; }
+@keyframes ld-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ld-track { animation: none; } .ld-stat { opacity: 1; transform: none; } }
+.canvas.portrait .ld-h { font-size: 40px; } .canvas.portrait .ld-tile { width: 44px; height: 38px; font-size: 22px; }
+.canvas.portrait .ld-row { grid-template-columns: minmax(0, 1fr); } .canvas.portrait .ld-photo { min-height: 360px; }

@@ -110,6 +110,39 @@ const ANIM = (() => {
   };
   const count = async (els, tok) => { for (const e of els) { const v = +e.dataset.v; if (!await tween(800, k => e.textContent = Math.round(v * k) + (e.dataset.s || ''), tok)) { els.forEach(x => x.textContent = x.dataset.v + (x.dataset.s || '')); return; } } };
 
+  // Landing: headline, an about card and a photo card with two numbers, then a strip of names and tools
+  reg.landing = async (host, d, tok) => {
+    host.parentElement.classList.add('bare');
+    const ic = n => typeof TECH !== 'undefined' ? TECH.html(n, 18) : '';
+    const strip = ['Azure Databricks', 'Azure Data Factory', 'Power BI', 'Snowflake', 'Apache Spark', 'Apache Kafka', 'dbt', 'Python', 'Azure OpenAI', 'Apache Airflow']
+      .map(n => `<span class="ld-tool">${ic(n)}${n.replace(/^Azure (?=Databricks|Data Factory)/, '').replace('Apache ', '')}</span>`).join('');
+    host.innerHTML = `
+      <div class="ld-kick rise"><span>↳</span> Hi, I'm Vim · Senior Consultant, Data &amp; AI</div>
+      <h1 class="ld-h rise">Your next data &amp; AI <span class="ld-tile">↳</span> decision<br><span class="ld-g">starts with the real problem</span></h1>
+      <p class="ld-sub rise">I'm a data and AI consultant in London. For ten years I've brought data together from different places, shaped it around what the business needs, and made it trustworthy enough to run AI on.</p>
+      <div class="ld-row">
+        <div class="ld-dark rise">
+          <div class="ld-kick light"><span>↳</span> About me</div>
+          <div class="ld-dh">Data first.<br><span class="ld-g">Then AI.</span></div>
+          <p>Two years at Deloitte with financial services clients, then four leading data at Lifepal, an insurtech. I like solving the messy part: why the numbers don't match, and how to make them something the business can decide with.</p>
+          <div class="ld-btns"><a class="ld-btn lime" href="cv.html">See my CV ↳</a><a class="ld-btn" href="#agenda">How I'd do the role ↳</a></div>
+          <a class="ld-mini" href="#built"><span class="ld-mlogo"><img src="assets/lifepal.png" alt="Lifepal"></span><span><b>Reporting from 24 hours to under 5 minutes</b><em>See details ↳</em></span></a>
+        </div>
+        <div class="ld-photo rise">
+          <img src="assets/vim.jpg" alt="R. Firman Insan Muhammad (Vim)">
+          <div class="ld-stats">
+            <div class="ld-stat pop"><div class="ld-n"><span class="cv" data-v="10" data-s="+">0+</span></div><div class="ld-l">years in data</div><div class="ld-pill">↑ Deloitte · Lifepal</div></div>
+            <div class="ld-stat pop"><div class="ld-n"><span class="cv" data-v="100" data-s="+">0+</span></div><div class="ld-l">learners taught</div><div class="ld-pill">↑ 2 engineers promoted</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ld-marquee rise" aria-label="Tools I use"><div class="ld-track">${strip}${strip}</div></div>`;
+    const steps = [...host.querySelectorAll('.rise')];
+    for (const e of steps) { e.classList.add('in'); if (!await sleep(260, tok)) { steps.forEach(x => x.classList.add('in')); break; } }
+    host.querySelectorAll('.pop').forEach((e, i) => setTimeout(() => e.classList.add('in'), RM ? 0 : 250 * i));
+    await count([...host.querySelectorAll('.cv')], tok);
+  };
+
   // Introduction: one sentence, the journey so far (with logos), four numbers
   reg.hello = async (host, d, tok) => {
     host.parentElement.classList.add('bare');
