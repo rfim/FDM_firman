@@ -110,6 +110,44 @@ const ANIM = (() => {
   };
   const count = async (els, tok) => { for (const e of els) { const v = +e.dataset.v; if (!await tween(800, k => e.textContent = Math.round(v * k) + (e.dataset.s || ''), tok)) { els.forEach(x => x.textContent = x.dataset.v + (x.dataset.s || '')); return; } } };
 
+  // Introduction: one sentence, the journey so far (with logos), four numbers
+  reg.hello = async (host, d, tok) => {
+    host.parentElement.classList.add('bare');
+    host.innerHTML = `
+      <p class="hi-lede rise">I bring data together from different places, shape it around what the business needs, and keep making it better. Lately that means data platforms, governance, and AI that people can actually trust.</p>
+      <div class="hi-path">
+        <svg class="hi-line" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="4" x2="1000" y2="4" /></svg>
+        ${[
+          ['2016', 'Astra', 'Software engineer', 'Python pipelines and SQL models', ''],
+          ['2019', 'ATI', 'Data consultant', 'Legacy ETL to cloud ELT', ''],
+          ['2020', 'Deloitte', 'Data consultant', 'Financial services clients, incl. a national bank', 'assets/deloitte.png'],
+          ['2022', 'Lifepal', 'Lead data engineer', 'Leading data at an insurtech', 'assets/lifepal.png'],
+          ['next', 'FDM', 'Senior consultant, Data & AI', 'Hopefully', 'assets/fdm-logo.svg'],
+        ].map(([y, org, role, what, logo], i) => `<div class="hi-stop rise${i === 4 ? ' next' : ''}">
+            <div class="hi-dot"></div><div class="hi-year">${y}</div>
+            <div class="hi-card">${logo ? `<span class="hi-logo${i === 4 ? ' dark' : ''}"><img src="${logo}" alt="${org}"></span>` : `<span class="hi-org">${org}</span>`}
+              <b>${role}</b><span>${what}</span></div></div>`).join('')}
+      </div>
+      <div class="hi-stats">
+        ${[[10, '+', 'years in data'], [null, '24h → 5m', 'reporting at Lifepal'], [2, '', 'engineers promoted to Senior'], [100, '+', 'learners taught since 2019']]
+          .map(([v, s, l]) => `<div class="hi-stat rise"><div class="hi-n">${v === null ? s : `<span class="cv" data-v="${v}" data-s="${s}">0${s}</span>`}</div><div class="hi-l">${l}</div></div>`).join('')}
+        <div class="hi-tag rise">London · UK right to work</div>
+      </div>`;
+    const lede = host.querySelector('.hi-lede'), stops = [...host.querySelectorAll('.hi-stop')], stats = [...host.querySelectorAll('.hi-stat, .hi-tag')];
+    const line = host.querySelector('.hi-line line');
+    lede.classList.add('in');
+    if (!await sleep(500, tok)) return show();
+    line.style.strokeDasharray = 1000; line.style.strokeDashoffset = 1000;
+    for (let i = 0; i < stops.length; i++) {
+      tween(450, k => line.style.strokeDashoffset = 1000 - (i + k) * 250, tok);
+      stops[i].classList.add('in');
+      if (!await sleep(520, tok)) return show();
+    }
+    for (const s of stats) { s.classList.add('in'); if (!await sleep(220, tok)) return show(); }
+    await count([...host.querySelectorAll('.cv')], tok);
+    function show() { [lede, ...stops, ...stats].forEach(e => e.classList.add('in')); line.style.strokeDashoffset = 0; host.querySelectorAll('.cv').forEach(e => e.textContent = e.dataset.v + (e.dataset.s || '')); }
+  };
+
   // Agenda: the three parts of the role
   reg.agenda = async (host, d, tok) => {
     const P = [['1', 'MVP and pre-sales', ['Assess the client’s problem (a MECE map)', 'Generate the solution and an MVP', 'A worked study case: a national bank'], '#assess', 'var(--accent)'],

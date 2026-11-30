@@ -284,3 +284,36 @@ body.deck-page .hstrip .canvas :is(a, button) { cursor: pointer; }
 .rise { opacity: 0; transform: translateY(16px); transition: opacity .8s, transform .8s; }
 .rise.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rise { opacity: 1; transform: none; } }
+
+/* introduction slide */
+.anim.bare { background: transparent !important; border: 0 !important; padding: 0 0 34px !important; }
+.hi-lede { font-size: 24px; line-height: 1.45; max-width: 60ch; margin: 0 0 22px; color: var(--navy-muted); }
+.hi-path { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.hi-line { position: absolute; left: 6%; right: 6%; top: 9px; width: 88%; height: 8px; overflow: visible; }
+.hi-line line { stroke: var(--mint); stroke-width: 3; stroke-linecap: round; }
+.hi-stop { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hi-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--mint); border: 4px solid var(--navy); box-shadow: 0 0 0 2px var(--mint); z-index: 1; }
+.hi-stop.next .hi-dot { background: var(--navy); }
+.hi-year { font: 700 14px var(--mono); color: var(--navy-muted); margin: 8px 0 8px; }
+.hi-card { width: 100%; min-height: 150px; border-radius: 16px; padding: 14px 12px; background: rgba(255,255,255,.06); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.hi-stop.next .hi-card { border: 2px dashed rgba(197,255,0,.55); background: transparent; }
+.hi-card b { color: var(--navy-ink); font-size: 16px; line-height: 1.25; }
+.hi-card span:not(.hi-logo):not(.hi-org) { color: var(--navy-muted); font-size: 14px; line-height: 1.35; }
+.hi-org { font: 800 26px/1 var(--display); text-transform: uppercase; color: var(--navy-ink); height: 34px; display: flex; align-items: center; }
+.hi-logo { height: 34px; padding: 0 10px; border-radius: 8px; background: #fff; display: inline-flex; align-items: center; }
+.hi-logo img { height: 20px; width: auto; display: block; }
+.hi-logo.dark { background: transparent; padding: 0; } .hi-logo.dark img { height: 28px; }
+.hi-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; align-items: stretch; }
+.hi-stat { border-radius: 14px; padding: 12px 14px; background: rgba(197,255,0,.08); }
+.hi-n { font: 800 40px/1 var(--display); color: var(--mint); }
+.hi-l { font-size: 14px; color: var(--navy-muted); margin-top: 4px; }
+.hi-tag { align-self: center; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); color: var(--navy-ink); font-weight: 600; font-size: 15px; white-space: nowrap; }
+.canvas.portrait .hi-path { grid-template-columns: 1fr; } .canvas.portrait .hi-line { display: none; }
+.canvas.portrait .hi-stats { grid-template-columns: 1fr 1fr; }
+.canvas.portrait .hi-lede { font-size: 20px; margin-bottom: 14px; }
+.canvas.portrait .hi-path { gap: 8px; margin-bottom: 14px; }
+.canvas.portrait .hi-stop { flex-direction: row; align-items: center; gap: 10px; text-align: left; }
+.canvas.portrait .hi-dot { flex: none; }
+.canvas.portrait .hi-year { margin: 0; width: 44px; flex: none; }
+.canvas.portrait .hi-card { min-height: 0; padding: 10px 12px; align-items: flex-start; }
+.canvas.portrait .hi-stats { gap: 8px; } .canvas.portrait .hi-tag { grid-column: 1 / -1; justify-self: start; }
