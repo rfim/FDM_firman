@@ -11,7 +11,7 @@
   shell.innerHTML = `<button class="arrow" data-step="-1" aria-label="Previous slide">←</button>` +
     slides.map((s, i) => `<button role="tab" data-go="${i}"><b>${i + 1}</b>${s.dataset.title || s.id}</button>`).join('') +
     `<button class="arrow" data-step="1" aria-label="Next slide">→</button><span class="count" aria-live="polite"></span>` +
-    `<span class="zoom" role="group" aria-label="Zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="0" class="zl" aria-label="Fit to window">Fit</button><button data-zoom="1" aria-label="Zoom in">+</button><button data-fs aria-label="Full screen (F)" title="Full screen (F)">⛶</button><button data-notes-toggle aria-pressed="false" title="Speaker notes (N)">Notes</button></span>`;
+    `<span class="zoom" role="group" aria-label="Zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="0" class="zl" aria-label="Fit to window">Fit</button><button data-zoom="1" aria-label="Zoom in">+</button><button data-fs aria-label="Full screen (F)" title="Full screen (F)">⛶</button><button data-notes-toggle aria-pressed="false" title="Speaker notes (N)">Notes</button>${strip.dataset.voice ? '<button data-voice-toggle aria-pressed="false" title="Voice-over (V): plays each slide and moves on">▶ Voice</button>' : ''}</span>`;
   const pills = [...shell.querySelectorAll('[data-go]')], count = shell.querySelector('.count'), zl = shell.querySelector('.zl');
   const NXT = s => s.dataset.title || s.id;
   const pad2 = n => String(n).padStart(2, '0');
@@ -105,6 +105,7 @@
     if (typeof ANIM !== "undefined") { slides.forEach((s, k) => k !== i && ANIM.stop(s)); ANIM.play(slides[i]); }
     history.replaceState(null, '', '#' + slides[i].id);
     syncArrows();
+    if (typeof playVoice === 'function') playVoice(i);
   }
   let lock = null;
   const leftOf = i => slides[i].offsetLeft - strip.offsetLeft;
@@ -125,6 +126,26 @@
   const fullscreen = () => isFS() ? document.exitFullscreen() : strip.requestFullscreen && strip.requestFullscreen().catch(() => {});
   document.addEventListener('fullscreenchange', () => { requestAnimationFrame(() => { sizeAll(); strip.scrollTo({ left: leftOf(cur), behavior: 'instant' }); }); });
 
+  // voice-over: one clip per slide in data-voice (e.g. assets/voice/intro.mp3); plays on arrival, moves on when it ends
+  const VOICE = strip.dataset.voice || '';
+  const audio = new Audio(); audio.preload = 'auto';
+  let voiceOn = false, voiceNext = null;
+  const voiceBtn = () => shell.querySelector('[data-voice-toggle]');
+  function playVoice(i) {
+    clearTimeout(voiceNext); audio.pause();
+    if (!voiceOn || !VOICE) return;
+    audio.src = VOICE + slides[i].id + '.mp3'; audio.currentTime = 0;
+    audio.play().catch(() => {});
+  }
+  audio.addEventListener('ended', () => { if (voiceOn && cur < slides.length - 1) voiceNext = setTimeout(() => go(cur + 1, false), 1200); });
+  audio.addEventListener('error', () => { const b = voiceBtn(); if (b && voiceOn) b.title = 'No voice-over for this slide yet'; });
+  audio.addEventListener('playing', () => { const b = voiceBtn(); if (b) b.title = 'Voice-over (V): plays each slide and moves on'; });
+  function toggleVoice(on) {
+    voiceOn = on ?? !voiceOn;
+    const b = voiceBtn(); if (b) { b.setAttribute('aria-pressed', voiceOn); b.textContent = voiceOn ? '❚❚ Voice' : '▶ Voice'; }
+    if (voiceOn) playVoice(cur); else { clearTimeout(voiceNext); audio.pause(); }
+  }
+
   // one-screen extras: side arrows, a notes panel, click or Space to go on
   const notesBtn = shell.querySelector('[data-notes-toggle]');
   const toggleNotes = on => {
@@ -142,6 +163,7 @@
 
   document.addEventListener('click', e => {
     if (e.target.closest('[data-notes-toggle]')) return toggleNotes();
+    if (e.target.closest('[data-voice-toggle]')) return toggleVoice();
     if (DECK && e.target.closest('.hstrip .canvas') && !e.target.closest('a, button, input, textarea, select, summary, label, pre, table, .replay')
         && !getSelection().toString()) return go(cur + 1);
     if (e.target.closest('[data-fs]')) return fullscreen();
@@ -162,6 +184,7 @@
     else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); fullscreen(); }
     else if (DECK && e.key === ' ' && !e.target.closest('button, a')) { e.preventDefault(); go(cur + (e.shiftKey ? -1 : 1), false); }
     else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); toggleNotes(); }
+    else if ((e.key === 'v' || e.key === 'V') && VOICE) { e.preventDefault(); toggleVoice(); }
     else if (e.key === 'Escape' && document.body.classList.contains('show-notes')) toggleNotes(false);
     else if (e.key === '+' || e.key === '=') { e.preventDefault(); setZoom(1); }
     else if (e.key === '-' || e.key === '_') { e.preventDefault(); setZoom(-1); }

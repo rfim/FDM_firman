@@ -17,6 +17,10 @@ The deck follows the three parts of the role: **MVP and pre-sales**, **managing 
 4. **Part 3 · On site with the client**: where (Astra, ATI, Deloitte, Lifepal; private sector, and what carries over to public sector) and how (version control and review, CI quality gates, data contracts, monitoring, post-mortems, handover)
 5. **Credentials**: the same design process at Lifepal and at a national bank at Deloitte (CV facts only), results, tech stack with brand icons, the role line by line, contact
 
+## Voice-over
+
+Press **V** (or **▶ Voice**) in the deck to play a voice-over clip for each slide; when a clip ends, the deck moves on. Clips live in `assets/voice/` as `<slide id>.mp3`; the script, with file names, is in [`voiceover/script.md`](voiceover/script.md). A slide without a clip stays silent.
+
 ## The MVP generator
 
 [`try.html`](https://rfim.github.io/FDM_firman/try.html): a prospect describes the problem and picks their stack, or builds it from the **periodic table of data tech** (129 tools in 9 layers, from my [Nexus Decision Atlas](https://github.com/rfim/nexus-decision-atlas)). It returns:
