@@ -39,7 +39,7 @@
     if (longP.length) notes.append(...longP);
     kids.forEach(k => { if (!fit.contains(k)) notes.appendChild(k); });
     canvas.appendChild(fit);
-    canvas.insertAdjacentHTML('beforeend', `<div class="cfoot"><span>NEXUS for FDM · ${NXT(s)}</span><span>${pad2(i + 1)} / ${pad2(slides.length)}</span></div>`);
+    canvas.insertAdjacentHTML('beforeend', `<div class="cfoot"><span>Vim for FDM · ${NXT(s)}</span><span>${pad2(i + 1)} / ${pad2(slides.length)}</span></div>`);
     frame.appendChild(canvas);
     inner.innerHTML = '';
     const wrap = document.createElement('div'); wrap.className = 'stagewrap'; wrap.appendChild(frame);

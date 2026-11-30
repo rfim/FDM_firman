@@ -1,4 +1,4 @@
-# NEXUS for FDM
+# Vim · Data & AI portfolio for FDM
 
 An independent Data & AI consulting portfolio by R. Firman Insan Muhammad (Vim), for the **Senior Consultant, Data & AI Consulting** role at FDM Group.
 
