@@ -117,7 +117,7 @@ const ANIM = (() => {
     const strip = ['Azure Databricks', 'Azure Data Factory', 'Power BI', 'Snowflake', 'Apache Spark', 'Apache Kafka', 'dbt', 'Python', 'Azure OpenAI', 'Apache Airflow']
       .map(n => `<span class="ld-tool">${ic(n)}${n.replace(/^Azure (?=Databricks|Data Factory)/, '').replace('Apache ', '')}</span>`).join('');
     host.innerHTML = `
-      <div class="ld-kick rise"><span>↳</span> Hi, I'm Vim · Senior Consultant, Data &amp; AI</div>
+      <div class="ld-kick rise"><span>↳</span> Hi, I'm Firman, but you can call me Vim · Senior Consultant, Data &amp; AI</div>
       <h1 class="ld-h rise">Your next data &amp; AI <span class="ld-tile">↳</span> decision<br><span class="ld-g">starts with the real problem</span></h1>
       <p class="ld-sub rise">I'm a data and AI consultant in London. For ten years I've brought data together from different places, shaped it around what the business needs, and made it trustworthy enough to run AI on.</p>
       <div class="ld-row">
@@ -130,7 +130,7 @@ const ANIM = (() => {
         </div>
         <div class="ld-photo rise">
           <img src="assets/vim.jpg" alt="R. Firman Insan Muhammad (Vim)">
-          <div class="ld-name"><b>R. Firman Insan Muhammad</b><span>Vim · London</span></div>
+          <div class="ld-name"><b>R. Firman Insan Muhammad</b><span>Call me Vim · London</span></div>
           <div class="ld-stats">
             <div class="ld-stat pop"><div class="ld-n"><span class="cv" data-v="10" data-s="+">0+</span></div><div class="ld-l">years in data</div><div class="ld-pill">↑ Deloitte · Lifepal</div></div>
             <div class="ld-stat pop"><div class="ld-n"><span class="cv" data-v="100" data-s="+">0+</span></div><div class="ld-l">learners taught</div><div class="ld-pill">↑ 2 engineers promoted</div></div>
