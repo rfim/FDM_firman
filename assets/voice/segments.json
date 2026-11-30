@@ -1,0 +1,138 @@
+{
+ "src": "assets/voice/vim-voiceover.mp3",
+ "note": "Slide start/end times in seconds, aligned to pauses in the recording. Adjust a number here if a slide starts a little early or late.",
+ "segments": [
+  {
+   "id": "intro",
+   "start": 0,
+   "end": 24.15,
+   "text": "Hi, I'm Firman you can call me Vim. I'm a data and AI consultant based in London.\nFor about ten years I've been bringing data together from different places, shaping it around what the business needs, and making it trustworthy enough to run AI on.\nTwo years at Deloitte with financial services clients, then four years leading data at Lifepal, an insurtech.\nLet me show you how I'd approach this role."
+  },
+  {
+   "id": "agenda",
+   "start": 24.43,
+   "end": 38.82,
+   "text": "I've split this into the three parts of the role, as I understand it.\nFirst, MVP and pre-sales: assessing a client's problem, and shaping the solution. Second, managing the team. And third, working on site with the client."
+  },
+  {
+   "id": "assess",
+   "start": 39.13,
+   "end": 65.86,
+   "text": "Pre-sales starts with the client's problem, not the tool.\nI go through eight questions, in order. Three about the foundation: is the data getting in, is there one right place for it, and can people trust it. Three about value: reporting, prediction, or generative AI. And two about change: is it the platform, or the organisation, that's holding them back.\nMost AI projects I've seen turn out to be foundation problems first."
+  },
+  {
+   "id": "try",
+   "start": 66.15,
+   "end": 86.85,
+   "text": "From that assessment, I can generate a first answer.\nA prospect describes their problem and their stack, or picks tools from this periodic table of data tech. They get a diagnosis, the fix in their own SQL dialect, an MVP stack with a rough monthly cost, and a plan.\nIt's all on the site, if you'd like to try it."
+  },
+  {
+   "id": "cases",
+   "start": 86.98,
+   "end": 102.78,
+   "text": "Here's a worked study case: a UK national bank, built from what I've seen in fintech and insurtech. The data is synthetic, so I can show every step.\nThe bank wants trusted numbers and an AI assistant, and the plan gets there in twelve weeks, on Azure."
+  },
+  {
+   "id": "client",
+   "start": 102.9,
+   "end": 123.91,
+   "text": "The bank hands over four sources: core banking, a CRM, daily transaction files, and the general ledger.\nAnd four people want different things. The CFO wants the month to close right. Marketing wants one view of each customer. The data protection officer wants personal data out of shared reports. And the board wants AI it can defend."
+  },
+  {
+   "id": "problems",
+   "start": 124.08,
+   "end": 141.37,
+   "text": "So why can't they trust their numbers?\nIt splits cleanly into three stages: data arriving, data joining up, and data being used. Two problems in each, and each one shows up in the run. For example, three of the twelve months would have gone out short."
+  },
+  {
+   "id": "objectives",
+   "start": 141.56,
+   "end": 157.43,
+   "text": "So we agree five things we can measure.\nEvery month closes right. Every row is counted once. One customer, one record. No personal data in shared reports. And one number per question.\nEach one has a before, a target, and a result."
+  },
+  {
+   "id": "azure",
+   "start": 157.76,
+   "end": 179.87,
+   "text": "My recommendation is one governed platform on Microsoft Azure.\nData Factory brings the files in, and holds a month until it's complete. Spark notebooks on Fabric or Databricks build the bronze, silver and gold layers. Purview tracks lineage. Entra ID and Key Vault control access. And Power BI, the AI assistant and the fraud model only read the gold layer.\nThe notebooks are in the repo, and they run."
+  },
+  {
+   "id": "path",
+   "start": 180.3,
+   "end": 188.79,
+   "text": "Under the hood there are five stages, each with one job and one test: land, standardise, model, prove, and explain."
+  },
+  {
+   "id": "value",
+   "start": 189.15,
+   "end": 208.63,
+   "text": "So what's it worth? Less risk, less rework, and more usable customer data.\nThree short months stopped before they went out. Four hundred more customers linked to their accounts. And personal data taken out of the shared report.\nThe amounts are small because the bank is small. The rules are the same at any size."
+  },
+  {
+   "id": "run",
+   "start": 209.02,
+   "end": 216.15,
+   "text": "And this is the evidence. Every number on these slides comes from the last run of the code, and every quality rule passes."
+  },
+  {
+   "id": "ai",
+   "start": 216.6,
+   "end": 229.78,
+   "text": "Once the foundation is right, AI is the next phase.\nThe assistant checks four things before it answers. It masks personal data, filters by who's asking, cites its source, and refuses when the evidence is weak."
+  },
+  {
+   "id": "plan",
+   "start": 230.13,
+   "end": 241.63,
+   "text": "The plan is twelve weeks, in five phases, with a sign-off at the end of each: discover, assess and recommend, mobilise, build and prove, and hand over to the client's own team."
+  },
+  {
+   "id": "mentor",
+   "start": 241.92,
+   "end": 259.72,
+   "text": "The second part of the role is managing the team.\nAt Lifepal I lead three to five engineers, with full people responsibility. Two of them were promoted to Senior, and we halved onboarding, from four weeks to two.\nI've also taught data engineering to over a hundred people at HACKTIV8, since 2019."
+  },
+  {
+   "id": "adhoc",
+   "start": 260.03,
+   "end": 277.24,
+   "text": "Third, working on site with clients.\nI've done that at Deloitte with financial services clients, at ATI on a migration, and at Lifepal with Finance, Marketing and Product. All private sector so far. For the public sector, the data protection and audit side carries straight over."
+  },
+  {
+   "id": "onsite",
+   "start": 277.47,
+   "end": 296.78,
+   "text": "And this is how I work inside a client team.\nEverything in version control, and reviewed. Quality checks in CI, so a failing rule blocks the release. Contracts with each source. Monitoring and SLAs. Blameless post-mortems when something breaks.\nAnd before I leave, the client's team can ship a change without me."
+  },
+  {
+   "id": "fdm",
+   "start": 297.05,
+   "end": 310.13,
+   "text": "Here's the same design process at two real clients: Lifepal on top, and a national bank at Deloitte underneath.\nDiscover. Shape and scope. Mobilise. Deliver and assure. And build capability."
+  },
+  {
+   "id": "built",
+   "start": 310.38,
+   "end": 325.47,
+   "text": "A few results I'm proud of.\nAt Deloitte, manual processing cut in half across three business units. At Lifepal, a lakehouse delivered under budget, reporting from a day down to five minutes, and a governed AI copilot in production."
+  },
+  {
+   "id": "stack",
+   "start": 325.72,
+   "end": 338.76,
+   "text": "These are the tools I work with, and where I've used them.\nOn the Microsoft side, Azure Databricks, Data Factory and Power BI are hands-on. Fabric, Purview and Azure OpenAI are built into this portfolio."
+  },
+  {
+   "id": "role",
+   "start": 338.95,
+   "end": 342.49,
+   "text": "And here's the role, line by line, against what I've actually done."
+  },
+  {
+   "id": "me",
+   "start": 342.7,
+   "end": 350.09,
+   "text": "That's me. Thanks for watching.\nMy CV and the code are linked here, and I'd be very happy to go deeper on any part of it."
+  }
+ ]
+}

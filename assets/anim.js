@@ -125,7 +125,7 @@ const ANIM = (() => {
           <div class="ld-kick light"><span>↳</span> About me</div>
           <div class="ld-dh">Data first.<br><span class="ld-g">Then AI.</span></div>
           <p>Two years at Deloitte with financial services clients, then four leading data at Lifepal, an insurtech. I like solving the messy part: why the numbers don't match, and how to make them something the business can decide with.</p>
-          <div class="ld-btns"><a class="ld-btn lime" href="cv.html">See my CV ↳</a><a class="ld-btn" href="#agenda">How I'd do the role ↳</a></div>
+          <div class="ld-btns"><button class="ld-btn lime" type="button" data-voice-toggle data-label="keep" aria-pressed="false">▶ Hear me walk you through it</button><a class="ld-btn" href="cv.html">See my CV ↳</a></div>
           <a class="ld-mini" href="#built"><span class="ld-mlogo"><img src="assets/lifepal.png" alt="Lifepal"></span><span><b>Reporting from 24 hours to under 5 minutes</b><em>See details ↳</em></span></a>
         </div>
         <div class="ld-photo rise">

@@ -362,3 +362,12 @@ body.deck-page .hstrip .canvas :is(a, button) { cursor: pointer; }
 .ld-stats { position: static; width: 100%; }
 .ld-stat { border: 1px solid var(--line); }
 .canvas.portrait .ld-photo { min-height: 0; }
+
+/* voice-over captions */
+.vcap { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 26; max-width: min(860px, calc(100vw - 120px));
+  padding: 10px 18px; border-radius: 14px; background: rgba(14,14,14,.82); color: #f4f4f0; font: 500 17px/1.45 Inter, sans-serif; text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3); backdrop-filter: blur(6px); }
+.vcap[hidden] { display: none; }
+.hstrip:fullscreen .vcap { bottom: 40px; font-size: 22px; }
+@media (max-width: 700px) { .vcap { bottom: 78px; max-width: calc(100vw - 24px); font-size: 14px; } }
+button.ld-btn { border: 0; cursor: pointer; }

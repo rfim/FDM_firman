@@ -19,7 +19,7 @@ The deck follows the three parts of the role: **MVP and pre-sales**, **managing 
 
 ## Voice-over
 
-Press **V** (or **▶ Voice**) in the deck to play a voice-over clip for each slide; when a clip ends, the deck moves on. Clips live in `assets/voice/` as `<slide id>.mp3`; the script, with file names, is in [`voiceover/script.md`](voiceover/script.md). A slide without a clip stays silent.
+The deck has a voice-over in my own voice (generated with ElevenLabs from my script). Press **V**, **▶ Voice**, or **Hear me walk you through it** on slide 1: each slide plays its part of the recording with captions, then moves on. The recording is `assets/voice/vim-voiceover.mp3`; `assets/voice/segments.json` maps each slide to its start and end (aligned to pauses in the recording). The CV page has a small player for the 25-second intro and the full walkthrough.
 
 ## The MVP generator
 

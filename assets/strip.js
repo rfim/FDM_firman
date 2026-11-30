@@ -39,6 +39,7 @@
     if (longP.length) notes.append(...longP);
     kids.forEach(k => { if (!fit.contains(k)) notes.appendChild(k); });
     canvas.appendChild(fit);
+    canvas.addEventListener('scroll', () => { canvas.scrollTop = 0; canvas.scrollLeft = 0; });   // focusing a button must not shift the slide
     canvas.insertAdjacentHTML('beforeend', `<div class="cfoot"><span>Vim for FDM · ${NXT(s)}</span><span>${pad2(i + 1)} / ${pad2(slides.length)}</span></div>`);
     frame.appendChild(canvas);
     inner.innerHTML = '';
@@ -126,25 +127,48 @@
   const fullscreen = () => isFS() ? document.exitFullscreen() : strip.requestFullscreen && strip.requestFullscreen().catch(() => {});
   document.addEventListener('fullscreenchange', () => { requestAnimationFrame(() => { sizeAll(); strip.scrollTo({ left: leftOf(cur), behavior: 'instant' }); }); });
 
-  // voice-over: one clip per slide in data-voice (e.g. assets/voice/intro.mp3); plays on arrival, moves on when it ends
+  // voice-over. data-voice is either a folder of per-slide clips (assets/voice/ → intro.mp3 …) or a
+  // segments file (assets/voice/segments.json) that maps each slide to a start and end in one recording.
+  // It plays when a slide arrives, shows captions, and moves on when the slide's part ends.
   const VOICE = strip.dataset.voice || '';
   const audio = new Audio(); audio.preload = 'auto';
-  let voiceOn = false, voiceNext = null;
-  const voiceBtn = () => shell.querySelector('[data-voice-toggle]');
+  let voiceOn = false, voiceNext = null, SEG = null, segNow = null;
+  const voiceBtns = () => document.querySelectorAll('[data-voice-toggle]');
+  const cap = document.createElement('div'); cap.className = 'vcap'; cap.setAttribute('aria-live', 'polite'); cap.hidden = true;
+  strip.appendChild(cap);
+  const capText = (t) => { cap.textContent = t || ''; cap.hidden = !voiceOn || !t; };
+  if (VOICE.endsWith('.json')) fetch(VOICE).then(r => r.json()).then(j => { SEG = j; audio.src = j.src; }).catch(() => {});
+  const clipEnded = () => { segNow = null; if (voiceOn && cur < slides.length - 1) voiceNext = setTimeout(() => go(cur + 1, false), 1100); };
   function playVoice(i) {
-    clearTimeout(voiceNext); audio.pause();
-    if (!voiceOn || !VOICE) return;
+    clearTimeout(voiceNext); audio.pause(); segNow = null;
+    if (!voiceOn || !VOICE) { capText(''); return; }
+    if (VOICE.endsWith('.json')) {
+      if (!SEG) { setTimeout(() => voiceOn && cur === i && playVoice(i), 400); return; }
+      const sg = SEG.segments.find(x => x.id === slides[i].id);
+      if (!sg) { capText(''); return; }
+      segNow = sg; audio.currentTime = sg.start; audio.play().catch(() => {});
+      return;
+    }
     audio.src = VOICE + slides[i].id + '.mp3'; audio.currentTime = 0;
     audio.play().catch(() => {});
   }
-  audio.addEventListener('ended', () => { if (voiceOn && cur < slides.length - 1) voiceNext = setTimeout(() => go(cur + 1, false), 1200); });
-  audio.addEventListener('error', () => { const b = voiceBtn(); if (b && voiceOn) b.title = 'No voice-over for this slide yet'; });
-  audio.addEventListener('playing', () => { const b = voiceBtn(); if (b) b.title = 'Voice-over (V): plays each slide and moves on'; });
+  // captions follow the spoken paragraph; the slide's part stops at its end time
+  audio.addEventListener('timeupdate', () => {
+    if (!segNow) return;
+    const t = audio.currentTime;
+    if (t >= segNow.end) { audio.pause(); capText(''); return clipEnded(); }
+    const paras = segNow.text.split('\n'); const total = paras.reduce((a, p) => a + p.length, 0);
+    let acc = 0; const pos = (t - segNow.start) / (segNow.end - segNow.start) * total;
+    const p = paras.find(x => (acc += x.length) >= pos) || paras[paras.length - 1];
+    if (cap.textContent !== p) capText(p);
+  });
+  audio.addEventListener('ended', () => { if (!SEG) clipEnded(); });
   function toggleVoice(on) {
     voiceOn = on ?? !voiceOn;
-    const b = voiceBtn(); if (b) { b.setAttribute('aria-pressed', voiceOn); b.textContent = voiceOn ? '❚❚ Voice' : '▶ Voice'; }
-    if (voiceOn) playVoice(cur); else { clearTimeout(voiceNext); audio.pause(); }
+    voiceBtns().forEach(b => { b.setAttribute('aria-pressed', voiceOn); b.textContent = b.dataset.label === 'keep' ? (voiceOn ? '❚❚ Pause the voice-over' : '▶ Hear me walk you through it') : (voiceOn ? '❚❚ Voice' : '▶ Voice'); });
+    if (voiceOn) playVoice(cur); else { clearTimeout(voiceNext); audio.pause(); capText(''); }
   }
+  window.VOICE_TOGGLE = toggleVoice;
 
   // one-screen extras: side arrows, a notes panel, click or Space to go on
   const notesBtn = shell.querySelector('[data-notes-toggle]');

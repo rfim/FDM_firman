@@ -90,6 +90,15 @@
     .life { grid-template-columns: 1fr; }
     .skills { grid-template-columns: 1fr; } .skills dd { margin-bottom: 8px; }
   }
+
+  /* listen: my voice, from the same recording as the slides */
+  .listen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 22px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.06); max-width: 760px; }
+  .listen button { font: 600 14px Inter, sans-serif; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; background: var(--lime); color: #141414; }
+  .listen button.ghost { background: transparent; color: var(--dark-ink); border: 1px solid rgba(255,255,255,.25); }
+  .listen .lbar { flex: 1 1 160px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .listen .lbar i { display: block; height: 100%; width: 0; background: var(--lime); transition: width .25s linear; }
+  .listen .lcap { flex: 1 1 100%; font-size: 14px; color: var(--dark-muted); min-height: 1.4em; }
+  @media print { .listen { display: none; } }
   @media print {
     :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #ddd; --accent: #4b7a00; --accent-soft: #eef8d2; }
     body { font-size: 10.5pt; }
@@ -130,6 +139,12 @@
       <li><a href="https://linkedin.com/in/firmaninsan">LinkedIn</a></li>
       <li><a href="https://github.com/rfim">GitHub</a></li>
     </ul>
+    <div class="listen" aria-label="Listen to me">
+      <button type="button" id="lsn">▶ Hear me introduce myself (25 s)</button>
+      <button type="button" class="ghost" id="lsn-all">▶ Full walkthrough (6 min)</button>
+      <div class="lbar" aria-hidden="true"><i id="lsn-bar"></i></div>
+      <div class="lcap" id="lsn-cap" aria-live="polite"></div>
+    </div>
   </div>
 </header>
 
@@ -245,5 +260,37 @@
 </footer>
 <script src="assets/icons.js?v=1"></script>
 <script>TECH.decorate();</script>
+
+<script>
+// Plays my voice from the slides' recording: the intro part, or the whole walkthrough, with captions.
+(async () => {
+  const $ = id => document.getElementById(id);
+  let seg; try { seg = await (await fetch('assets/voice/segments.json')).json(); } catch { document.querySelector('.listen').hidden = true; return; }
+  const audio = new Audio(seg.src); audio.preload = 'metadata';
+  let mode = null, from = 0, to = 0;
+  const labels = { lsn: '▶ Hear me introduce myself (25 s)', 'lsn-all': '▶ Full walkthrough (6 min)' };
+  const reset = () => { mode = null; audio.pause(); $('lsn').textContent = labels.lsn; $('lsn-all').textContent = labels['lsn-all']; };
+  function start(which) {
+    if (mode === which) return reset();
+    reset(); mode = which;
+    const intro = seg.segments[0];
+    from = which === 'lsn' ? intro.start : 0; to = which === 'lsn' ? intro.end : (seg.segments.at(-1).end);
+    audio.currentTime = from; audio.play();
+    $(which).textContent = '❚❚ Pause';
+  }
+  $('lsn').onclick = () => start('lsn'); $('lsn-all').onclick = () => start('lsn-all');
+  audio.ontimeupdate = () => {
+    if (!mode) return;
+    const t = audio.currentTime;
+    if (t >= to) { reset(); $('lsn-bar').style.width = '100%'; return; }
+    $('lsn-bar').style.width = ((t - from) / (to - from) * 100) + '%';
+    const sg = seg.segments.find(x => t >= x.start && t < x.end + .4) || seg.segments[0];
+    const paras = sg.text.split('\n'), total = paras.reduce((a, p) => a + p.length, 0);
+    let acc = 0; const pos = (t - sg.start) / (sg.end - sg.start) * total;
+    $('lsn-cap').textContent = paras.find(x => (acc += x.length) >= pos) || paras.at(-1);
+  };
+  audio.onended = reset;
+})();
+</script>
 </body>
 </html>
