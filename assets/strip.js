@@ -95,12 +95,22 @@
     requestAnimationFrame(step);
     setTimeout(() => { if (Math.abs(scrollY - y) > 4) window.scrollTo({ top: y, behavior: 'instant' }); }, ms + 150);  // background tabs pause rAF
   };
+  // top-bar shortcuts to the three parts of the role: jump in place, and light up the part you're in
+  const partLinks = [...document.querySelectorAll('.site-header nav a[data-part]')];
+  const partStart = partLinks.map(a => slides.findIndex(s => s.id === a.dataset.part));
+  const partEnd = ['fdm'].map(id => slides.findIndex(s => s.id === id))[0];
+  function markPart(i) {
+    let on = -1; partStart.forEach((st, k) => { if (st >= 0 && i >= st && (partEnd < 0 || i < partEnd)) on = k; });
+    partLinks.forEach((a, k) => k === on ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
+  }
+  partLinks.forEach((a, k) => a.addEventListener('click', e => { if (partStart[k] < 0) return; e.preventDefault(); go(partStart[k]); }));
   function mark(i) {
     if (i === cur && strip.dataset.ready) return;
     cur = i; strip.dataset.ready = 1;
     pills.forEach((p, k) => { p.classList.toggle('on', k === i); p.setAttribute('aria-selected', k === i); });
     { const p = pills[i], l = p.offsetLeft - shell.offsetLeft; if (l < shell.scrollLeft || l + p.offsetWidth > shell.scrollLeft + shell.clientWidth) shell.scrollTo({ left: l - 40, behavior: 'instant' }); }  // never scrolls the page
     count.textContent = `${i + 1} / ${slides.length}`;
+    markPart(i);
     slides.forEach((s, k) => s.toggleAttribute('inert', k !== i));
     size(i); fitH();
     if (typeof ANIM !== "undefined") { slides.forEach((s, k) => k !== i && ANIM.stop(s)); ANIM.play(slides[i]); }

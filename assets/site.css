@@ -371,3 +371,9 @@ body.deck-page .hstrip .canvas :is(a, button) { cursor: pointer; }
 .hstrip:fullscreen .vcap { bottom: 40px; font-size: 22px; }
 @media (max-width: 700px) { .vcap { bottom: 78px; max-width: calc(100vw - 24px); font-size: 14px; } }
 button.ld-btn { border: 0; cursor: pointer; }
+
+/* top-bar shortcuts to the three parts of the role */
+.site-header nav a.part { display: inline-flex; align-items: center; gap: 7px; }
+.site-header nav a.part i { font-style: normal; font: 800 11px/1 Inter, sans-serif; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); }
+.site-header nav a.part[aria-current] { background: rgba(255,255,255,.12); }
+.site-header nav a.part[aria-current] i { background: var(--mint); border-color: var(--mint); color: #141414; }
